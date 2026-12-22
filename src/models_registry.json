@@ -139,5 +139,10 @@
  "fasth3_omniref_8step_pruned_bf16.safetensors": {
   "url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy/resolve/main/diffusion_models/fasth3_omniref_8step_pruned_bf16.safetensors",
   "subdir": "diffusion_models"
+ },
+ "fasth3_omniref_qad_nvfp4_comfy.safetensors": {
+  "url": "https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy/resolve/main/fasth3_omniref_qad_nvfp4_comfy.safetensors",
+  "subdir": "diffusion_models",
+  "min_size_mb": 13000
  }
 }

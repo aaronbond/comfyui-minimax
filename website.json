@@ -33,7 +33,7 @@
       "defaultValue": "true"
     },
     "minimax_quant": {
-      "description": "Choose int8, fp8 or nvfp4; use false for full bf16. The plain R2V workflow uses FastH3 OmniRef (INT8, or BF16 on the bf16/false profiles). Leave int8 unchanged unless you need another precision. Full bf16 needs more storage."
+      "description": "Choose int8, fp8 or nvfp4; use false for full bf16. The plain R2V workflow uses FastH3 OmniRef (INT8, NVFP4 QAD on nvfp4 for Blackwell GPUs, or BF16 on the bf16/false profiles). Leave int8 unchanged unless you need another precision. Full bf16 needs more storage."
     },
     "download_minimax_image": {
       "label": "MiniMax H3 Image",

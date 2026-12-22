@@ -102,11 +102,15 @@ REF2VA_INT8 = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
 # workflows stay on base Ref2VA, so both checkpoints are queued.
 OMNIREF_INT8 = "fasth3_omniref_8step_pruned_int8_convrot.safetensors"
 OMNIREF_BF16 = "fasth3_omniref_8step_pruned_bf16.safetensors"
+OMNIREF_NVFP4 = "fasth3_omniref_qad_nvfp4_comfy.safetensors"
 OMNIREF_URLS = {
     name: "https://huggingface.co/FastVideo/FastH3-Omni-Comfy/resolve/"
           f"main/diffusion_models/{name}"
     for name in (OMNIREF_INT8, OMNIREF_BF16)
 }
+OMNIREF_URLS[OMNIREF_NVFP4] = (
+    "https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy/"
+    f"resolve/main/{OMNIREF_NVFP4}")
 RES4LYF_NODE = (
     "https://github.com/ClownsharkBatwing/RES4LYF.git|"
     "56e44755d866c87ff9cb4b6608c8e42155db6ecc"
@@ -527,6 +531,7 @@ def main() -> int:
     }
     for quant, profile in profiles.items():
         expected_omniref = (OMNIREF_BF16 if quant in ("false", "bf16")
+                            else OMNIREF_NVFP4 if quant == "nvfp4"
                             else OMNIREF_INT8)
         assert profile["omniref"] == expected_omniref, (
             f"{quant}: omniref is {profile['omniref']}, "
@@ -535,7 +540,7 @@ def main() -> int:
         assert registry[name]["url"] == url, (
             f"{name}: unexpected OmniRef URL {registry[name]['url']}")
         assert registry[name]["subdir"] == "diffusion_models", name
-    print("✅ FastH3 OmniRef follows minimax_quant (INT8, BF16 on bf16/false)")
+    print("✅ FastH3 OmniRef follows minimax_quant (INT8, NVFP4 QAD on nvfp4, BF16 on bf16/false)")
 
     assert {role: profiles["false"][role] for role in BF16_MODELS} == (
         BF16_MODELS

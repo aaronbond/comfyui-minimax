@@ -70,7 +70,7 @@
           "fl2va": "minimax_h3_fl2va_pruned_fp8_scaled.safetensors",
           "ref2va": "minimax_h3_ref2va_pruned_fp8_scaled.safetensors",
           "text_encoder": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
-          "omniref": "fasth3_omniref_8step_pruned_int8_convrot.safetensors"
+          "omniref": "fasth3_omniref_qad_nvfp4_comfy.safetensors"
         },
         "false": {
           "fl2va": "minimax_h3_fl2va_bf16.safetensors",

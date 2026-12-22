@@ -118,7 +118,7 @@ rents and the workflows are already set up for it.
 |---|---|
 | int8 (default) | The int8 model. Works well everywhere. |
 | fp8 | The fp8 model. Native on 4090, L40, H100, H200 and RTX 50xx cards. Slower than int8 on older cards. |
-| nvfp4 | Same files as fp8. NVFP4 only accelerates on Blackwell cards (RTX 50xx); other GPUs fall back. |
+| nvfp4 | FP8 base files plus FastH3 OmniRef NVFP4 QAD. Blackwell only (RTX 50xx / RTX PRO 6000). |
 | false | The full bf16 FL2VA and Ref2VA models. Needs a much larger network volume. |
 
 The text encoder is the same int8 build whichever quant you pick. Only
@@ -137,7 +137,8 @@ the 8-step distilled reference-to-video checkpoint, with no turbo LoRA:
 Euler, Simple, 8 steps, shift 12 video / 3 audio, and BlockSparseAttention
 on vsa with keep_percent 10. Do not stack a turbo LoRA on it, and do not
 change the step count. minimax_quant=bf16 (or false) swaps it for the
-OmniRef BF16 build; int8/fp8/nvfp4 all use the INT8 ConvRot build.
+OmniRef BF16 build; int8/fp8 use the INT8 ConvRot build and nvfp4 uses
+the NVFP4 QAD build (Blackwell only).
 
 The T2V and I2V workflows, RefMod and all five Upscaling workflows still
 use base MiniMax H3. T2V/I2V make the draft with a Pika 8-step turbo LoRA.
