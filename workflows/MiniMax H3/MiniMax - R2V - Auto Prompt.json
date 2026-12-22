@@ -351,7 +351,7 @@
       "title": "Note: HearmemanAI",
       "properties": {},
       "widgets_values": [
-        "## MiniMax H3, by HearmemanAI\n\nI build these workflows and post every one of them in my Discord. That is also the place to ask if something breaks:\n\nhttps://discord.gg/ZVWVhT43GW\n\nYou get this workflow already installed, with the models downloaded and the loaders pointed at them, on my MiniMax RunPod template:\n\nhttps://get.runpod.io/minimax-template\n"
+        "## MiniMax H3, by HearmemanAI\n\nI build these workflows and post every one of them in my Discord. That is also the place to ask if something breaks:\n\nhttps://discord.gg/ZVWVhT43GW\n\nYou get this workflow already installed, with the models downloaded and the loaders pointed at them, on my MiniMax RunPod template:\n\nhttps://get.runpod.io/minimax-template\n\n\n## FastH3 OmniRef (this fork)\n\nThis R2V workflow loads FastH3 OmniRef, the 8-step distilled reference-to-video checkpoint, instead of base MiniMax H3 Ref2VA + turbo LoRA. Keep it at 8 steps, euler/simple, shift 12 video / 3 audio, and leave the BlockSparseAttention (VSA, keep 10%) node on: the checkpoint was distilled for exactly that. Do not add a turbo LoRA on top. T2V/I2V, RefMod and the Upscaling workflows still use base H3.\n"
       ],
       "widgets_values_named": {
         "text": "## MiniMax H3, by HearmemanAI\n\nI build these workflows and post every one of them in my Discord. That is also the place to ask if something breaks:\n\nhttps://discord.gg/ZVWVhT43GW\n\nYou get this workflow already installed, with the models downloaded and the loaders pointed at them, on my MiniMax RunPod template:\n\nhttps://get.runpod.io/minimax-template\n"
@@ -688,18 +688,18 @@
         "Node name for S&R": "UNETLoader",
         "models": [
           {
-            "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "name": "fasth3_omniref_8step_pruned_int8_convrot.safetensors",
+            "url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy/resolve/main/diffusion_models/fasth3_omniref_8step_pruned_int8_convrot.safetensors",
             "directory": "diffusion_models"
           }
         ]
       },
       "widgets_values": [
-        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "fasth3_omniref_8step_pruned_int8_convrot.safetensors",
         "default"
       ],
       "widgets_values_named": {
-        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "unet_name": "fasth3_omniref_8step_pruned_int8_convrot.safetensors",
         "weight_dtype": "default"
       }
     },
@@ -1366,14 +1366,14 @@
     },
     {
       "id": 158,
-      "type": "LoraLoaderModelOnly",
+      "type": "BlockSparseAttention",
       "pos": [
         -2909.9914992317536,
         5054.869781502247
       ],
       "size": [
-        428.15337285649343,
-        82
+        340,
+        340
       ],
       "flags": {
         "collapsed": true
@@ -1389,33 +1389,40 @@
       ],
       "outputs": [
         {
-          "name": "MODEL",
+          "name": "model",
           "type": "MODEL",
           "links": [
             414
           ]
         }
       ],
-      "title": "Turbo LoRA (Always On, Don't Touch)",
+      "title": "FastH3 VSA (Always On, Don't Touch)",
       "properties": {
         "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "LoraLoaderModelOnly",
-        "models": [
-          {
-            "name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-            "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-            "directory": "loras"
-          }
-        ]
+        "ver": "0.43.0",
+        "Node name for S&R": "BlockSparseAttention"
       },
       "widgets_values": [
-        "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-        1
+        "vsa",
+        10,
+        0,
+        1,
+        "",
+        12288,
+        256,
+        "exact_kv_and_rows",
+        false
       ],
       "widgets_values_named": {
-        "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-        "strength_model": 1
+        "selection": "vsa",
+        "selection.keep_percent": 10,
+        "start_percent": 0,
+        "end_percent": 1,
+        "dense_blocks": "",
+        "min_tokens": 12288,
+        "extra_tokens": 256,
+        "sink_conditioning": "exact_kv_and_rows",
+        "verbose": false
       },
       "color": "#322",
       "bgcolor": "#533"

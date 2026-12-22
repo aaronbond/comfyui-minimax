@@ -126,21 +126,30 @@ the quant you ask for is downloaded, and the workflows are pointed at
 those files automatically, so you never touch a dropdown. If you set a
 value that is not on the list, the pod tells you and uses int8.
 
-The default quantized set needs at least a 110 GB network volume. The full
-bf16 set needs at least 200 GB; 220 GB leaves comfortable room for outputs.
+The default quantized set needs at least a 140 GB network volume (it now
+includes the 22 GB FastH3 OmniRef checkpoint as well as base H3). The full
+bf16 set needs at least 240 GB to leave comfortable room for outputs.
 
-## Turbo LoRAs
+## FastH3 OmniRef R2V and Turbo LoRAs
 
-The T2V, I2V and R2V workflows make the draft with a Pika 8-step turbo
-LoRA: Euler, Simple, 8 steps, shift 12 video / 3 audio. The template also
-downloads the latest LightX2V 8-step builds as manual options.
+The plain R2V workflow (MiniMax - R2V - Auto Prompt) runs FastH3 OmniRef,
+the 8-step distilled reference-to-video checkpoint, with no turbo LoRA:
+Euler, Simple, 8 steps, shift 12 video / 3 audio, and BlockSparseAttention
+on vsa with keep_percent 10. Do not stack a turbo LoRA on it, and do not
+change the step count. minimax_quant=bf16 (or false) swaps it for the
+OmniRef BF16 build; int8/fp8/nvfp4 all use the INT8 ConvRot build.
+
+The T2V and I2V workflows, RefMod and all five Upscaling workflows still
+use base MiniMax H3. T2V/I2V make the draft with a Pika 8-step turbo LoRA.
+The template also downloads the latest LightX2V 8-step builds as manual
+options.
 
 | LoRA in the dropdown | Steps | Used by |
 |---|---|---|
 | pika_h3_flex_turbo_8step_hd_fl2va | 8 | T2V and I2V |
-| pika_h3_flex_turbo_8step_hd_ref2va | 8 | R2V |
+| pika_h3_flex_turbo_8step_hd_ref2va | 8 | R2V Upscaling / IC refine |
 | minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16 | 8 | Manual option for T2V and I2V |
-| minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16 | 8 | Manual option for R2V |
+| minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16 | 8 | Manual option for base Ref2VA |
 
 ## Sol video decoder
 

@@ -130,5 +130,14 @@
  "qwen3.5_9b_w4a8_gptq.safetensors": {
   "url": "https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
   "subdir": "text_encoders"
+ },
+ "fasth3_omniref_8step_pruned_int8_convrot.safetensors": {
+  "url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy/resolve/main/diffusion_models/fasth3_omniref_8step_pruned_int8_convrot.safetensors",
+  "subdir": "diffusion_models",
+  "min_size_mb": 21000
+ },
+ "fasth3_omniref_8step_pruned_bf16.safetensors": {
+  "url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy/resolve/main/diffusion_models/fasth3_omniref_8step_pruned_bf16.safetensors",
+  "subdir": "diffusion_models"
  }
 }

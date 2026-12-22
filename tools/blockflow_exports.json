@@ -11,8 +11,8 @@
   },
   "minimax-h3-r2v": {
     "workflow": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
-    "ui_graph": "faafd158fb3083ceba2ebb8b73bd69aefd058058b492a6712158fc4308c143b8",
-    "api": "348faa0960ea997e5650b0991ce90613162fd2be8ad480d83a31a0c213c9753e"
+    "ui_graph": "071fa1f1177def74d882761474d13443531519303830e9f830d82c304f92d00e",
+    "api": "32b6c0cd48f078264485aa28fc7b9e0106065a03119a405eb8f44a1eccecc166"
   },
   "minimax-h3-t2v-upscale": {
     "workflow": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Custom Prompt - Upscaling.json",

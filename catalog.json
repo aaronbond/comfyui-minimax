@@ -128,7 +128,7 @@
       "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
       "title": "MiniMax H3 reference to video · Auto Prompt",
       "description": "Consistent AI characters in video: give MiniMax H3 image, video or audio references and let AI write the prompt. Sound included.",
-      "model": "MiniMax H3",
+      "model": "FastH3 OmniRef (MiniMax H3)",
       "output": "Video",
       "tags": [
         "MiniMax H3",
@@ -173,8 +173,8 @@
           "value": "simple"
         },
         {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
+          "label": "Checkpoint",
+          "value": "FastH3 OmniRef 8-step INT8 ConvRot, VSA keep 10%"
         },
         {
           "label": "Steps",
