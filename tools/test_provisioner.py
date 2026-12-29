@@ -94,7 +94,8 @@ SOL_VAE_URL = (
     "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/"
     + SOL_VAE
 )
-EXTRA_MODELS = BUNDLED_LORAS + [LATENT_UPSCALER, SOL_VAE]
+RIFE_SMOOTH = "rife_v4.26_heavy.safetensors"
+EXTRA_MODELS = BUNDLED_LORAS + [LATENT_UPSCALER, SOL_VAE, RIFE_SMOOTH]
 FL2VA_INT8 = "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
 REF2VA_INT8 = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
 RES4LYF_NODE = (
@@ -116,17 +117,16 @@ SOURCE_WORKFLOW_DEFAULTS = {
         (FL2VA_INT8, PIKA_FL2VA, 1, True),
     "MiniMax - R2V - Auto Prompt.json":
         (REF2VA_INT8, PIKA_REF2VA, 1, False),
-    "MiniMax - R2V - Auto Prompt - Context Windows 60s.json":
+    "ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json":
         (REF2VA_INT8, PIKA_REF2VA, 1, False),
-    "MiniMax - R2V - Auto Prompt - Motion Context 60s.json":
-        (REF2VA_INT8, PIKA_REF2VA, 1, False),
-    "MiniMax - R2V - Motion Context Story 60s.json":
+    "ARN - MiniMax - R2V - Motion Context Story 60s.json":
         (REF2VA_INT8, PIKA_REF2VA, 1, False),
     "MiniMax - T2V - Auto Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, False),
     "MiniMax - T2V - Custom Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, False),
 }
+NEXUS_WORKFLOWS = {"ARN - MiniMax - Nexus Story 60s.json"}
 UPSCALING_WORKFLOWS = {
     "MiniMax - I2V - Auto Prompt - Upscaling.json",
     "MiniMax - I2V - Custom Prompt - Upscaling.json",
@@ -305,7 +305,7 @@ def assert_nodes_inside_groups(graph: dict, label: str) -> None:
 def assert_source_workflows(registry: dict) -> None:
     workflow_root = REPO / "workflows" / "MiniMax H3"
     workflow_files = sorted(workflow_root.rglob("*.json"))
-    expected_workflows = set(SOURCE_WORKFLOW_DEFAULTS) | {
+    expected_workflows = set(SOURCE_WORKFLOW_DEFAULTS) | NEXUS_WORKFLOWS | {
         f"Upscaling/{name}" for name in UPSCALING_WORKFLOWS
     } | REFMOD_WORKFLOWS
     found_workflows = {
@@ -590,6 +590,11 @@ def main() -> int:
         "subdir": "latent_upscale_models",
         "min_size_mb": 650,
     }, f"unexpected latent upscaler registry entry: {registry[LATENT_UPSCALER]}"
+    assert registry[RIFE_SMOOTH] == {
+        "url": "https://huggingface.co/Comfy-Org/Frame-Interpolation/resolve/main/frame_interpolation/rife_v4.26_heavy.safetensors",
+        "subdir": "frame_interpolation",
+        "min_size_mb": 15,
+    }, f"unexpected RIFE registry entry: {registry.get(RIFE_SMOOTH)}"
     assert sorted(flag.get("extra_models", [])) == sorted(EXTRA_MODELS), (
         f"extra_models must list exactly the {len(EXTRA_MODELS)} bundled "
         f"models, got {flag.get('extra_models')}"

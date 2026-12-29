@@ -85,7 +85,7 @@ class AutoPromptContract(unittest.TestCase):
                         link = next(l for l in doc['links'] if l[0] == key_input['link'])
                         source = next(n for n in doc['nodes'] if n['id'] == link[1])
                         self.assertEqual(source['type'], 'PrimitiveString')
-                        self.assertEqual(source['title'], 'OpenRouter API Key')
+                        self.assertIn('OpenRouter API Key', source['title'])
                         self.assertEqual(source['widgets_values'], [''])
                         self.assertEqual(source['widgets_values_named']['value'], '')
                 if SCHEMA:
@@ -106,7 +106,7 @@ class AutoPromptContract(unittest.TestCase):
 
     def test_r2v_key_boxes_remain_connected(self):
         paths = list((ROOT / 'workflows').rglob('*R2V*Auto Prompt*.json'))
-        self.assertEqual(len(paths), 4)
+        self.assertEqual(len(paths), 3)
         for path in paths:
             with self.subTest(workflow=path.name):
                 doc = json.loads(path.read_text())

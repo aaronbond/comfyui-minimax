@@ -57,7 +57,7 @@ FROM ${BASE_IMAGE}
 # clone would hand the shipped R2V workflow a node whose widget order predates
 # the file, and the graph would come back with values in the wrong boxes. This
 # ADD makes the layer track that pack's main. It is one RUN, so a push there
-# re-clones all seven at their current HEADs — that is the wan shape, and the
+# re-clones all eight at their current HEADs — that is the wan shape, and the
 # packs are unpinned either way. Corollary, and it has bitten twice now (v6,
 # v7): a tag cut purely to pick up a MiniMaxRefPack release lands on the same
 # repo commit as the tag before it, so tag -> commit does NOT identify an
@@ -68,6 +68,10 @@ ADD https://api.github.com/repos/Hearmeman24/ComfyUI-MiniMaxRefPack/git/refs/hea
 # saved against its widget list, and ComfyUI restores widgets positionally.
 # It has no requirements.txt, so it adds no pip install to this layer.
 ADD https://api.github.com/repos/NikoDemon80/ComfyUI-H3-Motion-Context/git/refs/heads/main /tmp/h3_motion_context.ref
+# Same cache-buster for Comfyui-MMH3-UltimateUpscale (bbaudio-2025, MIT,
+# cloned at build time, not vendored): Nexus/Chain Upscale needs its latent
+# upscale nodes. It has no requirements.txt, so no pip install is added.
+ADD https://api.github.com/repos/bbaudio-2025/Comfyui-MMH3-UltimateUpscale/git/refs/heads/main /tmp/mmh3_ultimate_upscale.ref
 # PIP_CONSTRAINT (base-owned) applies to every requirements install below.
 RUN for repo in \
     https://github.com/kijai/ComfyUI-KJNodes.git \
@@ -76,6 +80,7 @@ RUN for repo in \
     https://github.com/gabe-init/ComfyUI-Openrouter_node.git \
     https://github.com/xmarre/ComfyUI-Spectrum-MiniMax-H3.git \
     https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git \
+    https://github.com/bbaudio-2025/Comfyui-MMH3-UltimateUpscale.git \
     https://github.com/Hearmeman24/ComfyUI-MiniMaxRefPack.git; \
     do \
         cd /ComfyUI/custom_nodes; \

@@ -4,7 +4,7 @@
     {
       "id": "minimax-h3-image-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - I2V - Auto Prompt.json",
-      "title": "MiniMax H3 image to video · Auto Prompt",
+      "title": "MiniMax H3 image to video \u00b7 Auto Prompt",
       "description": "Animate any image with MiniMax H3 while AI writes the prompt. Photo-to-video with sound for AI influencers, characters and cartoons.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -126,7 +126,7 @@
     {
       "id": "minimax-h3-reference-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
-      "title": "MiniMax H3 reference to video · Auto Prompt",
+      "title": "MiniMax H3 reference to video \u00b7 Auto Prompt",
       "description": "Consistent AI characters in video: give MiniMax H3 image, video or audio references and let AI write the prompt. Sound included.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -188,8 +188,8 @@
     },
     {
       "id": "minimax-h3-reference-to-video-context-windows",
-      "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
-      "title": "MiniMax H3 reference to video · Context Windows 60s",
+      "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
+      "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Context Windows 60s",
       "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -261,84 +261,10 @@
       ]
     },
     {
-      "id": "minimax-h3-reference-to-video-motion-context",
-      "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt - Motion Context 60s.json",
-      "title": "MiniMax H3 reference to video · Motion Context 60s",
-      "description": "Minute-long reference-to-video by chaining clips with H3 Motion Context: each clip continues the previous clip’s motion and sound, from a video reference or multiple images.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "reference-to-video",
-        "auto-prompt",
-        "audio",
-        "motion-context",
-        "long-video",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-12-29T06:05:00Z",
-      "notes": [
-        "Five chained 13.5-second clips deliver about 61 seconds. Use the Chain node buttons, not ComfyUI’s Run button.",
-        "Approve each clip before the next, or let Chain run all five segments. Edit the direction between approvals for story progression.",
-        "Add your OpenRouter API key to use Auto Prompt."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Video",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "The R2V Auto Prompt workflow with **H3 Motion Context** (NikoDemon80/ComfyUI-H3-Motion-Context, installed by the template image) chaining five 13.5-second clips into about a minute. Each clip's tail latent, picture and sound, is pinned into the next clip's head with no VAE round trip, so motion and the soundtrack continue across joins. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references in the reference manager and type a direction.\n3. Use the Chain node's Run/Re-roll, Approve and Chain buttons instead of ComfyUI's Run button.\n4. Concatenate the trimmed clips in order.\n\nAudio can dull down a long chain, especially with the turbo LoRA.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        },
-        {
-          "label": "Chain",
-          "value": "5 clips × 13.5 seconds (about 61 seconds delivered)"
-        },
-        {
-          "label": "Motion Context",
-          "value": "context 22, audio context 120, geiru_drop on"
-        }
-      ]
-    },
-    {
       "id": "minimax-h3-reference-to-video-motion-context-story",
-      "file": "workflows/MiniMax H3/MiniMax - R2V - Motion Context Story 60s.json",
-      "title": "MiniMax H3 reference to video · Motion Context Story 60s",
-      "description": "Minute-long reference-to-video from one story idea: the Motion Context Story LLM plans the film and writes each chained clip’s prompt in turn, from a video reference or multiple images, sound included.",
+      "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Motion Context Story 60s.json",
+      "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Motion Context Story 60s",
+      "description": "Minute-long reference-to-video from one story idea: the Motion Context Story LLM plans the film and writes each chained clip\u2019s prompt in turn, from a video reference or multiple images, sound included.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -353,7 +279,7 @@
       "status": "published",
       "publishedAt": "2026-12-29T06:56:00Z",
       "notes": [
-        "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip’s prompt. Use the Chain node buttons, not ComfyUI’s Run button.",
+        "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip\u2019s prompt. Use the Chain node buttons, not ComfyUI\u2019s Run button.",
         "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
         "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM."
       ],
@@ -400,7 +326,7 @@
         },
         {
           "label": "Chain",
-          "value": "5 clips × 13.5 seconds (about 61 seconds delivered)"
+          "value": "5 clips \u00d7 13.5 seconds (about 61 seconds delivered)"
         },
         {
           "label": "Motion Context",
@@ -460,7 +386,7 @@
     {
       "id": "minimax-h3-text-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - T2V - Auto Prompt.json",
-      "title": "MiniMax H3 text to video · Auto Prompt",
+      "title": "MiniMax H3 text to video \u00b7 Auto Prompt",
       "description": "Text-to-video with MiniMax H3 where AI writes the prompt for you. Give a simple idea and get an AI video with sound in ComfyUI.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -709,7 +635,7 @@
     {
       "id": "minimax-h3-image-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 image to video · Auto Prompt + upscale",
+      "title": "MiniMax H3 image to video \u00b7 Auto Prompt + upscale",
       "description": "One-click MiniMax H3 image-to-video: AI writes the prompt, then your video is upscaled to 2160p at 48 fps. Great for AI influencers.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -833,7 +759,7 @@
     {
       "id": "minimax-h3-reference-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 reference to video · Auto Prompt + upscale",
+      "title": "MiniMax H3 reference to video \u00b7 Auto Prompt + upscale",
       "description": "MiniMax H3 reference-to-video with auto prompting, upscaled to 2160p at 48 fps. Keep your AI character consistent, with sound.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -897,7 +823,7 @@
     {
       "id": "minimax-h3-text-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 text to video · Auto Prompt + upscale",
+      "title": "MiniMax H3 text to video \u00b7 Auto Prompt + upscale",
       "description": "The easiest MiniMax H3 text-to-video: AI writes your prompt, then your video is upscaled to 2160p at 48 fps. Audio included.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -1163,6 +1089,88 @@
         {
           "label": "Scheduler",
           "value": "simple"
+        }
+      ]
+    },
+    {
+      "id": "arn-minimax-h3-nexus-story",
+      "file": "workflows/MiniMax H3/ARN - MiniMax - Nexus Story 60s.json",
+      "title": "ARN \u00b7 MiniMax H3 Nexus Story 60s \u00b7 upscale 48fps",
+      "description": "All-in-one Nexus panel preset: Story-written chained clips from references, optional long audio track, 1.5x latent upscale with refine, 48fps smoothing and Create movie, about 61 seconds.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "reference-to-video",
+        "nexus",
+        "motion-context",
+        "story",
+        "upscale",
+        "48fps",
+        "audio",
+        "long-video",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-29T18:40:00Z",
+      "notes": [
+        "Everything is in the single Nexus panel; follow the START HERE note. Turn off ComfyUI Nodes 2.0 if the panel misbehaves.",
+        "First time: set the panel LLM to Online service / OpenRouter with a vision-capable model and key.",
+        "Preset: 5 clips x 328 frames (13.5s), 1344x768, Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie."
+      ],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Video",
+        "Audio",
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "The H3 Motion Context **Nexus** all-in-one node, preset for Aaron's longform recipe: Reference mode, Story prompt mode (5 clips x 328 frames), base Ref2VA int8 with the Pika turbo LoRA at 8 steps euler/simple, sigma shift 12/3, context pin 22, geiru_drop on. Approve auto-upscales each clip 1.5x through the latent upscaler with refine (start noise 63, 4 steps), smooths to 48fps with RIFE, and Create movie joins the chain with no manual concatenation. An optional long audio track is sliced per clip and carried into the movie as the original sound.\n\n### How it works\n1. First time: set the panel LLM to Online service / OpenRouter with a vision model.\n2. Load references with notes, write the whole-film idea in Story.\n3. Run/Re-roll clip 1, Approve through clip 5, then Create movie.",
+      "settings": [
+        {
+          "label": "GPU",
+          "value": [
+            "RTX PRO 6000",
+            "H100",
+            "H200",
+            "RTX 5090"
+          ]
+        },
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Scheduler",
+          "value": "simple"
+        },
+        {
+          "label": "Turbo LoRA",
+          "value": "Pika 8-step turbo LoRA"
+        },
+        {
+          "label": "Steps",
+          "value": "8"
+        },
+        {
+          "label": "Shift",
+          "value": "12 video, 3 audio"
+        },
+        {
+          "label": "Chain",
+          "value": "5 clips x 13.5 seconds (about 61 seconds delivered)"
+        },
+        {
+          "label": "Upscale",
+          "value": "1.5x latent upscale, refine 63/4, auto on Approve"
+        },
+        {
+          "label": "Frame rate",
+          "value": "48 fps (RIFE v4.26 heavy)"
         }
       ]
     }

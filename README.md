@@ -1,7 +1,7 @@
 # MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod — longform fork
 
 Fork of [Hearmeman24/comfyui-minimax](https://github.com/Hearmeman24/comfyui-minimax)
-by HearmemanAI, with three additions: **MiniMax - R2V - Auto Prompt - Context
+by HearmemanAI, with three ARN additions: **ARN - MiniMax - R2V - Auto Prompt - Context
 Windows 60s**, the reference-to-video workflow with a
 `MiniMaxH3ContextWindows` node (362-frame windows, 56-frame overlap,
 pyramid fusion, freenoise on, `split_conds_to_windows` off) between the
@@ -15,19 +15,17 @@ because timed cut lists do not line up across windows. The live preview
 is capped at 124 frames so the preview decoder does not try to decode the
 whole take.
 
-Second addition: **MiniMax - R2V - Auto Prompt - Motion Context 60s**, the
-same R2V graph with H3 Motion Context
-([NikoDemon80/ComfyUI-H3-Motion-Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context),
-GPL-3.0, cloned into the image at build time) chaining five 13.5-second
-clips into about 61 seconds. Each clip's tail latent, picture and sound, is
-pinned into the next clip, so motion and the soundtrack continue across
-joins, and each clip can be approved or re-rolled before chaining on. Use
-the Chain node's buttons instead of ComfyUI's Run button, edit the direction
-between approvals for story progression, and concatenate the trimmed clips
-in order. Everything else is upstream base H3 untouched: Ref2VA plus
-the Pika turbo LoRA at 8 steps, no distilled checkpoint swap.
+Second addition: **ARN - MiniMax - Nexus Story 60s**, the H3 Motion
+Context pack's all-in-one Nexus panel preset to the same recipe (Reference
+mode, Story prompts, 5 clips x 328 frames, Pika turbo 8 steps) with
+auto-upscale on Approve (1.5x latent upscale + refine), 48fps RIFE
+smoothing, sharpen 0.35, an optional long audio track sliced per clip, and
+Create movie instead of manual concatenation. Everything happens in the
+single panel; follow its START HERE note. Upscaling uses
+Comfyui-MMH3-UltimateUpscale (bbaudio-2025, MIT, cloned into the image at
+build time) and the provisioned latent upscaler + RIFE models.
 
-Third addition: **MiniMax - R2V - Motion Context Story 60s**, the Motion
+Third addition: **ARN - MiniMax - R2V - Motion Context Story 60s**, the Motion
 Context chain with the pack's Story node writing the prompts. Write one
 story idea for the whole minute in the Story panel and its LLM plans the
 film and writes each clip's prompt in turn, instead of Auto Prompt
@@ -84,7 +82,7 @@ FYI: this template is built for CUDA 13.0 and above.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `download_minimax_h3` | true | Downloads the models and installs the seventeen MiniMax H3 workflows: nine video workflows (including R2V Context Windows 60s, R2V Motion Context 60s and R2V Motion Context Story 60s), three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
+| `download_minimax_h3` | true | Downloads the models and installs the seventeen MiniMax H3 workflows: nine video workflows (including ARN R2V Context Windows 60s, ARN Nexus Story 60s and ARN R2V Motion Context Story 60s), three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
 | `download_minimax_image` | false | Downloads MiniMax H3 Image and installs two workflows for it, text to image and image edit, under `MiniMax H3 Image`. Follows `minimax_quant`. Works independently of `download_minimax_h3`. |
 | `download_p_h3_image` | false | Downloads P-H3 Image and installs two workflows for it, text to image and image editing, under `P-H3 Image`. Works independently of `download_minimax_h3`. |
 | `download_viggle_animate` | false | Downloads the pruned BF16 Viggle-Animate model, original full DMD LoRA, frozen conditioning, video VAE and RIFE 4.26 interpolation weights (`models/frame_interpolation`). No workflows ship for it, and this template does not install the Viggle node pack. Works independently of `download_minimax_h3`. |

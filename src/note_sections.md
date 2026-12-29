@@ -15,18 +15,18 @@ It comes with seventeen MiniMax H3 workflows. These are the standard ones:
 - MiniMax - I2V - Auto Prompt: same, with the prompt written for you.
 - MiniMax - R2V - Auto Prompt: reference-driven, with the reference
   manager and the prompt written for you. See below.
-- MiniMax - R2V - Auto Prompt - Context Windows 60s: the same R2V graph
+- ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s: the same R2V graph
   with MiniMaxH3ContextWindows (362/56) and duration preset to 60 seconds,
   for long takes past the 15-second single-pass limit. Raise Float
   (duration) for longer, up to about 149 seconds; write one continuous
   scene, because timed cut lists do not line up across windows.
-- MiniMax - R2V - Auto Prompt - Motion Context 60s: the same R2V graph
-  chaining five 13.5-second clips (about 61 seconds) with H3 Motion
-  Context, each clip continuing the previous clip's motion and sound.
-  Use the Chain node's buttons, not ComfyUI's Run button; approve or
-  re-roll each clip, edit the direction between approvals, then
-  concatenate the trimmed clips in order.
-- MiniMax - R2V - Motion Context Story 60s: the Motion Context chain
+- ARN - MiniMax - Nexus Story 60s: the all-in-one Nexus panel preset
+  (Reference mode, Story prompts, 5 x 13.5s clips) with auto-upscale on
+  Approve (1.5x latent upscale + refine), 48fps RIFE smoothing and Create
+  movie. Everything is in the single panel; follow its START HERE note.
+  First time, set the panel LLM to Online service / OpenRouter with a
+  vision-capable model.
+- ARN - MiniMax - R2V - Motion Context Story 60s: the Motion Context chain
   with the pack's Story node writing the prompts from one whole-film idea
   in the Story panel. References load through the reference manager (its
   prompt output is unused); add a ref note per reference in the Story
