@@ -1,4 +1,4 @@
-# MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod — Context Windows fork
+# MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod — longform fork
 
 Fork of [Hearmeman24/comfyui-minimax](https://github.com/Hearmeman24/comfyui-minimax)
 by HearmemanAI, with two additions: **MiniMax - R2V - Auto Prompt - Context
@@ -41,7 +41,7 @@ image ships ComfyUI 0.48.0, above the 0.44.0 floor
 MiniMax-H3 generates the picture and a 32 kHz stereo soundtrack in one pass. Dialogue, room tone,
 footsteps and score come out of the same generation, so there is no separate TTS or lip-sync step.
 Clips are 768p, 4 to 15 seconds, at 24 fps (longer with the Context
-Windows R2V workflow above).
+Windows and Motion Context R2V workflows above).
 
 ## Before you deploy
 
@@ -51,9 +51,12 @@ Click Edit Template and open the environment variables tab. `download_minimax_h3
 to true, so leave it on. A pod without it boots a working but empty ComfyUI, with no models and
 no MiniMax H3 workflows. The full list is in the next section.
 
-Give the pod a network volume of at least 110 GB for the default quantized models. 120 GB is
-comfortable and leaves room for your outputs. Full bf16 is much larger: use at least 200 GB, or
-220 GB to leave comfortable output space.
+Match Hearmeman's published template sizing: **250 GB container disk** and a
+**250 GB volume** mounted at `/workspace`. The container disk is a RunPod
+template field, not something this repo can set — edit it on your template
+before deploying. (The models alone need at least 110 GB of volume for the
+default quantized set, 200 GB or more for full bf16, so do not shrink the
+volume below that.)
 
 If you want your own CivitAI LoRAs or checkpoints on the pod, set `civitai_token` and the ID
 variables below. The steps are

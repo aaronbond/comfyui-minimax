@@ -310,7 +310,6 @@
           "name": "INT",
           "type": "INT",
           "links": [
-            360,
             373
           ]
         },
@@ -621,7 +620,7 @@
           "widget": {
             "name": "preview_frames"
           },
-          "link": 360
+          "link": null
         }
       ],
       "outputs": [
@@ -1901,10 +1900,10 @@
       "title": "Note: Motion Context chain",
       "properties": {},
       "widgets_values": [
-        "## Motion Context variant (~60s chain)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered. Each clip's tail latent \u2014 picture and sound \u2014 is pinned into the next clip, so motion and audio continue across joins. Works from a video reference or multiple image references in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Add references and a direction as usual. Keep resolution fixed for the whole chain.\n2. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1 (Load 0 / Save 1), Approve keeps it and queues the next, Chain runs all 5 segments automatically.\n3. For story progression, edit the direction between Approve clicks; Chain auto mode reuses one direction.\n4. To keep the final clip's ending, turn on Trim's last_clip before approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off and the ending loses 17 frames.\n5. Trimmed clips save in order (MiniMaxH3_R2V_motioncontext) ready to concatenate. Reset on the Chain node starts a new chain; Clear latents deletes the old one.\n\nSettings: context_length 22, audio_context_length 120 (voice carry), geiru_drop on. Audio can dull down a long chain, especially with the turbo LoRA \u2014 listen critically at joins."
+        "## Motion Context variant (~60s chain)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered. Each clip's tail latent \u2014 picture and sound \u2014 is pinned into the next clip, so motion and audio continue across joins. Works from a video reference or multiple image references in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Add references and a direction as usual. Keep resolution fixed for the whole chain.\n2. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1 (Load 0 / Save 1), Approve keeps it and queues the next, Chain runs all 5 segments automatically.\n3. For story progression, edit the direction between Approve clicks; Chain auto mode reuses one direction.\n4. To keep the final clip's ending, turn on Trim's last_clip before approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off and the ending loses 17 frames.\n5. Trimmed clips save in order (MiniMaxH3_R2V_motioncontext) ready to concatenate \u2014 but re-rolled rejects save too, so pick the kept take of each clip before joining. Each queue also re-runs the Auto Prompt call, so prompts vary slightly between clips even with an unchanged direction. Reset on the Chain node starts a new chain; Clear latents deletes the old one.\n\nSettings: context_length 22, audio_context_length 120 (voice carry), geiru_drop on. Audio can dull down a long chain, especially with the turbo LoRA \u2014 listen critically at joins."
       ],
       "widgets_values_named": {
-        "text": "## Motion Context variant (~60s chain)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered. Each clip's tail latent \u2014 picture and sound \u2014 is pinned into the next clip, so motion and audio continue across joins. Works from a video reference or multiple image references in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Add references and a direction as usual. Keep resolution fixed for the whole chain.\n2. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1 (Load 0 / Save 1), Approve keeps it and queues the next, Chain runs all 5 segments automatically.\n3. For story progression, edit the direction between Approve clicks; Chain auto mode reuses one direction.\n4. To keep the final clip's ending, turn on Trim's last_clip before approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off and the ending loses 17 frames.\n5. Trimmed clips save in order (MiniMaxH3_R2V_motioncontext) ready to concatenate. Reset on the Chain node starts a new chain; Clear latents deletes the old one.\n\nSettings: context_length 22, audio_context_length 120 (voice carry), geiru_drop on. Audio can dull down a long chain, especially with the turbo LoRA \u2014 listen critically at joins."
+        "text": "## Motion Context variant (~60s chain)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered. Each clip's tail latent \u2014 picture and sound \u2014 is pinned into the next clip, so motion and audio continue across joins. Works from a video reference or multiple image references in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Add references and a direction as usual. Keep resolution fixed for the whole chain.\n2. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1 (Load 0 / Save 1), Approve keeps it and queues the next, Chain runs all 5 segments automatically.\n3. For story progression, edit the direction between Approve clicks; Chain auto mode reuses one direction.\n4. To keep the final clip's ending, turn on Trim's last_clip before approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off and the ending loses 17 frames.\n5. Trimmed clips save in order (MiniMaxH3_R2V_motioncontext) ready to concatenate \u2014 but re-rolled rejects save too, so pick the kept take of each clip before joining. Each queue also re-runs the Auto Prompt call, so prompts vary slightly between clips even with an unchanged direction. Reset on the Chain node starts a new chain; Clear latents deletes the old one.\n\nSettings: context_length 22, audio_context_length 120 (voice carry), geiru_drop on. Audio can dull down a long chain, especially with the turbo LoRA \u2014 listen critically at joins."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -2022,14 +2021,6 @@
       177,
       0,
       "FLOAT"
-    ],
-    [
-      360,
-      177,
-      1,
-      141,
-      2,
-      "INT"
     ],
     [
       368,
