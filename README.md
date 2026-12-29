@@ -36,6 +36,27 @@ them — add a ref note per reference in the Story panel. Set the Story
 panel's LLM to Online service / OpenRouter with a vision-capable model;
 that key is separate from the reference manager's.
 
+## Batch queueing many films
+
+- **ARN Context Windows 60s queues natively**: press Run, change
+  references/direction, press Run again. Each queued run snapshots its
+  settings, like stock workflows. Best for many one-take films.
+- **ARN Nexus Story 60s does not queue that way**: Chain is driven by the
+  panel clip-by-clip, so changing refs/idea/chain name mid-chain corrupts
+  later clips. Instead duplicate the Nexus node — one node per film, each
+  with its own chain name, references and idea — and press Chain on each.
+  Each panel drives its own chain.
+- **ARN Motion Context Story 60s does not queue**: shared chain state
+  (latent files, Story plan) across the graph. One film at a time.
+- **Unattended batch script** `tools/arn_batch.py` (stdlib only, untested
+  on pod, `--dry-run` prints payloads): jobs JSON lists name, references
+  (files already in ComfyUI input), ref notes, idea, clips and optional
+  audio_track; see `tools/arn_batch_jobs.example.json`. It submits each
+  Nexus clip/upscale/movie sequentially via the ComfyUI API, one chain
+  folder per job, skips completed jobs on re-run. Configure the Nexus
+  panel LLM once in the UI first. On the pod:
+  `python3 arn_batch.py jobs.json --workflow "<ARN Nexus workflow json>"`
+
 Deploying this fork: build a Docker image from this repo's `Dockerfile`
 (the `build-image.yml` GitHub Actions workflow pushes
 `ghcr.io/aaronbond/comfyui-minimax:latest`) and point your
