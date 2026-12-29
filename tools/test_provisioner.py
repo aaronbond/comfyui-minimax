@@ -105,6 +105,10 @@ NVIDIA_VFX_NODE = (
     "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes.git|"
     "38d790ded00650681fa3645362efe28c8560cf40"
 )
+MOTION_CONTEXT_NODE = (
+    "https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git|"
+    "e75ffd3981c1df05fc257a338e6011343b65913b"
+)
 SOURCE_WORKFLOW_DEFAULTS = {
     "MiniMax - I2V - Auto Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, True),
@@ -113,6 +117,8 @@ SOURCE_WORKFLOW_DEFAULTS = {
     "MiniMax - R2V - Auto Prompt.json":
         (REF2VA_INT8, PIKA_REF2VA, 1, False),
     "MiniMax - R2V - Auto Prompt - Context Windows 60s.json":
+        (REF2VA_INT8, PIKA_REF2VA, 1, False),
+    "MiniMax - R2V - Auto Prompt - Motion Context 60s.json":
         (REF2VA_INT8, PIKA_REF2VA, 1, False),
     "MiniMax - T2V - Auto Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, False),
@@ -593,7 +599,7 @@ def main() -> int:
     assert custom_nodes["target"] == "image", custom_nodes
     assert custom_nodes.get("repos") == [
         LATENT_UPSCALER_NODE, REFMOD_NODE,
-        RES4LYF_NODE, NVIDIA_VFX_NODE,
+        RES4LYF_NODE, NVIDIA_VFX_NODE, MOTION_CONTEXT_NODE,
     ], (
         f"template custom-node list must preserve exact pins, got {custom_nodes}"
     )

@@ -106,7 +106,7 @@ class AutoPromptContract(unittest.TestCase):
 
     def test_r2v_key_boxes_remain_connected(self):
         paths = list((ROOT / 'workflows').rglob('*R2V*Auto Prompt*.json'))
-        self.assertEqual(len(paths), 3)
+        self.assertEqual(len(paths), 4)
         for path in paths:
             with self.subTest(workflow=path.name):
                 doc = json.loads(path.read_text())

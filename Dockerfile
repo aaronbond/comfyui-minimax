@@ -63,6 +63,11 @@ FROM ${BASE_IMAGE}
 # repo commit as the tag before it, so tag -> commit does NOT identify an
 # image's node set. Read the pack HEADs off the build log, not off git.
 ADD https://api.github.com/repos/Hearmeman24/ComfyUI-MiniMaxRefPack/git/refs/heads/main /tmp/minimax_refpack.ref
+# Same cache-buster for ComfyUI-H3-Motion-Context (NikoDemon80, GPL-3.0,
+# cloned at build time, not vendored): the Motion Context R2V workflow is
+# saved against its widget list, and ComfyUI restores widgets positionally.
+# It has no requirements.txt, so it adds no pip install to this layer.
+ADD https://api.github.com/repos/NikoDemon80/ComfyUI-H3-Motion-Context/git/refs/heads/main /tmp/h3_motion_context.ref
 # PIP_CONSTRAINT (base-owned) applies to every requirements install below.
 RUN for repo in \
     https://github.com/kijai/ComfyUI-KJNodes.git \
@@ -70,6 +75,7 @@ RUN for repo in \
     https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git \
     https://github.com/gabe-init/ComfyUI-Openrouter_node.git \
     https://github.com/xmarre/ComfyUI-Spectrum-MiniMax-H3.git \
+    https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git \
     https://github.com/Hearmeman24/ComfyUI-MiniMaxRefPack.git; \
     do \
         cd /ComfyUI/custom_nodes; \

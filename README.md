@@ -1,7 +1,7 @@
 # MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod — Context Windows fork
 
 Fork of [Hearmeman24/comfyui-minimax](https://github.com/Hearmeman24/comfyui-minimax)
-by HearmemanAI, with one addition: **MiniMax - R2V - Auto Prompt - Context
+by HearmemanAI, with two additions: **MiniMax - R2V - Auto Prompt - Context
 Windows 60s**, the reference-to-video workflow with a
 `MiniMaxH3ContextWindows` node (362-frame windows, 56-frame overlap,
 pyramid fusion, freenoise on, `split_conds_to_windows` off) between the
@@ -13,7 +13,18 @@ garbled blocks. Raise Float (duration) for longer takes, up to about 149
 seconds (the R2V node's 3600-frame cap); write one continuous scene,
 because timed cut lists do not line up across windows. The live preview
 is capped at 124 frames so the preview decoder does not try to decode the
-whole take. Everything else is upstream base H3 untouched: Ref2VA plus
+whole take.
+
+Second addition: **MiniMax - R2V - Auto Prompt - Motion Context 60s**, the
+same R2V graph with H3 Motion Context
+([NikoDemon80/ComfyUI-H3-Motion-Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context),
+GPL-3.0, cloned into the image at build time) chaining five 13.5-second
+clips into about 61 seconds. Each clip's tail latent, picture and sound, is
+pinned into the next clip, so motion and the soundtrack continue across
+joins, and each clip can be approved or re-rolled before chaining on. Use
+the Chain node's buttons instead of ComfyUI's Run button, edit the direction
+between approvals for story progression, and concatenate the trimmed clips
+in order. Everything else is upstream base H3 untouched: Ref2VA plus
 the Pika turbo LoRA at 8 steps, no distilled checkpoint swap.
 
 Deploying this fork: build a Docker image from this repo's `Dockerfile`
@@ -60,7 +71,7 @@ FYI: this template is built for CUDA 13.0 and above.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `download_minimax_h3` | true | Downloads the models and installs the fifteen MiniMax H3 workflows: seven video workflows (including R2V Context Windows 60s), three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
+| `download_minimax_h3` | true | Downloads the models and installs the sixteen MiniMax H3 workflows: eight video workflows (including R2V Context Windows 60s and R2V Motion Context 60s), three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
 | `download_minimax_image` | false | Downloads MiniMax H3 Image and installs two workflows for it, text to image and image edit, under `MiniMax H3 Image`. Follows `minimax_quant`. Works independently of `download_minimax_h3`. |
 | `download_p_h3_image` | false | Downloads P-H3 Image and installs two workflows for it, text to image and image editing, under `P-H3 Image`. Works independently of `download_minimax_h3`. |
 | `download_viggle_animate` | false | Downloads the pruned BF16 Viggle-Animate model, original full DMD LoRA, frozen conditioning, video VAE and RIFE 4.26 interpolation weights (`models/frame_interpolation`). No workflows ship for it, and this template does not install the Viggle node pack. Works independently of `download_minimax_h3`. |

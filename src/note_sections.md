@@ -3,10 +3,10 @@
 This template runs MiniMax-H3, which generates the picture and its
 soundtrack in one pass. Dialogue, footsteps, music and room tone come
 out of the same generation, with nothing to sync afterwards. Clips are
-768p, 4 to 15 seconds, at 24 fps (longer with the Context Windows R2V
-workflow below).
+768p, 4 to 15 seconds, at 24 fps (longer with the Context Windows and
+Motion Context R2V workflows below).
 
-It comes with fifteen MiniMax H3 workflows. These are the standard ones:
+It comes with sixteen MiniMax H3 workflows. These are the standard ones:
 
 - MiniMax - T2V - Custom Prompt: text to video and audio.
 - MiniMax - T2V - Auto Prompt: same, but writes the full H3 prompt for
@@ -20,6 +20,12 @@ It comes with fifteen MiniMax H3 workflows. These are the standard ones:
   for long takes past the 15-second single-pass limit. Raise Float
   (duration) for longer, up to about 149 seconds; write one continuous
   scene, because timed cut lists do not line up across windows.
+- MiniMax - R2V - Auto Prompt - Motion Context 60s: the same R2V graph
+  chaining five 13.5-second clips (about 61 seconds) with H3 Motion
+  Context, each clip continuing the previous clip's motion and sound.
+  Use the Chain node's buttons, not ComfyUI's Run button; approve or
+  re-roll each clip, edit the direction between approvals, then
+  concatenate the trimmed clips in order.
 
 The MiniMax H3/Upscaling folder adds five upscaling variants
 of the curated T2V, I2V and R2V workflows.
