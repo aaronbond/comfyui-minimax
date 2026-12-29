@@ -1,46 +1,36 @@
-# MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod — FastH3 OmniRef fork
+# MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod — Context Windows fork
 
 Fork of [Hearmeman24/comfyui-minimax](https://github.com/Hearmeman24/comfyui-minimax)
-by HearmemanAI. The one functional change: the plain reference-to-video
-workflow (**MiniMax - R2V - Auto Prompt**, the multiple-reference-images
-workflow) loads **FastH3 OmniRef**
-(`fasth3_omniref_8step_pruned_int8_convrot.safetensors` from
-[FastVideo/FastH3-Omni-Comfy](https://huggingface.co/FastVideo/FastH3-Omni-Comfy)),
-the 8-step distilled R2V checkpoint, with BlockSparseAttention on `vsa`
-(keep 10%) instead of base MiniMax H3 Ref2VA plus the Pika turbo LoRA.
-Sampler settings are unchanged and already match the distilled recipe:
-euler, simple, 8 steps, guidance 1.0 (BasicGuider), sigma shift 12 video /
-3 audio. Everything else — T2V, I2V, RefMod, the five Upscaling workflows,
-the Qwen3-VL text encoder, both VAEs and ComfyUI-MiniMaxRefPack — is
-upstream base H3, untouched. OmniRef is distilled for reference-to-video
-only, so it deliberately does not replace the FL2VA checkpoint behind
-T2V/I2V.
+by HearmemanAI, with one addition: **MiniMax - R2V - Auto Prompt - Context
+Windows 60s**, the reference-to-video workflow with a
+`MiniMaxH3ContextWindows` node (362-frame windows, 56-frame overlap,
+pyramid fusion, freenoise on, `split_conds_to_windows` off) between the
+sigma shift and the guider, and duration preset to 60 seconds (1450
+frames), from a video reference or multiple image references. That
+samples a long take in overlapping windows instead of one
+pass past H3's 15-second trained range, which otherwise comes out as
+garbled blocks. Raise Float (duration) for longer takes, up to about 149
+seconds (the R2V node's 3600-frame cap); write one continuous scene,
+because timed cut lists do not line up across windows. The live preview
+is capped at 124 frames so the preview decoder does not try to decode the
+whole take. Everything else is upstream base H3 untouched: Ref2VA plus
+the Pika turbo LoRA at 8 steps, no distilled checkpoint swap.
 
 Deploying this fork: build a Docker image from this repo's `Dockerfile`
-and point your RunPod template at that image. Do not reuse the upstream
-template/image: the entrypoint syncs the template repo at boot, and this
-fork's `src/start_script.sh` / `template.json` point at
-`aaronbond/comfyui-minimax` (master) so a pod boots with these workflows
-instead of overwriting them with upstream's. The base image already ships
-ComfyUI 0.48.0, above the 0.43.0 floor FastH3 OmniRef needs; no extra
-custom nodes are required for the INT8 ConvRot checkpoint.
-
-Environment variables for the FastH3 setup (full list below):
-
-| Variable | Value |
-|---|---|
-| `download_minimax_h3` | `true` (already the template default) |
-| `minimax_quant` | `int8` (default; OmniRef INT8 ConvRot). `bf16`/`false` swaps in OmniRef BF16 plus full base BF16. `fp8` keeps OmniRef INT8; `nvfp4` swaps in the OmniRef NVFP4 QAD build (Blackwell only, e.g. RTX 50xx / RTX PRO 6000). |
-| `HF_TOKEN` | optional; raises the Hugging Face rate limit on first boot |
-
-Downloads are skip-if-present on the network volume, so redeploys on the
-same volume do not re-download the 22 GB OmniRef file. To go back to
-upstream base-H3 R2V, deploy the upstream template; in this fork the
-Upscaling R2V and RefMod workflows still run base Ref2VA.
+(the `build-image.yml` GitHub Actions workflow pushes
+`ghcr.io/aaronbond/comfyui-minimax:latest`) and point your
+RunPod template at that image. Do not reuse the upstream template/image:
+the entrypoint syncs the template repo at boot, and this fork's
+`src/start_script.sh` / `template.json` point at
+`aaronbond/comfyui-minimax` (master) so a pod boots with
+these workflows instead of overwriting them with upstream's. The base
+image ships ComfyUI 0.48.0, above the 0.44.0 floor
+`MiniMaxH3ContextWindows` needs.
 
 MiniMax-H3 generates the picture and a 32 kHz stereo soundtrack in one pass. Dialogue, room tone,
 footsteps and score come out of the same generation, so there is no separate TTS or lip-sync step.
-Clips are 768p, 4 to 15 seconds, at 24 fps.
+Clips are 768p, 4 to 15 seconds, at 24 fps (longer with the Context
+Windows R2V workflow above).
 
 ## Before you deploy
 
@@ -50,9 +40,9 @@ Click Edit Template and open the environment variables tab. `download_minimax_h3
 to true, so leave it on. A pod without it boots a working but empty ComfyUI, with no models and
 no MiniMax H3 workflows. The full list is in the next section.
 
-Give the pod a network volume of at least 140 GB for the default quantized models (this fork
-adds the 22 GB FastH3 OmniRef checkpoint on top of the base set). 150 GB is comfortable and
-leaves room for your outputs. Full bf16 is much larger: use at least 240 GB.
+Give the pod a network volume of at least 110 GB for the default quantized models. 120 GB is
+comfortable and leaves room for your outputs. Full bf16 is much larger: use at least 200 GB, or
+220 GB to leave comfortable output space.
 
 If you want your own CivitAI LoRAs or checkpoints on the pod, set `civitai_token` and the ID
 variables below. The steps are
@@ -70,11 +60,11 @@ FYI: this template is built for CUDA 13.0 and above.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `download_minimax_h3` | true | Downloads the models and installs the fourteen MiniMax H3 workflows: six video workflows, three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
+| `download_minimax_h3` | true | Downloads the models and installs the fifteen MiniMax H3 workflows: seven video workflows (including R2V Context Windows 60s), three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
 | `download_minimax_image` | false | Downloads MiniMax H3 Image and installs two workflows for it, text to image and image edit, under `MiniMax H3 Image`. Follows `minimax_quant`. Works independently of `download_minimax_h3`. |
 | `download_p_h3_image` | false | Downloads P-H3 Image and installs two workflows for it, text to image and image editing, under `P-H3 Image`. Works independently of `download_minimax_h3`. |
 | `download_viggle_animate` | false | Downloads the pruned BF16 Viggle-Animate model, original full DMD LoRA, frozen conditioning, video VAE and RIFE 4.26 interpolation weights (`models/frame_interpolation`). No workflows ship for it, and this template does not install the Viggle node pack. Works independently of `download_minimax_h3`. |
-| `minimax_quant` | int8 | Which build to download: int8, fp8, nvfp4, or bf16 (also accepted as false) for the full base. The plain R2V workflow follows it for FastH3 OmniRef: INT8 ConvRot on int8/fp8, NVFP4 QAD on nvfp4 (Blackwell only), BF16 on bf16/false. You can leave this alone. |
+| `minimax_quant` | int8 | Which build to download: int8, fp8, nvfp4, or bf16 (also accepted as false) for the full base. You can leave this alone. |
 | `LLM_KEY` | empty | Optional fallback when the OpenRouter API Key box is blank. I2V/T2V use OpenRouter Simple: box value, then `OPENROUTER_API_KEY`, then `LLM_KEY`. R2V keeps its Reference Pack key box. |
 | `civitai_token` | empty | Your CivitAI API token |
 | `CIVITAI_LORAS` | empty | Comma-separated CivitAI version IDs. They go to `models/loras`. |
@@ -83,8 +73,8 @@ FYI: this template is built for CUDA 13.0 and above.
 
 About `minimax_quant`: the default int8 runs natively on every GPU RunPod rents and the workflows
 are already set up for it. fp8 is native on 4090, L40, H100, H200 and RTX 50xx cards and emulated
-on anything older, which makes it slower there. nvfp4 downloads the fp8 base files plus the FastH3 OmniRef NVFP4 QAD
-build, which only accelerates on Blackwell (RTX 50xx / RTX PRO 6000). Set `minimax_quant` to `bf16` (or the existing `false` value) to download
+on anything older, which makes it slower there. nvfp4 downloads the same files as fp8 and only
+accelerates on RTX 50xx. Set `minimax_quant` to `bf16` (or the existing `false` value) to download
 the full `minimax_h3_fl2va_bf16.safetensors` and `minimax_h3_ref2va_bf16.safetensors` diffusion models
 instead. The text encoder, VAEs, and bundled Turbo LoRAs stay the same. Only the profile you ask for is downloaded and the workflows are pointed
 at those files for you, so you never touch a dropdown.
@@ -104,10 +94,8 @@ The same download also fetches Comfy-Org's int8 Sol video decoder,
 `minimax_h3_sol_vae_int8_convrot.safetensors` (about 1.85 GB), into `models/vae`. The bundled
 workflows stay on `minimax_h3_video_vae_fp16.safetensors`, because image-to-video and RefMod still
 encode with that VAE. Select the Sol file in the VAE dropdown when you want the faster decoder.
-The default turbo LoRAs are the Pika 8-step HD builds: FL2VA for T2V and I2V, Ref2VA for the
-R2V Upscaling draft and IC refine. The plain R2V workflow uses no turbo LoRA: FastH3 OmniRef
-is already distilled to 8 steps. The latest LightX2V 8-step builds (FL2V v1.2 and Ref2V v1.1)
-are also downloaded as manual options.
+The default turbo LoRAs are the Pika 8-step HD builds: FL2VA for T2V and I2V, Ref2VA for R2V. The
+latest LightX2V 8-step builds (FL2V v1.2 and Ref2V v1.1) are also downloaded as manual options.
 
 ## MiniMax H3 Image
 

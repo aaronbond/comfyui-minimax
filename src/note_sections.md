@@ -3,9 +3,10 @@
 This template runs MiniMax-H3, which generates the picture and its
 soundtrack in one pass. Dialogue, footsteps, music and room tone come
 out of the same generation, with nothing to sync afterwards. Clips are
-768p, 4 to 15 seconds, at 24 fps.
+768p, 4 to 15 seconds, at 24 fps (longer with the Context Windows R2V
+workflow below).
 
-It comes with fifteen workflows. These are the six standard workflows:
+It comes with fifteen MiniMax H3 workflows. These are the standard ones:
 
 - MiniMax - T2V - Custom Prompt: text to video and audio.
 - MiniMax - T2V - Auto Prompt: same, but writes the full H3 prompt for
@@ -14,6 +15,11 @@ It comes with fifteen workflows. These are the six standard workflows:
 - MiniMax - I2V - Auto Prompt: same, with the prompt written for you.
 - MiniMax - R2V - Auto Prompt: reference-driven, with the reference
   manager and the prompt written for you. See below.
+- MiniMax - R2V - Auto Prompt - Context Windows 60s: the same R2V graph
+  with MiniMaxH3ContextWindows (362/56) and duration preset to 60 seconds,
+  for long takes past the 15-second single-pass limit. Raise Float
+  (duration) for longer, up to about 149 seconds; write one continuous
+  scene, because timed cut lists do not line up across windows.
 
 The MiniMax H3/Upscaling folder adds five upscaling variants
 of the curated T2V, I2V and R2V workflows.
@@ -33,7 +39,7 @@ volume. Creation needs a VAE, not the diffusion model. Voice identity transfer
 is not validated. Refresh RefMods in the loader after saving a new reference.
 These references preserve appearance and other content; they do not train H3.
 
-The three Auto Prompt workflows need an OpenRouter key. Set the LLM_KEY
+The Auto Prompt workflows need an OpenRouter key. Set the LLM_KEY
 variable to your key, or paste it into the OpenRouter API Key node in
 the graph. Prompt writing is billed by OpenRouter; everything else runs
 on your pod.
@@ -118,7 +124,7 @@ rents and the workflows are already set up for it.
 |---|---|
 | int8 (default) | The int8 model. Works well everywhere. |
 | fp8 | The fp8 model. Native on 4090, L40, H100, H200 and RTX 50xx cards. Slower than int8 on older cards. |
-| nvfp4 | FP8 base files plus FastH3 OmniRef NVFP4 QAD. Blackwell only (RTX 50xx / RTX PRO 6000). |
+| nvfp4 | Same files as fp8. NVFP4 only accelerates on Blackwell cards (RTX 50xx); other GPUs fall back. |
 | false | The full bf16 FL2VA and Ref2VA models. Needs a much larger network volume. |
 
 The text encoder is the same int8 build whichever quant you pick. Only
@@ -126,31 +132,21 @@ the quant you ask for is downloaded, and the workflows are pointed at
 those files automatically, so you never touch a dropdown. If you set a
 value that is not on the list, the pod tells you and uses int8.
 
-The default quantized set needs at least a 140 GB network volume (it now
-includes the 22 GB FastH3 OmniRef checkpoint as well as base H3). The full
-bf16 set needs at least 240 GB to leave comfortable room for outputs.
+The default quantized set needs at least a 110 GB network volume. The full
+bf16 set needs at least 200 GB; 220 GB leaves comfortable room for outputs.
 
-## FastH3 OmniRef R2V and Turbo LoRAs
+## Turbo LoRAs
 
-The plain R2V workflow (MiniMax - R2V - Auto Prompt) runs FastH3 OmniRef,
-the 8-step distilled reference-to-video checkpoint, with no turbo LoRA:
-Euler, Simple, 8 steps, shift 12 video / 3 audio, and BlockSparseAttention
-on vsa with keep_percent 10. Do not stack a turbo LoRA on it, and do not
-change the step count. minimax_quant=bf16 (or false) swaps it for the
-OmniRef BF16 build; int8/fp8 use the INT8 ConvRot build and nvfp4 uses
-the NVFP4 QAD build (Blackwell only).
-
-The T2V and I2V workflows, RefMod and all five Upscaling workflows still
-use base MiniMax H3. T2V/I2V make the draft with a Pika 8-step turbo LoRA.
-The template also downloads the latest LightX2V 8-step builds as manual
-options.
+The T2V, I2V and R2V workflows make the draft with a Pika 8-step turbo
+LoRA: Euler, Simple, 8 steps, shift 12 video / 3 audio. The template also
+downloads the latest LightX2V 8-step builds as manual options.
 
 | LoRA in the dropdown | Steps | Used by |
 |---|---|---|
 | pika_h3_flex_turbo_8step_hd_fl2va | 8 | T2V and I2V |
-| pika_h3_flex_turbo_8step_hd_ref2va | 8 | R2V Upscaling / IC refine |
+| pika_h3_flex_turbo_8step_hd_ref2va | 8 | R2V |
 | minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16 | 8 | Manual option for T2V and I2V |
-| minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16 | 8 | Manual option for base Ref2VA |
+| minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16 | 8 | Manual option for R2V |
 
 ## Sol video decoder
 

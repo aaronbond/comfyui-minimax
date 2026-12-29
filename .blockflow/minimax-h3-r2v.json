@@ -40,7 +40,7 @@
       },
       "class_type": "VHS_VideoCombine",
       "_meta": {
-        "title": "Video Combine \ud83c\udfa5\ud83c\udd65\ud83c\udd57\ud83c\udd62",
+        "title": "Video Combine 🎥🅥🅗🅢",
         "cnr_id": "comfyui-videohelpersuite",
         "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
         "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b"
@@ -130,7 +130,7 @@
     },
     "135": {
       "inputs": {
-        "unet_name": "fasth3_omniref_8step_pruned_int8_convrot.safetensors",
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
         "weight_dtype": "default"
       },
       "class_type": "UNETLoader",
@@ -145,7 +145,7 @@
         "PowerLoraLoaderHeaderWidget": {
           "type": "PowerLoraLoaderHeaderWidget"
         },
-        "\u2795 Add Lora": "",
+        "➕ Add Lora": "",
         "model": [
           "141",
           0
@@ -259,25 +259,18 @@
     },
     "158": {
       "inputs": {
-        "selection": "vsa",
-        "selection.keep_percent": 10,
-        "start_percent": 0,
-        "end_percent": 1,
-        "dense_blocks": "",
-        "min_tokens": 12288,
-        "extra_tokens": 256,
-        "sink_conditioning": "exact_kv_and_rows",
-        "verbose": false,
+        "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+        "strength_model": 1,
         "model": [
           "137",
           0
         ]
       },
-      "class_type": "BlockSparseAttention",
+      "class_type": "LoraLoaderModelOnly",
       "_meta": {
-        "title": "FastH3 VSA (Always On, Don't Touch)",
+        "title": "Turbo LoRA (Always On, Don't Touch)",
         "cnr_id": "comfy-core",
-        "ver": "0.43.0"
+        "ver": "0.30.1"
       }
     },
     "177": {
@@ -645,11 +638,15 @@
     },
     {
       "folder": "diffusion_models",
-      "name": "fasth3_omniref_8step_pruned_int8_convrot.safetensors"
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
     },
     {
       "folder": "vae_approx",
       "name": "taeh3.safetensors"
+    },
+    {
+      "folder": "loras",
+      "name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors"
     }
   ],
   "loras": {

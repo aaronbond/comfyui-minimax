@@ -97,20 +97,6 @@ SOL_VAE_URL = (
 EXTRA_MODELS = BUNDLED_LORAS + [LATENT_UPSCALER, SOL_VAE]
 FL2VA_INT8 = "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
 REF2VA_INT8 = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
-# Fork change: plain R2V runs FastH3 OmniRef (8-step distilled, VSA, no
-# turbo LoRA) via the profiles' "omniref" role. RefMod and the Upscaling
-# workflows stay on base Ref2VA, so both checkpoints are queued.
-OMNIREF_INT8 = "fasth3_omniref_8step_pruned_int8_convrot.safetensors"
-OMNIREF_BF16 = "fasth3_omniref_8step_pruned_bf16.safetensors"
-OMNIREF_NVFP4 = "fasth3_omniref_qad_nvfp4_comfy.safetensors"
-OMNIREF_URLS = {
-    name: "https://huggingface.co/FastVideo/FastH3-Omni-Comfy/resolve/"
-          f"main/diffusion_models/{name}"
-    for name in (OMNIREF_INT8, OMNIREF_BF16)
-}
-OMNIREF_URLS[OMNIREF_NVFP4] = (
-    "https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy/"
-    f"resolve/main/{OMNIREF_NVFP4}")
 RES4LYF_NODE = (
     "https://github.com/ClownsharkBatwing/RES4LYF.git|"
     "56e44755d866c87ff9cb4b6608c8e42155db6ecc"
@@ -125,7 +111,9 @@ SOURCE_WORKFLOW_DEFAULTS = {
     "MiniMax - I2V - Custom Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, True),
     "MiniMax - R2V - Auto Prompt.json":
-        (OMNIREF_INT8, None, None, False),
+        (REF2VA_INT8, PIKA_REF2VA, 1, False),
+    "MiniMax - R2V - Auto Prompt - Context Windows 60s.json":
+        (REF2VA_INT8, PIKA_REF2VA, 1, False),
     "MiniMax - T2V - Auto Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, False),
     "MiniMax - T2V - Custom Prompt.json":
@@ -397,8 +385,7 @@ def assert_source_workflows(registry: dict) -> None:
                 expected_lora_widget
             ), f"{name}: named character LoRA widget is not the safe placeholder"
 
-    video_workflows = {name: (None if name.startswith("MiniMax - R2V")
-                              else PIKA_FL2VA)
+    video_workflows = {name: PIKA_REF2VA if "R2V" in name else PIKA_FL2VA
                        for name in SOURCE_WORKFLOW_DEFAULTS}
     video_workflows |= {
         f"Upscaling/{name}": PIKA_REF2VA if "R2V" in name else PIKA_FL2VA
@@ -421,22 +408,12 @@ def assert_source_workflows(registry: dict) -> None:
                    for node in nodes["VHS_VideoCombine"]), (
             f"{name}: stale video preview remains"
         )
-        expected_nodes = [
+        for node_type, values in (
+            ("LoraLoaderModelOnly", [pika, 1]),
             ("KSamplerSelect", ["euler"]),
             ("BasicScheduler", ["simple", 8, 1]),
             ("MiniMaxH3SigmaShift", [12, 3]),
-        ]
-        if pika is None:
-            # FastH3 OmniRef: distilled, so VSA instead of a turbo LoRA.
-            assert "LoraLoaderModelOnly" not in nodes, (
-                f"{name}: turbo LoRA must not stack on OmniRef")
-            expected_nodes.append((
-                "BlockSparseAttention",
-                ["vsa", 10, 0, 1, "", 12288, 256,
-                 "exact_kv_and_rows", False]))
-        else:
-            expected_nodes.append(("LoraLoaderModelOnly", [pika, 1]))
-        for node_type, values in expected_nodes:
+        ):
             assert [node["widgets_values"] for node in nodes[node_type]] == [
                 values], f"{name}: {node_type} drifted from {values}"
 
@@ -461,19 +438,14 @@ def assert_source_workflows(registry: dict) -> None:
 
         lora_nodes = [node for node in doc["nodes"]
                       if node.get("type") == "LoraLoaderModelOnly"]
-        if lora is None:
-            assert not lora_nodes, (
-                f"{name}: distilled checkpoint must not carry a Turbo LoRA")
-        else:
-            assert len(lora_nodes) == 1, (
-                f"{name}: expected one Turbo LoRA loader")
-            lora_node = lora_nodes[0]
-            assert lora_node.get("widgets_values") == [lora, strength], (
-                f"{name}: Turbo LoRA does not match its 8-step schedule"
-            )
-            assert lora_node.get("widgets_values_named") == {
-                "lora_name": lora, "strength_model": strength,
-            }, f"{name}: named Turbo LoRA values drifted"
+        assert len(lora_nodes) == 1, f"{name}: expected one Turbo LoRA loader"
+        lora_node = lora_nodes[0]
+        assert lora_node.get("widgets_values") == [lora, strength], (
+            f"{name}: Turbo LoRA does not match its 8-step schedule"
+        )
+        assert lora_node.get("widgets_values_named") == {
+            "lora_name": lora, "strength_model": strength,
+        }, f"{name}: named Turbo LoRA values drifted"
 
         schedulers = [node for node in doc["nodes"]
                       if node.get("type") == "BasicScheduler"]
@@ -495,8 +467,7 @@ def assert_source_workflows(registry: dict) -> None:
             ], f"{name}: stale local image default remains"
 
     print("✅ all fifteen workflow graphs have internally consistent links")
-    print("✅ ten video workflows draft at Euler/Simple, 8 steps, shift 12/3 "
-          "(plain R2V on FastH3 OmniRef + VSA, the rest Pika turbo)")
+    print("✅ ten video workflows draft with Pika, Euler/Simple, 8 steps, shift 12/3")
     print("✅ five upscaling workflows use the IC Upscale and RTX Finish chain")
 
 
@@ -522,25 +493,13 @@ def main() -> int:
     assert set(profiles) == {"int8", "fp8", "nvfp4", "false", "bf16"}, profiles
     quantized = {
         p[role] for p in profiles.values()
-        for role in ("fl2va", "ref2va", "text_encoder", "omniref")
+        for role in ("fl2va", "ref2va", "text_encoder")
     }
     diffusion_models = {
         profile[role]
         for profile in profiles.values()
-        for role in ("fl2va", "ref2va", "omniref")
+        for role in ("fl2va", "ref2va")
     }
-    for quant, profile in profiles.items():
-        expected_omniref = (OMNIREF_BF16 if quant in ("false", "bf16")
-                            else OMNIREF_NVFP4 if quant == "nvfp4"
-                            else OMNIREF_INT8)
-        assert profile["omniref"] == expected_omniref, (
-            f"{quant}: omniref is {profile['omniref']}, "
-            f"expected {expected_omniref}")
-    for name, url in OMNIREF_URLS.items():
-        assert registry[name]["url"] == url, (
-            f"{name}: unexpected OmniRef URL {registry[name]['url']}")
-        assert registry[name]["subdir"] == "diffusion_models", name
-    print("✅ FastH3 OmniRef follows minimax_quant (INT8, NVFP4 QAD on nvfp4, BF16 on bf16/false)")
 
     assert {role: profiles["false"][role] for role in BF16_MODELS} == (
         BF16_MODELS
@@ -747,7 +706,7 @@ def main() -> int:
 
             wanted = {
                 profiles[key][role]
-                for role in ("fl2va", "ref2va", "text_encoder", "omniref")
+                for role in ("fl2va", "ref2va", "text_encoder")
             }
             got = declared(dst, quantized, registry)
             assert got == wanted, (
@@ -760,8 +719,7 @@ def main() -> int:
             )
             selected_diffusion = downloaded & diffusion_models
             wanted_diffusion = {
-                profiles[key]["fl2va"], profiles[key]["ref2va"],
-                profiles[key]["omniref"],
+                profiles[key]["fl2va"], profiles[key]["ref2va"]
             }
             assert selected_diffusion == wanted_diffusion, (
                 f"{label}: queued diffusion files {sorted(selected_diffusion)}, "

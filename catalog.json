@@ -128,7 +128,7 @@
       "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
       "title": "MiniMax H3 reference to video · Auto Prompt",
       "description": "Consistent AI characters in video: give MiniMax H3 image, video or audio references and let AI write the prompt. Sound included.",
-      "model": "FastH3 OmniRef (MiniMax H3)",
+      "model": "MiniMax H3",
       "output": "Video",
       "tags": [
         "MiniMax H3",
@@ -173,8 +173,8 @@
           "value": "simple"
         },
         {
-          "label": "Checkpoint",
-          "value": "FastH3 OmniRef 8-step INT8 ConvRot, VSA keep 10%"
+          "label": "Turbo LoRA",
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
@@ -183,6 +183,80 @@
         {
           "label": "Shift",
           "value": "12 video, 3 audio"
+        }
+      ]
+    },
+    {
+      "id": "minimax-h3-reference-to-video-context-windows",
+      "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
+      "title": "MiniMax H3 reference to video · Context Windows 60s",
+      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "reference-to-video",
+        "auto-prompt",
+        "audio",
+        "context-windows",
+        "long-video",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-29T05:52:00Z",
+      "notes": [
+        "Duration is preset to 60 seconds (1450 frames). Change Float (duration) for shorter or longer takes, up to about 149 seconds.",
+        "Write one continuous scene; timed cut lists do not line up across context windows.",
+        "Add your OpenRouter API key to use Auto Prompt."
+      ],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Video",
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "The R2V Auto Prompt workflow with **MiniMaxH3ContextWindows** (362-frame windows, 56-frame overlap) between the sigma shift and the guider, so a take can run past MiniMax H3's 15-second single-pass trained range. Duration is preset to 60 seconds; references condition every window and audio stays in sync across seams. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references in the reference manager.\n3. Type a short direction for one continuous scene and run it.\n\nIf seams ghost on fast motion, raise context_overlap before changing context_length.",
+      "settings": [
+        {
+          "label": "GPU",
+          "value": [
+            "H100",
+            "H200",
+            "RTX PRO 6000",
+            "RTX 5090"
+          ]
+        },
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Scheduler",
+          "value": "simple"
+        },
+        {
+          "label": "Turbo LoRA",
+          "value": "Pika 8-step turbo LoRA"
+        },
+        {
+          "label": "Steps",
+          "value": "8"
+        },
+        {
+          "label": "Shift",
+          "value": "12 video, 3 audio"
+        },
+        {
+          "label": "Context windows",
+          "value": "362 frames, 56 overlap, pyramid"
+        },
+        {
+          "label": "Duration preset",
+          "value": "60 seconds (1450 frames)"
         }
       ]
     },
