@@ -293,7 +293,7 @@
         "Video",
         "Audio"
       ],
-      "body": "The Motion Context 60s workflow with the pack's **Story** node writing the prompts: you give one idea for the whole film and the LLM plans it and writes each of the five chained clips' prompts, each picking up where the last clip ended. References still load through Hearmeman's reference manager; its Auto Prompt output is unused. Each clip's tail latent, picture and sound, is pinned into the next clip's head, so motion and the soundtrack continue across joins. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your image, video or audio references in the reference manager.\n2. In the Story panel, write the whole-film idea, add a ref note per reference, and set the LLM to Online service / OpenRouter.\n3. Use the Chain node's Run/Re-roll, Approve and Chain buttons instead of ComfyUI's Run button. Approve writes the next clip; re-roll reuses the clip's prompt.\n4. Concatenate the trimmed clips in order.\n\nAudio can dull down a long chain, especially with the turbo LoRA.",
+      "body": "The Motion Context chain with the pack's **Story** node writing the prompts: you give one idea for the whole film and the LLM plans it and writes each of the five chained clips' prompts, each picking up where the last clip ended. References still load through Hearmeman's reference manager; its Auto Prompt output is unused. Each clip's tail latent, picture and sound, is pinned into the next clip's head, so motion and the soundtrack continue across joins. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your image, video or audio references in the reference manager.\n2. In the Story panel, write the whole-film idea, add a ref note per reference, and set the LLM to Online service / OpenRouter.\n3. Use the Chain node's Run/Re-roll, Approve and Chain buttons instead of ComfyUI's Run button. Approve writes the next clip; re-roll reuses the clip's prompt.\n4. Concatenate the trimmed clips in order.\n\nAudio can dull down a long chain, especially with the turbo LoRA.",
       "settings": [
         {
           "label": "GPU",
@@ -1116,7 +1116,8 @@
       "notes": [
         "Everything is in the single Nexus panel; follow the START HERE note. Turn off ComfyUI Nodes 2.0 if the panel misbehaves.",
         "First time: set the panel LLM to Online service / OpenRouter with a vision-capable model and key.",
-        "Preset: 5 clips x 328 frames (13.5s), 1344x768, Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie."
+        "Preset: 5 clips x 328 frames (13.5s), 1344x768, Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie.",
+        "int8 preset: on fp8/nvfp4/bf16 pods, pick the downloaded model file in the Nexus Model section."
       ],
       "difficulty": "Advanced",
       "inputs": [

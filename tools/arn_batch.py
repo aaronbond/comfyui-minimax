@@ -89,10 +89,13 @@ def job_state(base, job):
     if not name:
         raise SystemExit("job needs a name")
     clips = int(job.get("clips", 5))
+    if clips < 1:
+        raise SystemExit(f"job {job.get('name')}: clips must be >= 1")
     images, videos, audios = classify(job.get("references", []),
                                        job.get("ref_notes"))
     st.update({
         "chain_folder": f"arn_{name}",
+        "token_budget": int(job.get("token_budget", 74752)),
         "clip_index": 1,
         "segments": clips,
         "ref_images": images,
@@ -157,6 +160,7 @@ def main():
     if not workflow:
         for cand in (
             "workflows/MiniMax H3/ARN - MiniMax - Nexus Story 60s.json",
+            "/workspace/ComfyUI/user/default/workflows/MiniMax H3/ARN - MiniMax - Nexus Story 60s.json",
             "/workspace/ComfyUI/user/default/workflows/ARN - MiniMax - Nexus Story 60s.json",
             os.path.expanduser("~/ARN - MiniMax - Nexus Story 60s.json"),
         ):
@@ -175,8 +179,13 @@ def main():
     if os.path.exists(state_path):
         done = json.load(open(state_path))
 
+    seen = set()
     for job in jobs:
         name = job["name"]
+        key = re.sub(r"[^A-Za-z0-9_-]+", "_", name).strip("_")
+        if key in seen:
+            raise SystemExit(f"duplicate/colliding job name: {name}")
+        seen.add(key)
         if done.get(name) == "complete" and not args.force:
             print(f"skip {name} (complete; --force redoes)")
             continue

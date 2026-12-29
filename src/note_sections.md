@@ -30,8 +30,8 @@ It comes with seventeen MiniMax H3 workflows. These are the standard ones:
   with the pack's Story node writing the prompts from one whole-film idea
   in the Story panel. References load through the reference manager (its
   prompt output is unused); add a ref note per reference in the Story
-  panel, and set its LLM to Online service / OpenRouter. Chain buttons as
-  above; Approve writes the next clip, re-roll reuses its prompt.
+  panel, and set its LLM to Online service / OpenRouter. Use the Chain
+  node's buttons; Approve writes the next clip, re-roll reuses its prompt.
 
 The MiniMax H3/Upscaling folder adds five upscaling variants
 of the curated T2V, I2V and R2V workflows.

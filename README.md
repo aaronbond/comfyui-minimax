@@ -20,7 +20,9 @@ Context pack's all-in-one Nexus panel preset to the same recipe (Reference
 mode, Story prompts, 5 clips x 328 frames, Pika turbo 8 steps) with
 auto-upscale on Approve (1.5x latent upscale + refine), 48fps RIFE
 smoothing, sharpen 0.35, an optional long audio track sliced per clip, and
-Create movie instead of manual concatenation. Everything happens in the
+Create movie instead of manual concatenation. The Nexus preset names the
+int8 model file directly, so on fp8/nvfp4/bf16 pods pick the downloaded
+model in its Model section. Everything happens in the
 single panel; follow its START HERE note. Upscaling uses
 Comfyui-MMH3-UltimateUpscale (bbaudio-2025, MIT, cloned into the image at
 build time) and the provisioned latent upscaler + RIFE models.
