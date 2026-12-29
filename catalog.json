@@ -335,6 +335,84 @@
       ]
     },
     {
+      "id": "minimax-h3-reference-to-video-motion-context-story",
+      "file": "workflows/MiniMax H3/MiniMax - R2V - Motion Context Story 60s.json",
+      "title": "MiniMax H3 reference to video · Motion Context Story 60s",
+      "description": "Minute-long reference-to-video from one story idea: the Motion Context Story LLM plans the film and writes each chained clip’s prompt in turn, from a video reference or multiple images, sound included.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "reference-to-video",
+        "motion-context",
+        "story",
+        "audio",
+        "long-video",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-29T06:56:00Z",
+      "notes": [
+        "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip’s prompt. Use the Chain node buttons, not ComfyUI’s Run button.",
+        "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
+        "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM."
+      ],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Video",
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "The Motion Context 60s workflow with the pack's **Story** node writing the prompts: you give one idea for the whole film and the LLM plans it and writes each of the five chained clips' prompts, each picking up where the last clip ended. References still load through Hearmeman's reference manager; its Auto Prompt output is unused. Each clip's tail latent, picture and sound, is pinned into the next clip's head, so motion and the soundtrack continue across joins. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your image, video or audio references in the reference manager.\n2. In the Story panel, write the whole-film idea, add a ref note per reference, and set the LLM to Online service / OpenRouter.\n3. Use the Chain node's Run/Re-roll, Approve and Chain buttons instead of ComfyUI's Run button. Approve writes the next clip; re-roll reuses the clip's prompt.\n4. Concatenate the trimmed clips in order.\n\nAudio can dull down a long chain, especially with the turbo LoRA.",
+      "settings": [
+        {
+          "label": "GPU",
+          "value": [
+            "H100",
+            "H200",
+            "RTX PRO 6000",
+            "RTX 5090"
+          ]
+        },
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Scheduler",
+          "value": "simple"
+        },
+        {
+          "label": "Turbo LoRA",
+          "value": "Pika 8-step turbo LoRA"
+        },
+        {
+          "label": "Steps",
+          "value": "8"
+        },
+        {
+          "label": "Shift",
+          "value": "12 video, 3 audio"
+        },
+        {
+          "label": "Chain",
+          "value": "5 clips × 13.5 seconds (about 61 seconds delivered)"
+        },
+        {
+          "label": "Motion Context",
+          "value": "context 22, audio context 120, geiru_drop on"
+        },
+        {
+          "label": "Story",
+          "value": "5 clips, 328 frames/clip, one idea"
+        }
+      ]
+    },
+    {
       "id": "minimax-h3-refmod",
       "file": "workflows/MiniMax H3/MiniMax - RefMod.json",
       "title": "MiniMax H3 RefMod",

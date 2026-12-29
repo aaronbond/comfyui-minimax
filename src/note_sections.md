@@ -6,7 +6,7 @@ out of the same generation, with nothing to sync afterwards. Clips are
 768p, 4 to 15 seconds, at 24 fps (longer with the Context Windows and
 Motion Context R2V workflows below).
 
-It comes with sixteen MiniMax H3 workflows. These are the standard ones:
+It comes with seventeen MiniMax H3 workflows. These are the standard ones:
 
 - MiniMax - T2V - Custom Prompt: text to video and audio.
 - MiniMax - T2V - Auto Prompt: same, but writes the full H3 prompt for
@@ -26,6 +26,12 @@ It comes with sixteen MiniMax H3 workflows. These are the standard ones:
   Use the Chain node's buttons, not ComfyUI's Run button; approve or
   re-roll each clip, edit the direction between approvals, then
   concatenate the trimmed clips in order.
+- MiniMax - R2V - Motion Context Story 60s: the Motion Context chain
+  with the pack's Story node writing the prompts from one whole-film idea
+  in the Story panel. References load through the reference manager (its
+  prompt output is unused); add a ref note per reference in the Story
+  panel, and set its LLM to Online service / OpenRouter. Chain buttons as
+  above; Approve writes the next clip, re-roll reuses its prompt.
 
 The MiniMax H3/Upscaling folder adds five upscaling variants
 of the curated T2V, I2V and R2V workflows.

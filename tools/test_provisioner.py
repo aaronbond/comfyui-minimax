@@ -120,6 +120,8 @@ SOURCE_WORKFLOW_DEFAULTS = {
         (REF2VA_INT8, PIKA_REF2VA, 1, False),
     "MiniMax - R2V - Auto Prompt - Motion Context 60s.json":
         (REF2VA_INT8, PIKA_REF2VA, 1, False),
+    "MiniMax - R2V - Motion Context Story 60s.json":
+        (REF2VA_INT8, PIKA_REF2VA, 1, False),
     "MiniMax - T2V - Auto Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, False),
     "MiniMax - T2V - Custom Prompt.json":
