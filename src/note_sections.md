@@ -19,7 +19,10 @@ It comes with seventeen MiniMax H3 workflows. These are the standard ones:
   with MiniMaxH3ContextWindows (362/56) and duration preset to 60 seconds,
   for long takes past the 15-second single-pass limit. Raise Float
   (duration) for longer, up to about 149 seconds; write one continuous
-  scene, because timed cut lists do not line up across windows.
+  scene, because timed cut lists do not line up across windows. A 1.5x
+  face-safe latent upscale group (refine 3 steps, denoise 0.25, same
+  references re-anchoring identity, audio from the original latent) is on
+  by default; bypass it for native-resolution fast queueing.
 - ARN - MiniMax - Nexus Story 60s: the all-in-one Nexus panel preset
   (Reference mode, Story prompts, 5 x 13.5s clips) with auto-upscale on
   Approve (1.5x latent upscale + refine), 48fps RIFE smoothing and Create

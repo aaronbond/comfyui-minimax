@@ -416,14 +416,19 @@ def assert_source_workflows(registry: dict) -> None:
                    for node in nodes["VHS_VideoCombine"]), (
             f"{name}: stale video preview remains"
         )
-        for node_type, values in (
-            ("LoraLoaderModelOnly", [pika, 1]),
-            ("KSamplerSelect", ["euler"]),
-            ("BasicScheduler", ["simple", 8, 1]),
-            ("MiniMaxH3SigmaShift", [12, 3]),
-        ):
-            assert [node["widgets_values"] for node in nodes[node_type]] == [
-                values], f"{name}: {node_type} drifted from {values}"
+        expected = {
+            "LoraLoaderModelOnly": [[pika, 1]],
+            "KSamplerSelect": [["euler"]],
+            "BasicScheduler": [["simple", 8, 1]],
+            "MiniMaxH3SigmaShift": [[12, 3]],
+        }
+        if "Context Windows" in name:
+            # ARN upscale group adds a face-safe refine sampler/scheduler.
+            expected["KSamplerSelect"] = [["euler"], ["euler"]]
+            expected["BasicScheduler"] = [["simple", 8, 1], ["simple", 3, 0.25]]
+        for node_type, values in expected.items():
+            assert [node["widgets_values"] for node in nodes[node_type]] == \
+                values, f"{name}: {node_type} drifted from {values}"
 
     for name, defaults in SOURCE_WORKFLOW_DEFAULTS.items():
         diffusion, lora, strength, has_input_image = defaults
@@ -457,7 +462,8 @@ def assert_source_workflows(registry: dict) -> None:
 
         schedulers = [node for node in doc["nodes"]
                       if node.get("type") == "BasicScheduler"]
-        assert len(schedulers) == 1, f"{name}: expected one BasicScheduler"
+        assert len(schedulers) == (2 if "Context Windows" in name else 1), \
+            f"{name}: expected one BasicScheduler (plus ARN refine)"
         assert schedulers[0].get("widgets_values") == ["simple", 8, 1], (
             f"{name}: expected the tuned 8-step simple schedule"
         )
