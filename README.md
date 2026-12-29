@@ -58,9 +58,8 @@ Windows and Motion Context R2V workflows above).
 
 Set all of this on the template before you click Deploy, not after.
 
-Click Edit Template and open the environment variables tab. `download_minimax_h3` is already set
-to true, so leave it on. A pod without it boots a working but empty ComfyUI, with no models and
-no MiniMax H3 workflows. The full list is in the next section.
+Click Edit Template and open the environment variables tab. `download_minimax_h3` defaults to true in the template itself, so you don't need to set it.
+Only set it to false if you want a pod without the MiniMax H3 models and workflows. The full list is in the next section.
 
 Match Hearmeman's published template sizing: **250 GB container disk** and a
 **250 GB volume** mounted at `/workspace`. The container disk is a RunPod

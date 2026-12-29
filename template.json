@@ -4,6 +4,7 @@
   "provisioning_mode": "walk",
   "flags": {
     "download_minimax_h3": {
+      "default": true,
       "folders": [
         "MiniMax H3"
       ],

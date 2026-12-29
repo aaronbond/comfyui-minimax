@@ -29,8 +29,7 @@
   ],
   "environment": {
     "download_minimax_h3": {
-      "description": "MiniMax H3 is already enabled. Leave this value unchanged to download its models and workflows.",
-      "defaultValue": "true"
+      "description": "MiniMax H3 downloads by default. Set this to false only if you want a pod without its models and workflows."
     },
     "minimax_quant": {
       "description": "Choose int8, fp8 or nvfp4; use false for full bf16. Leave int8 unchanged unless you need another precision. Full bf16 needs more storage."
