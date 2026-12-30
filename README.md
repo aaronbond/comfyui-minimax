@@ -42,9 +42,10 @@ that key is separate from the reference manager's.
 
 - **ARN Context Windows 60s queues natively**: press Run, change
   references/direction, press Run again. Each queued run snapshots its
-  settings, like stock workflows. Best for many one-take films. Its Auto Prompt is auto-split into five time-band prompts (one per context window, references repeated per band, each band visible read-only in the graph); PROMPT BANDS switch off restores single-prompt behaviour. Its 1.5x
-  face-safe latent upscale group is on by default; bypass the group for
-  native-resolution fast queueing (audio is untouched either way).
+  settings, like stock workflows. Best for many one-take films. Its Auto Prompt is auto-split into five time-band prompts (one per context window at 60s, references repeated per band, each band's effective prompt visible read-only in the graph; empty band prompts fall back to the full prompt); PROMPT BANDS toggle off restores single-prompt behaviour and the band writers do not run. Bands are written for a 60s arc — toggle off at very different durations. Bands on means 6 ReferenceToVideo conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference. Its 1.5x
+  face-safe latent upscale group is OFF by default (bypassed, native
+  resolution); select the group and Ctrl+B to enable it for finals
+  (audio is untouched either way).
 - **ARN Nexus Story 60s does not queue that way**: Chain is driven by the
   panel clip-by-clip, so changing refs/idea/chain name mid-chain corrupts
   later clips. Instead duplicate the Nexus node — one node per film, each

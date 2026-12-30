@@ -1,8 +1,8 @@
 {
   "id": "c7ba1b6b-ea63-460d-85fc-84dd9a08b903",
   "revision": 0,
-  "last_node_id": 230,
-  "last_link_id": 609,
+  "last_node_id": 247,
+  "last_link_id": 655,
   "nodes": [
     {
       "id": 121,
@@ -1357,7 +1357,12 @@
             487,
             515,
             543,
-            571
+            571,
+            613,
+            622,
+            631,
+            640,
+            649
           ]
         },
         {
@@ -1868,7 +1873,7 @@
       "title": "Note: Context Windows 60s",
       "properties": {},
       "widgets_values": [
-        "## Context Windows variant (60s preset)\n\nPatched from MiniMax - R2V - Auto Prompt: MiniMaxH3ContextWindows (362/56, pyramid, freenoise on, split_conds_to_windows ON with 5 auto-split prompt bands (see PROMPT BANDS group; switch OFF for single prompt)) sits between MiniMaxH3SigmaShift and BasicGuider. BasicScheduler still feeds directly from SigmaShift. Duration is preset to 60s = 1450 frames, sampled as 5 overlapping 15s windows; references condition every window. Works from a video reference (with its audio) or multiple image references \u2014 add them in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n- Shorter/longer takes: change Float (duration). ~149s max (3600-frame node cap). Time scales with window count.\n- Write one continuous scene; timed cut lists will not line up across windows. Expect some drift over a full minute.\n- Live preview is capped at 124 frames so the preview decoder does not try to decode the whole take.\n- If seams ghost on fast motion, raise context_overlap (56 -> 73) before changing context_length.\n- Upscale 1.5x face-safe group after the sampler (UltimateUpscale, refine 3 steps / denoise 0.25, same refs+prompt re-anchoring identity, audio decoded from the original latent). Bypass the group for native-resolution fast queueing."
+        "## Context Windows variant (60s preset)\n\nPatched from MiniMax - R2V - Auto Prompt: MiniMaxH3ContextWindows (362/56, pyramid, freenoise on, split_conds_to_windows ON with 5 auto-split prompt bands (see PROMPT BANDS group; toggle OFF for single prompt, writers do not run)) sits between MiniMaxH3SigmaShift and BasicGuider. BasicScheduler still feeds directly from SigmaShift. Duration is preset to 60s = 1450 frames, sampled as 5 overlapping 15s windows; references condition every window. Works from a video reference (with its audio) or multiple image references \u2014 add them in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n- Shorter/longer takes: change Float (duration). ~149s max (3600-frame node cap). Time scales with window count. Band writers hardcode a 60s arc \u2014 at very different durations toggle PROMPT BANDS OFF.\n- Write one continuous scene; timed cut lists will not line up across windows. Expect some drift over a full minute.\n- Live preview is capped at 124 frames so the preview decoder does not try to decode the whole take.\n- If seams ghost on fast motion, raise context_overlap (56 -> 73) before changing context_length.\n- Upscale 1.5x face-safe group after the sampler (UltimateUpscale, refine 3 steps / denoise 0.25, same refs+prompt re-anchoring identity, audio decoded from the original latent) is OFF by default (group bypassed, native resolution). Select the group and Ctrl+B to enable."
       ],
       "widgets_values_named": {
         "text": "## Context Windows variant (60s preset)\n\nPatched from MiniMax - R2V - Auto Prompt: MiniMaxH3ContextWindows (362/56, pyramid, freenoise on, split_conds_to_windows off) sits between MiniMaxH3SigmaShift and BasicGuider. BasicScheduler still feeds directly from SigmaShift. Duration is preset to 60s = 1450 frames, sampled as 5 overlapping 15s windows; references condition every window. Works from a video reference (with its audio) or multiple image references \u2014 add them in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n- Shorter/longer takes: change Float (duration). ~149s max (3600-frame node cap). Time scales with window count.\n- Write one continuous scene; timed cut lists will not line up across windows. Expect some drift over a full minute.\n- Live preview is capped at 124 frames so the preview decoder does not try to decode the whole take.\n- If seams ghost on fast motion, raise context_overlap (56 -> 73) before changing context_length."
@@ -1895,7 +1900,7 @@
       "title": "START HERE",
       "properties": {},
       "widgets_values": [
-        "# START HERE \u2014 ARN Context Windows 60s\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then five BAND WRITER nodes split it into 0-12/12-24/24-36/36-48/48-60s band prompts (visible in the BAND n PROMPT displays after Run; read-only). PROMPT BANDS switch near BasicGuider OFF = old single-prompt behaviour.\n2. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n3. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s.\n4. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings. This is the queue workhorse for many films.\n\n**Dead / do-not-touch boxes:**\n- The prompt/width/height/length widgets on the MiniMaxH3ReferenceToVideo node are wired inputs \u2014 typing there does nothing.\n- \"Generated Prompt\" is read-only display of what Auto Prompt wrote.\n- Resolution: only the ResolutionSelector node counts (wired to both places). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration and resolution each have one source node above.\n\n\n**Upscale:** 1.5x latent upscale + face-safe refine is ON by default (group at right). For fast batch queueing, bypass that whole group (select group, Ctrl+B) to render native resolution. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs."
+        "# START HERE \u2014 ARN Context Windows 60s\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then five BAND WRITER nodes split it into 0-12/12-24/24-36/36-48/48-60s band prompts. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the five band writers truly do not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s. **Bands are written for a 60s arc** \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- BAND WRITER model/system-prompt widgets, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (To override a band manually, disconnect its fallback-switch output into BAND CONDITIONING and paste into that node's prompt widget.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration, resolution and the bands toggle each have one source node above.\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n"
       ],
       "widgets_values_named": {
         "text": "# START HERE \u2014 ARN Context Windows 60s\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write ONE continuous scene direction there. This is the only prompt box you type in.\n2. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n3. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s.\n4. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings. This is the queue workhorse for many films.\n\n**Dead / do-not-touch boxes:**\n- The prompt/width/height/length widgets on the MiniMaxH3ReferenceToVideo node are wired inputs \u2014 typing there does nothing.\n- \"Generated Prompt\" is read-only display of what Auto Prompt wrote.\n- Resolution: only the ResolutionSelector node counts (wired to both places). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration and resolution each have one source node above.\n"
@@ -1916,7 +1921,7 @@
       ],
       "flags": {},
       "order": 199,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "values.a",
@@ -1971,7 +1976,7 @@
       ],
       "flags": {},
       "order": 200,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "values.a",
@@ -2026,7 +2031,7 @@
       ],
       "flags": {},
       "order": 201,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "width",
@@ -2078,7 +2083,7 @@
       ],
       "flags": {},
       "order": 202,
-      "mode": 0,
+      "mode": 4,
       "inputs": [],
       "outputs": [
         {
@@ -2118,7 +2123,7 @@
       ],
       "flags": {},
       "order": 203,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "upscale_width",
@@ -2190,7 +2195,7 @@
         "collapsed": true
       },
       "order": 204,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "clip",
@@ -2414,7 +2419,7 @@
       ],
       "flags": {},
       "order": 205,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model",
@@ -2454,7 +2459,7 @@
       ],
       "flags": {},
       "order": 206,
-      "mode": 0,
+      "mode": 4,
       "inputs": [],
       "outputs": [
         {
@@ -2486,7 +2491,7 @@
       ],
       "flags": {},
       "order": 207,
-      "mode": 0,
+      "mode": 4,
       "inputs": [],
       "outputs": [
         {
@@ -2519,7 +2524,7 @@
       ],
       "flags": {},
       "order": 208,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "name": "model",
@@ -2604,7 +2609,7 @@
       "properties": {
         "Node name for S&R": "MMH3UltimateUpscale"
       },
-      "title": "ULTIMATE UPSCALE 1.5x \u2014 bypass whole group for fast queue",
+      "title": "ULTIMATE UPSCALE 1.5x \u2014 OFF by default, un-bypass group to enable",
       "widgets_values": [
         1.0
       ]
@@ -2630,7 +2635,7 @@
       },
       "title": "Note: Upscale 1.5x face-safe",
       "widgets_values": [
-        "## UPSCALE 1.5x (face-safe) \u2014 ON by default\n\nAfter sampling, the latent is upscaled 1.5x in latent space (1344x768 -> 2016x1152 at the landscape preset; size auto-derives from the ResolutionSelector, snapped to 32) and refine re-sampled in temporal chunks (136/17, anchor 0.999) and 2x3 spatial tiles, so VRAM stays bounded on a full minute.\n\n**Facial consistency choices:** refine is only **3 steps at denoise 0.25** (gentler than Nexus refine 63/4, which redraws more) and the refine conditioning re-uses your **same references + generated prompt** at the upscaled size, re-anchoring identity. Lower denoise (0.15-0.2) = safer faces, softer detail; higher (0.35+) = sharper, faces may shift.\n\n**Audio is exact:** sound decodes from the original sampled latent, never re-sampled by the upscale.\n\n**Fast batch queueing:** select this whole group and Bypass (Ctrl+B / group bypass) \u2014 renders save at native resolution and queue at full speed. Upscale adds a second sampling pass over every chunk/tile, so expect it to roughly double-or-more the per-film time. Pattern: queue native, upscale keepers \u2014 or leave on for finals.\n\n48fps is not in this graph (fps setting lives on the video node; coupling it to a bypass would silently slow-mo). Use ARN Nexus for 48fps."
+        "## UPSCALE 1.5x (face-safe) \u2014 OFF by default (group bypassed)\n\nAfter sampling, the latent is upscaled 1.5x in latent space (1344x768 -> 2016x1152 at the landscape preset; size auto-derives from the ResolutionSelector, snapped to 32) and refine re-sampled in temporal chunks (136/17, anchor 0.999) and 2x3 spatial tiles, so VRAM stays bounded on a full minute.\n\n**Facial consistency choices:** refine is only **3 steps at denoise 0.25** (gentler than Nexus refine 63/4, which redraws more) and the refine conditioning re-uses your **same references + generated prompt** at the upscaled size, re-anchoring identity. Lower denoise (0.15-0.2) = safer faces, softer detail; higher (0.35+) = sharper, faces may shift.\n\n**Audio is exact:** sound decodes from the original sampled latent, never re-sampled by the upscale.\n\n**Enabling:** select this whole group and press Ctrl+B to un-bypass \u2014 renders then save at 1.5x. Ctrl+B again returns to native-resolution fast queueing. Upscale adds a second sampling pass over every chunk/tile, so expect it to roughly double-or-more the per-film time. Pattern: queue native by default, enable upscale for keepers/finals.\n\n48fps is not in this graph (fps setting lives on the video node; coupling it to a bypass would silently slow-mo). Use ARN Nexus for 48fps."
       ]
     },
     {
@@ -2689,8 +2694,8 @@
           "name": "text",
           "type": "STRING",
           "links": [
-            461,
-            483
+            611,
+            612
           ]
         },
         {
@@ -2754,7 +2759,7 @@
         {
           "name": "source",
           "type": "*",
-          "link": 461
+          "link": 619
         }
       ],
       "outputs": [],
@@ -2764,7 +2769,7 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 1 PROMPT (0-12s) \u2014 read-only, fills after Run"
+      "title": "BAND 1 PROMPT (0-12s) \u2014 read-only effective prompt, fills after Run"
     },
     {
       "id": 212,
@@ -2930,7 +2935,7 @@
           "widget": {
             "name": "prompt"
           },
-          "link": 483
+          "link": 615
         },
         {
           "name": "width",
@@ -3048,8 +3053,8 @@
           "name": "text",
           "type": "STRING",
           "links": [
-            489,
-            511
+            620,
+            621
           ]
         },
         {
@@ -3113,7 +3118,7 @@
         {
           "name": "source",
           "type": "*",
-          "link": 489
+          "link": 628
         }
       ],
       "outputs": [],
@@ -3123,7 +3128,7 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 2 PROMPT (12-24s) \u2014 read-only, fills after Run"
+      "title": "BAND 2 PROMPT (12-24s) \u2014 read-only effective prompt, fills after Run"
     },
     {
       "id": 215,
@@ -3289,7 +3294,7 @@
           "widget": {
             "name": "prompt"
           },
-          "link": 511
+          "link": 624
         },
         {
           "name": "width",
@@ -3407,8 +3412,8 @@
           "name": "text",
           "type": "STRING",
           "links": [
-            517,
-            539
+            629,
+            630
           ]
         },
         {
@@ -3472,7 +3477,7 @@
         {
           "name": "source",
           "type": "*",
-          "link": 517
+          "link": 637
         }
       ],
       "outputs": [],
@@ -3482,7 +3487,7 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 3 PROMPT (24-36s) \u2014 read-only, fills after Run"
+      "title": "BAND 3 PROMPT (24-36s) \u2014 read-only effective prompt, fills after Run"
     },
     {
       "id": 218,
@@ -3648,7 +3653,7 @@
           "widget": {
             "name": "prompt"
           },
-          "link": 539
+          "link": 633
         },
         {
           "name": "width",
@@ -3766,8 +3771,8 @@
           "name": "text",
           "type": "STRING",
           "links": [
-            545,
-            567
+            638,
+            639
           ]
         },
         {
@@ -3831,7 +3836,7 @@
         {
           "name": "source",
           "type": "*",
-          "link": 545
+          "link": 646
         }
       ],
       "outputs": [],
@@ -3841,7 +3846,7 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 4 PROMPT (36-48s) \u2014 read-only, fills after Run"
+      "title": "BAND 4 PROMPT (36-48s) \u2014 read-only effective prompt, fills after Run"
     },
     {
       "id": 221,
@@ -4007,7 +4012,7 @@
           "widget": {
             "name": "prompt"
           },
-          "link": 567
+          "link": 642
         },
         {
           "name": "width",
@@ -4125,8 +4130,8 @@
           "name": "text",
           "type": "STRING",
           "links": [
-            573,
-            595
+            647,
+            648
           ]
         },
         {
@@ -4190,7 +4195,7 @@
         {
           "name": "source",
           "type": "*",
-          "link": 573
+          "link": 655
         }
       ],
       "outputs": [],
@@ -4200,7 +4205,7 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 5 PROMPT (48-60s) \u2014 read-only, fills after Run"
+      "title": "BAND 5 PROMPT (48-60s) \u2014 read-only effective prompt, fills after Run"
     },
     {
       "id": 224,
@@ -4366,7 +4371,7 @@
           "widget": {
             "name": "prompt"
           },
-          "link": 595
+          "link": 651
         },
         {
           "name": "width",
@@ -4623,7 +4628,7 @@
           "widget": {
             "name": "switch"
           },
-          "link": null
+          "link": 610
         }
       ],
       "outputs": [
@@ -4641,14 +4646,14 @@
       "widgets_values": [
         true
       ],
-      "title": "PROMPT BANDS \u2014 ON auto-split 5 bands / OFF single prompt"
+      "title": "PROMPT BANDS conditioning switch \u2014 driven by toggle above"
     },
     {
       "id": 230,
       "type": "MarkdownNote",
       "pos": [
         -4400,
-        7760
+        8200
       ],
       "size": [
         1600,
@@ -4661,9 +4666,816 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "## PROMPT BANDS \u2014 auto-split (ON by default)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. Five BAND WRITER nodes (OpenRouter, same key/model) then each rewrite it as one time band: 0-12 / 12-24 / 24-36 / 36-48 / 48-60s. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` sends each context window the band its centre falls in \u2014 so the take knows where it is in the minute instead of re-performing the whole prompt every window. Each band's prompt is visible in its BAND n PROMPT display after you press Run (read-only; to override a band, disconnect its writer's text link into the BAND CONDITIONING node and paste your own prompt into that node's prompt widget).\n\n- **Switch OFF** (PROMPT BANDS switch near BasicGuider) = previous behaviour: single prompt, every window. Band writers do not run when off.\n- **Cost:** 5 extra small LLM calls per queue (same OpenRouter key; blank key box = LLM_KEY env). If a band call fails, check that band's display \u2014 switch OFF to render single-prompt.\n- **Band count is fixed at 5**, tuned for 60s (5 windows at 362/56). Other durations still work: bands divide the take into equal fifths and each window picks the band its centre falls in, but at 30s only ~3 windows sample, so middle bands get skipped/blended; at 90s+ bands are coarse. For very different lengths, switch OFF or use Story/Nexus.\n- Direction text: now write the whole minute's arc (beginning -> end) in the reference manager; the band writers split it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch)."
+        "## PROMPT BANDS \u2014 auto-split (ON by default, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. Five BAND WRITER nodes (OpenRouter, same key/model) then each rewrite it as one time band: 0-12 / 12-24 / 24-36 / 36-48 / 48-60s. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so band writers genuinely do not run and no band LLM calls are made; displays show an OFF message.\n- **Cost:** 5 extra small LLM calls per queue (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** band writers hardcode a 60-second arc (0-12/.../48-60s) and there are exactly 5 bands. At other durations the prompts still describe that 60s arc while windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a writer returns an **empty** prompt, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If a writer **errors** (bad key, no credits, model unavailable) the queue fails \u2014 check the error, fix key/model, or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writers split it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n"
       ],
       "title": "Note: Prompt Bands auto-split"
+    },
+    {
+      "type": "PrimitiveBoolean",
+      "pos": [
+        -430,
+        4660
+      ],
+      "size": [
+        420,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            610,
+            618,
+            627,
+            636,
+            645,
+            654
+          ]
+        }
+      ],
+      "title": "PROMPT BANDS ON/OFF \u2014 toggle here",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#232",
+      "bgcolor": "#353",
+      "id": 231
+    },
+    {
+      "type": "PrimitiveString",
+      "pos": [
+        -4400,
+        8060
+      ],
+      "size": [
+        520,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            617,
+            626,
+            635,
+            644,
+            653
+          ]
+        }
+      ],
+      "title": "BAND DISPLAY OFF TEXT \u2014 do not type here",
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "PROMPT BANDS OFF \u2014 single prompt every window; band writers did not run."
+      ],
+      "widgets_values_named": {
+        "value": "PROMPT BANDS OFF \u2014 single prompt every window; band writers did not run."
+      },
+      "id": 232
+    },
+    {
+      "type": "ComfyNotNode",
+      "pos": [
+        -4400,
+        7700
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 611
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            614
+          ]
+        }
+      ],
+      "title": "BAND 1 EMPTY? \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyNotNode"
+      },
+      "widgets_values": [],
+      "id": 233
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -4140,
+        7700
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 612
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 613
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 614
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            615,
+            616
+          ]
+        }
+      ],
+      "title": "BAND 1 PROMPT \u2014 empty writer falls back to full prompt",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "id": 234
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -4400,
+        7860
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 617
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 616
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 618
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            619
+          ]
+        }
+      ],
+      "title": "BAND 1 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "id": 235
+    },
+    {
+      "type": "ComfyNotNode",
+      "pos": [
+        -3250,
+        7700
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 620
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            623
+          ]
+        }
+      ],
+      "title": "BAND 2 EMPTY? \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyNotNode"
+      },
+      "widgets_values": [],
+      "id": 236
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -2990,
+        7700
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 621
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 622
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 623
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            624,
+            625
+          ]
+        }
+      ],
+      "title": "BAND 2 PROMPT \u2014 empty writer falls back to full prompt",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "id": 237
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -3250,
+        7860
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 626
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 625
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 627
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            628
+          ]
+        }
+      ],
+      "title": "BAND 2 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "id": 238
+    },
+    {
+      "type": "ComfyNotNode",
+      "pos": [
+        -2100,
+        7700
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 629
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            632
+          ]
+        }
+      ],
+      "title": "BAND 3 EMPTY? \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyNotNode"
+      },
+      "widgets_values": [],
+      "id": 239
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -1840,
+        7700
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 630
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 631
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 632
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            633,
+            634
+          ]
+        }
+      ],
+      "title": "BAND 3 PROMPT \u2014 empty writer falls back to full prompt",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "id": 240
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -2100,
+        7860
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 635
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 634
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 636
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            637
+          ]
+        }
+      ],
+      "title": "BAND 3 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "id": 241
+    },
+    {
+      "type": "ComfyNotNode",
+      "pos": [
+        -950,
+        7700
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 638
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            641
+          ]
+        }
+      ],
+      "title": "BAND 4 EMPTY? \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyNotNode"
+      },
+      "widgets_values": [],
+      "id": 242
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -690,
+        7700
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 639
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 640
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 641
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            642,
+            643
+          ]
+        }
+      ],
+      "title": "BAND 4 PROMPT \u2014 empty writer falls back to full prompt",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "id": 243
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        -950,
+        7860
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 644
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 643
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 645
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            646
+          ]
+        }
+      ],
+      "title": "BAND 4 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "id": 244
+    },
+    {
+      "type": "ComfyNotNode",
+      "pos": [
+        200,
+        7700
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 647
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            650
+          ]
+        }
+      ],
+      "title": "BAND 5 EMPTY? \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyNotNode"
+      },
+      "widgets_values": [],
+      "id": 245
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        460,
+        7700
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 648
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 649
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 650
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            651,
+            652
+          ]
+        }
+      ],
+      "title": "BAND 5 PROMPT \u2014 empty writer falls back to full prompt",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "id": 246
+    },
+    {
+      "type": "ComfySwitchNode",
+      "pos": [
+        200,
+        7860
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 653
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 652
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 654
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            655
+          ]
+        }
+      ],
+      "title": "BAND 5 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "id": 247
     }
   ],
   "links": [
@@ -5412,14 +6224,6 @@
       "STRING"
     ],
     [
-      461,
-      210,
-      0,
-      211,
-      0,
-      "STRING"
-    ],
-    [
       462,
       127,
       0,
@@ -5588,14 +6392,6 @@
       "AUDIO"
     ],
     [
-      483,
-      210,
-      0,
-      212,
-      21,
-      "STRING"
-    ],
-    [
       484,
       115,
       0,
@@ -5633,14 +6429,6 @@
       0,
       213,
       4,
-      "STRING"
-    ],
-    [
-      489,
-      213,
-      0,
-      214,
-      0,
       "STRING"
     ],
     [
@@ -5812,14 +6600,6 @@
       "AUDIO"
     ],
     [
-      511,
-      213,
-      0,
-      215,
-      21,
-      "STRING"
-    ],
-    [
       512,
       115,
       0,
@@ -5857,14 +6637,6 @@
       0,
       216,
       4,
-      "STRING"
-    ],
-    [
-      517,
-      216,
-      0,
-      217,
-      0,
       "STRING"
     ],
     [
@@ -6036,14 +6808,6 @@
       "AUDIO"
     ],
     [
-      539,
-      216,
-      0,
-      218,
-      21,
-      "STRING"
-    ],
-    [
       540,
       115,
       0,
@@ -6081,14 +6845,6 @@
       0,
       219,
       4,
-      "STRING"
-    ],
-    [
-      545,
-      219,
-      0,
-      220,
-      0,
       "STRING"
     ],
     [
@@ -6260,14 +7016,6 @@
       "AUDIO"
     ],
     [
-      567,
-      219,
-      0,
-      221,
-      21,
-      "STRING"
-    ],
-    [
       568,
       115,
       0,
@@ -6305,14 +7053,6 @@
       0,
       222,
       4,
-      "STRING"
-    ],
-    [
-      573,
-      222,
-      0,
-      223,
-      0,
       "STRING"
     ],
     [
@@ -6484,14 +7224,6 @@
       "AUDIO"
     ],
     [
-      595,
-      222,
-      0,
-      224,
-      21,
-      "STRING"
-    ],
-    [
       596,
       115,
       0,
@@ -6602,6 +7334,374 @@
       149,
       1,
       "CONDITIONING"
+    ],
+    [
+      610,
+      231,
+      0,
+      229,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      611,
+      210,
+      0,
+      233,
+      0,
+      "STRING"
+    ],
+    [
+      612,
+      210,
+      0,
+      234,
+      0,
+      "STRING"
+    ],
+    [
+      613,
+      185,
+      18,
+      234,
+      1,
+      "STRING"
+    ],
+    [
+      614,
+      233,
+      0,
+      234,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      615,
+      234,
+      0,
+      212,
+      21,
+      "STRING"
+    ],
+    [
+      616,
+      234,
+      0,
+      235,
+      1,
+      "STRING"
+    ],
+    [
+      617,
+      232,
+      0,
+      235,
+      0,
+      "STRING"
+    ],
+    [
+      618,
+      231,
+      0,
+      235,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      619,
+      235,
+      0,
+      211,
+      0,
+      "STRING"
+    ],
+    [
+      620,
+      213,
+      0,
+      236,
+      0,
+      "STRING"
+    ],
+    [
+      621,
+      213,
+      0,
+      237,
+      0,
+      "STRING"
+    ],
+    [
+      622,
+      185,
+      18,
+      237,
+      1,
+      "STRING"
+    ],
+    [
+      623,
+      236,
+      0,
+      237,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      624,
+      237,
+      0,
+      215,
+      21,
+      "STRING"
+    ],
+    [
+      625,
+      237,
+      0,
+      238,
+      1,
+      "STRING"
+    ],
+    [
+      626,
+      232,
+      0,
+      238,
+      0,
+      "STRING"
+    ],
+    [
+      627,
+      231,
+      0,
+      238,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      628,
+      238,
+      0,
+      214,
+      0,
+      "STRING"
+    ],
+    [
+      629,
+      216,
+      0,
+      239,
+      0,
+      "STRING"
+    ],
+    [
+      630,
+      216,
+      0,
+      240,
+      0,
+      "STRING"
+    ],
+    [
+      631,
+      185,
+      18,
+      240,
+      1,
+      "STRING"
+    ],
+    [
+      632,
+      239,
+      0,
+      240,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      633,
+      240,
+      0,
+      218,
+      21,
+      "STRING"
+    ],
+    [
+      634,
+      240,
+      0,
+      241,
+      1,
+      "STRING"
+    ],
+    [
+      635,
+      232,
+      0,
+      241,
+      0,
+      "STRING"
+    ],
+    [
+      636,
+      231,
+      0,
+      241,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      637,
+      241,
+      0,
+      217,
+      0,
+      "STRING"
+    ],
+    [
+      638,
+      219,
+      0,
+      242,
+      0,
+      "STRING"
+    ],
+    [
+      639,
+      219,
+      0,
+      243,
+      0,
+      "STRING"
+    ],
+    [
+      640,
+      185,
+      18,
+      243,
+      1,
+      "STRING"
+    ],
+    [
+      641,
+      242,
+      0,
+      243,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      642,
+      243,
+      0,
+      221,
+      21,
+      "STRING"
+    ],
+    [
+      643,
+      243,
+      0,
+      244,
+      1,
+      "STRING"
+    ],
+    [
+      644,
+      232,
+      0,
+      244,
+      0,
+      "STRING"
+    ],
+    [
+      645,
+      231,
+      0,
+      244,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      646,
+      244,
+      0,
+      220,
+      0,
+      "STRING"
+    ],
+    [
+      647,
+      222,
+      0,
+      245,
+      0,
+      "STRING"
+    ],
+    [
+      648,
+      222,
+      0,
+      246,
+      0,
+      "STRING"
+    ],
+    [
+      649,
+      185,
+      18,
+      246,
+      1,
+      "STRING"
+    ],
+    [
+      650,
+      245,
+      0,
+      246,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      651,
+      246,
+      0,
+      224,
+      21,
+      "STRING"
+    ],
+    [
+      652,
+      246,
+      0,
+      247,
+      1,
+      "STRING"
+    ],
+    [
+      653,
+      232,
+      0,
+      247,
+      0,
+      "STRING"
+    ],
+    [
+      654,
+      231,
+      0,
+      247,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      655,
+      247,
+      0,
+      223,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
@@ -6667,7 +7767,7 @@
     },
     {
       "id": 6,
-      "title": "UPSCALE 1.5x face-safe \u2014 bypass group for fast batch queueing",
+      "title": "UPSCALE 1.5x face-safe \u2014 OFF by default (bypassed); select group + Ctrl+B to enable",
       "bounding": [
         380,
         4460,
@@ -6679,12 +7779,12 @@
     },
     {
       "id": 7,
-      "title": "PROMPT BANDS auto-split \u2014 switch near BasicGuider OFF = single prompt",
+      "title": "PROMPT BANDS auto-split \u2014 toggle near BasicGuider OFF = single prompt, writers do not run",
       "bounding": [
         -4440,
         6320,
         5830,
-        2050
+        2500
       ],
       "color": "#3f789e",
       "font_size": 24,

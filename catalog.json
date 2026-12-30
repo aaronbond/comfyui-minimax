@@ -190,7 +190,7 @@
       "id": "minimax-h3-reference-to-video-context-windows",
       "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
       "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Context Windows 60s",
-      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts (one per window, references repeated per band) so the take follows the arc; switch off for single-prompt. Optional 1.5x face-safe latent upscale.",
+      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts (references repeated per band, effective band prompts visible read-only, empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writers do not run). Bands are written for 60s. Optional 1.5x face-safe latent upscale.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -207,9 +207,9 @@
       "publishedAt": "2026-12-29T05:52:00Z",
       "notes": [
         "Duration is preset to 60 seconds (1450 frames). Change Float (duration) for shorter or longer takes, up to about 149 seconds.",
-        "Write the whole minute's arc as one continuous shot; five band writers split the auto prompt into 0-12/12-24/24-36/36-48/48-60s bands (visible read-only after Run). PROMPT BANDS switch off = single prompt every window. Bands are tuned for 60s; other durations divide into equal fifths.",
+        "Write the whole minute's arc as one continuous shot; five band writers split the auto prompt into 0-12/12-24/24-36/36-48/48-60s bands (visible read-only after Run). PROMPT BANDS toggle off = single prompt every window and band writers do not run. Bands hardcode a 60s arc; toggle off at very different durations. Bands on = 6 conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference.",
         "Add your OpenRouter API key to use Auto Prompt.",
-        "1.5x latent upscale + face-safe refine (3 steps, denoise 0.25, same references re-anchoring identity) is on by default; bypass the upscale group for native-resolution fast batch queueing. Audio decodes from the original latent, untouched."
+        "1.5x latent upscale + face-safe refine (3 steps, denoise 0.25, same references re-anchoring identity) is OFF by default (group bypassed, native resolution); select the group and Ctrl+B to enable. Audio decodes from the original latent, untouched."
       ],
       "difficulty": "Advanced",
       "inputs": [
@@ -221,7 +221,7 @@
         "Video",
         "Audio"
       ],
-      "body": "The R2V Auto Prompt workflow with **MiniMaxH3ContextWindows** (362-frame windows, 56-frame overlap) between the sigma shift and the guider, so a take can run past MiniMax H3's 15-second single-pass trained range. Duration is preset to 60 seconds; references condition every window and audio stays in sync across seams. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references in the reference manager.\n3. Type a short direction for one continuous scene and run it.\n\nIf seams ghost on fast motion, raise context_overlap before changing context_length.",
+      "body": "The R2V Auto Prompt workflow with **MiniMaxH3ContextWindows** (362-frame windows, 56-frame overlap) between the sigma shift and the guider, so a take can run past MiniMax H3's 15-second single-pass trained range. Duration is preset to 60 seconds; references condition every window and audio stays in sync across seams. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references in the reference manager.\n3. Type the whole minute's arc as one continuous shot and run it; five band writers split the auto prompt into time bands (toggle PROMPT BANDS off for single-prompt).\n\nIf seams ghost on fast motion, raise context_overlap before changing context_length.",
       "settings": [
         {
           "label": "GPU",

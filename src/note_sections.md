@@ -17,12 +17,13 @@ It comes with seventeen MiniMax H3 workflows. These are the standard ones:
   manager and the prompt written for you. See below.
 - ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s: the same R2V graph
   with MiniMaxH3ContextWindows (362/56) and duration preset to 60 seconds,
-  for long takes past the 15-second single-pass limit, with the auto prompt auto-split into five time-band prompts so each window follows its part of the arc (switch off for single-prompt). Raise Float
+  for long takes past the 15-second single-pass limit, with the auto prompt auto-split into five time-band prompts so each window follows its part of the arc (toggle off for single-prompt; band writers then do not run). Bands hardcode a 60s arc, so toggle off at very different durations; bands on runs 6 conditioning encodes by default (7 with upscale enabled), costly with video references. Raise Float
   (duration) for longer, up to about 149 seconds; write one continuous
   scene, because timed cut lists do not line up across windows. A 1.5x
   face-safe latent upscale group (refine 3 steps, denoise 0.25, same
-  references re-anchoring identity, audio from the original latent) is on
-  by default; bypass it for native-resolution fast queueing.
+  references re-anchoring identity, audio from the original latent) is OFF
+  by default (bypassed, native resolution); select the group and Ctrl+B to
+  enable it.
 - ARN - MiniMax - Nexus Story 60s: the all-in-one Nexus panel preset
   (Reference mode, Story prompts, 5 x 13.5s clips) with auto-upscale on
   Approve (1.5x latent upscale + refine), 48fps RIFE smoothing and Create
