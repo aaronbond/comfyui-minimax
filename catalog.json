@@ -190,7 +190,7 @@
       "id": "minimax-h3-reference-to-video-context-windows",
       "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
       "title": "ARN · MiniMax H3 reference to video · Context Windows 60s",
-      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are written for 60s. Optional 1.5x face-safe latent upscale.",
+      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are five equal fifths of the duration node (60s preset). Landscape 1344x768 preset, chunked tiled decode, latent + prompt/seed sidecar saved before upscale/decode, seed in filenames. Optional 1.5x face-safe latent upscale.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -206,9 +206,10 @@
       "status": "published",
       "publishedAt": "2026-12-29T05:52:00Z",
       "notes": [
-        "Duration is preset to 60 seconds (1450 frames). Change Float (duration) for shorter or longer takes, up to about 149 seconds.",
-        "Write the whole minute's arc as one continuous shot; one band-writer call writes all five 0-12/12-24/24-36/36-48/48-60s bands with ===BAND n=== split points, split in-graph (visible read-only after Run). PROMPT BANDS toggle off = single prompt every window and the band writer does not run. Bands hardcode a 60s arc; toggle off at very different durations. Bands on = 6 conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference.",
-        "Add your OpenRouter API key (or set LLM_KEY env) to use Auto Prompt + band writer. Resolution preset is 2:3 portrait 0.7MP — set 16:9 ~1.0MP on ResolutionSelector for 1344x768 landscape.",
+        "Duration is preset to 60 seconds (1450 frames). Change the DURATION node for shorter or longer takes, up to about 149 seconds; the band writer is told the seconds and writes five equal fifths, but 5 bands fit best near 60s/5 windows — toggle bands OFF at very different durations.",
+        "Write the whole minute's arc as one continuous shot; one band-writer call (300s timeout, no fallback-on-error: Stop/Cancel aborts a hung call, then requeue, fill the override, or toggle bands OFF) writes all five bands with ===BAND n=== split points, split in-graph (visible read-only after Run). PROMPT BANDS toggle off = single prompt every window and the band writer does not run. Bands on = 6 conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference. Any text in the red override box = OVERRIDE ACTIVE (writer skipped); the OVERRIDE STATUS display shows AUTO vs ACTIVE after each Run — clear it before a new film.",
+        "Add your OpenRouter API key (or set LLM_KEY env) to use Auto Prompt + band writer. Resolution preset is 16:9 landscape 0.98MP x32 = exactly 1344x768 on the ResolutionSelector (only place to change it). Live preview 640px, 248 frames at 10fps.",
+        "Outputs are automatic and share a seed-carrying filename prefix: video, sampled latent (.latent, saved BEFORE upscale/decode so a decode freeze never loses the take) and prompt+seed sidecar (.txt). Decode is chunked VAEDecodeTiled (temporal 64/8); no VHS meta-batch in this graph (it needs a Load Video/Images input to slice/requeue, which a generated nested audio+video latent does not have) — queueing stays native Run/Run/Run with per-film snapshots.",
         "1.5x latent upscale + face-safe refine (3 steps, denoise 0.25, same references re-anchoring identity) is OFF by default (group bypassed, native resolution); select the group and Ctrl+B to enable. Audio decodes from the original latent, untouched."
       ],
       "difficulty": "Advanced",
@@ -259,6 +260,14 @@
         {
           "label": "Duration preset",
           "value": "60 seconds (1450 frames)"
+        },
+        {
+          "label": "Resolution",
+          "value": "1344x768 (16:9, 0.98MP x32)"
+        },
+        {
+          "label": "Decode",
+          "value": "VAEDecodeTiled temporal 64/8; latent+sidecar saved first"
         }
       ]
     },
@@ -284,7 +293,7 @@
         "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip’s prompt. Use the Chain node buttons, not ComfyUI’s Run button.",
         "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
         "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM.",
-        "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real — check clip 1 prompt tags. Resolution preset 2:3 portrait 0.7MP; set 16:9 ~1.0MP for landscape. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating."
+        "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real — check clip 1 prompt tags. Resolution preset 16:9 landscape 0.98MP x32 = exactly 1344x768 (keep fixed for the whole chain). Each clip filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent with its prompt. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating."
       ],
       "difficulty": "Advanced",
       "inputs": [
@@ -339,6 +348,10 @@
         {
           "label": "Story",
           "value": "5 clips, 328 frames/clip, one idea"
+        },
+        {
+          "label": "Resolution",
+          "value": "1344x768 (16:9, 0.98MP x32)"
         }
       ]
     },
@@ -1120,7 +1133,7 @@
       "notes": [
         "Everything is in the single Nexus panel; follow the START HERE note. Turn off ComfyUI Nodes 2.0 if the panel misbehaves.",
         "First time: set the panel LLM to Online service / OpenRouter with a vision-capable model and key.",
-        "Preset: 5 clips x 328 frames (13.5s), 1344x768, Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie.",
+        "Preset: 5 clips x 328 frames (13.5s), 1344x768 fixed in the panel (no ResolutionSelector; same landscape size as the Context/Story presets), Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie.",
         "int8 preset: on fp8/nvfp4/bf16 pods, pick the downloaded model file in the Nexus Model section."
       ],
       "difficulty": "Advanced",
@@ -1176,6 +1189,10 @@
         {
           "label": "Frame rate",
           "value": "48 fps (RIFE v4.26 heavy)"
+        },
+        {
+          "label": "Resolution",
+          "value": "1344x768 fixed in panel"
         }
       ]
     },

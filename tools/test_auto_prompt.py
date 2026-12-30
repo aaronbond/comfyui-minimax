@@ -119,6 +119,88 @@ class AutoPromptContract(unittest.TestCase):
                 self.assertEqual(source['widgets_values'], [''])
                 self.assertEqual(source['widgets_values_named']['value'], '')
 
+    def test_arn_context_and_story_refinements(self):
+        # ARN Context Windows + Motion Context Story: landscape preset,
+        # chunked decode, latent/sidecar/seed outputs, duration-aware
+        # band writer, zero-step defaults (bands ON, upscale OFF).
+        import math
+        base = ROOT / 'workflows' / 'MiniMax H3'
+        ctx = json.loads((base / 'ARN - MiniMax - R2V - Auto Prompt - '
+                          'Context Windows 60s.json').read_text())
+        story = json.loads((base / 'ARN - MiniMax - R2V - Motion Context '
+                            'Story 60s.json').read_text())
+        for doc in (ctx, story):
+            check_links(self, doc)
+            sel = next(n for n in doc['nodes']
+                       if n['type'] == 'ResolutionSelector')
+            self.assertEqual(sel['widgets_values'],
+                             ['16:9 (Widescreen)', 0.98, 32])
+            self.assertEqual(list(sel['widgets_values_named'].values()),
+                             sel['widgets_values'])
+            # ResolutionSelector formula: mp * 1024^2, snapped to multiple
+            scale = math.sqrt(0.98 * 1024 * 1024 / (16 * 9))
+            self.assertEqual((round(16 * scale / 32) * 32,
+                              round(9 * scale / 32) * 32), (1344, 768))
+            for n in doc['nodes']:
+                if n['type'] == 'MiniMaxH3ReferenceToVideo':
+                    self.assertEqual(n['widgets_values_named']['prompt'], '')
+            seed = next(n for n in doc['nodes']
+                        if n['type'] == 'PrimitiveInt'
+                        and n['title'].startswith('SEED'))
+            self.assertEqual(seed['widgets_values'][1], 'randomize')
+            self.assertTrue(any(n['type'] == 'SaveStringKJ'
+                                for n in doc['nodes']))
+            vhs = next(n for n in doc['nodes']
+                       if n['type'] == 'VHS_VideoCombine')
+            self.assertTrue(any(s['name'] == 'filename_prefix'
+                                and s['link'] is not None
+                                for s in vhs['inputs']))
+        nodes = {n['id']: n for n in ctx['nodes']}
+        self.assertEqual(
+            len([n for n in ctx['nodes']
+                 if n['type'] == 'MiniMaxH3ReferenceToVideo']), 7)
+        dec = next(n for n in ctx['nodes'] if n['type'] == 'VAEDecodeTiled')
+        self.assertEqual(dec['widgets_values'], [1024, 64, 64, 8])
+        self.assertFalse(any(n['type'] == 'VAEDecode'
+                             for n in ctx['nodes']))
+        self.assertFalse(any(n['type'] == 'VHS_BatchManager'
+                             for n in ctx['nodes']))
+        # latent saved before upscale/decode: sampler -> SaveLatent -> both
+        save_lat = next(n for n in ctx['nodes'] if n['type'] == 'SaveLatent')
+        links = {l[0]: l for l in ctx['links']}
+        src = links[save_lat['inputs'][0]['link']]
+        self.assertEqual(nodes[src[1]]['type'], 'SamplerCustomAdvanced')
+        dst_types = {nodes[links[l][3]]['type']
+                     for l in save_lat['outputs'][0]['links']}
+        self.assertEqual(dst_types,
+                         {'MMH3UltimateUpscale', 'VAEDecodeAudio'})
+        # zero-step defaults: bands ON, upscale group bypassed
+        self.assertEqual(nodes[231]['widgets_values'], [True])
+        self.assertTrue(all(nodes[i]['mode'] == 4 for i in range(199, 210)))
+        # preview 640px / 248 frames
+        pv = next(n for n in ctx['nodes']
+                  if n['type'] == 'ModelPreviewOverrideKJ')
+        self.assertEqual(pv['widgets_values'][:5], [640, 92, True, 248, 10])
+        # writer: 300s timeout, duration header wired from duration node
+        writer = next(n for n in ctx['nodes']
+                      if n['type'] == 'OpenRouterSimple')
+        self.assertEqual(writer['widgets_values_named']['timeout_seconds'],
+                         300)
+        self.assertNotIn('60-second take',
+                         writer['widgets_values_named']['system_prompt'])
+        up = next(s for s in writer['inputs'] if s['name'] == 'user_prompt')
+        hdr = nodes[links[up['link']][1]]
+        self.assertEqual(hdr['type'], 'StringFormat')
+        self.assertIn('TOTAL DURATION', hdr['widgets_values'][0])
+        # override indicator present and override box labelled active
+        self.assertIn('OVERRIDE ACTIVE', nodes[260]['title'])
+        self.assertTrue(any('OVERRIDE STATUS' in (n.get('title') or '')
+                            for n in ctx['nodes']))
+        # empty Power LoRA labelled, not removed
+        pl = next(n for n in ctx['nodes']
+                  if n['type'].startswith('Power Lora'))
+        self.assertIn('EMPTY by default', pl['title'])
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

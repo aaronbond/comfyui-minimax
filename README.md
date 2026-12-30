@@ -4,16 +4,34 @@ Fork of [Hearmeman24/comfyui-minimax](https://github.com/Hearmeman24/comfyui-min
 by HearmemanAI, with four ARN additions (three longform generators plus an RTX upscale utility): **ARN - MiniMax - R2V - Auto Prompt - Context
 Windows 60s**, the reference-to-video workflow with a
 `MiniMaxH3ContextWindows` node (362-frame windows, 56-frame overlap,
-pyramid fusion, freenoise on, `split_conds_to_windows` off) between the
+pyramid fusion, freenoise on, `split_conds_to_windows` on with five
+auto-split prompt bands) between the
 sigma shift and the guider, and duration preset to 60 seconds (1450
 frames), from a video reference or multiple image references. That
 samples a long take in overlapping windows instead of one
 pass past H3's 15-second trained range, which otherwise comes out as
 garbled blocks. Raise Float (duration) for longer takes, up to about 149
 seconds (the R2V node's 3600-frame cap); write one continuous scene,
-because timed cut lists do not line up across windows. The live preview
-is capped at 124 frames so the preview decoder does not try to decode the
-whole take.
+because timed cut lists do not line up across windows. Resolution is preset to **16:9 landscape, 0.98 MP, multiple 32 =
+exactly 1344x768** on the ResolutionSelector (1.0 MP would give
+1376x768); Motion Context Story uses the same preset and Nexus is
+already fixed at 1344x768 in its panel. The live preview is 640px,
+248 frames at 10fps, so the preview decoder does not try to decode
+the whole take at full size. Decode is chunked (**VAEDecodeTiled**,
+tile 1024/64, temporal 64/8) instead of one full-minute VAE decode,
+and the sampled latent plus a prompt+seed `.txt` sidecar are saved
+to disk — seed in every filename, shared prefix — **before** the
+optional upscale and decode, so a decode/combine freeze never loses
+the take (re-decode the `.latent` instead of re-sampling). There is
+deliberately **no VHS meta-batch in the Context graph**: meta batch
+needs a Load Video/Images input to slice frames and auto-requeue,
+which a generated nested audio+video sampler latent does not have
+(VHS latent-input combine iterates a frame batch, not a nested
+temporal latent, and meta-batch on the combine alone would requeue
+and re-sample the whole graph). Queueing therefore stays native:
+Run, change refs/direction, Run again, each film snapshotting its
+own seed/settings with no auto-requeue. Meta-batch streaming lives
+in the ARN RTX Upscale utility, where the input really is a file.
 
 Second addition: **ARN - MiniMax - Nexus Story 60s**, the H3 Motion
 Context pack's all-in-one Nexus panel preset to the same recipe (Reference
@@ -36,13 +54,25 @@ reference manager (its prompt output is unused; leave its key box blank),
 and because they don't come from Load Image nodes the Story LLM may not see
 them — add a ref note per reference in the Story panel. Set the Story
 panel's LLM to Online service / OpenRouter with a vision-capable model;
-that key is separate from the reference manager's.
+that key is separate from the reference manager's. Story resolution
+is preset to the same 16:9 1344x768 selector; each clip video
+filename carries its seed with a prompt+seed `.txt` sidecar beside
+it, and the chain already saves each clip latent (with prompt).
+Nexus needs no selector: its panel is already fixed at 1344x768
+(verified in the preset), and its latent/seed/sidecar handling is
+panel-internal, so no graph nodes were added there.
 
 ## Batch queueing many films
 
 - **ARN Context Windows 60s queues natively**: press Run, change
   references/direction, press Run again. Each queued run snapshots its
-  settings, like stock workflows. Best for many one-take films. Its Auto Prompt is auto-split into five time-band prompts written in ONE extra LLM call with ===BAND n=== split points and split in-graph, full delimited text shown in one BAND PROMPTS display with an editable override box that wins when filled (one per context window at 60s, references repeated per band, each band's effective prompt visible read-only in the graph; missing/empty band sections fall back to the full prompt); PROMPT BANDS toggle off restores single-prompt behaviour and the band writer does not run. Bands are written for a 60s arc — toggle off at very different durations. Bands on means 6 ReferenceToVideo conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference. Its 1.5x
+  settings, like stock workflows. Best for many one-take films. Its Auto Prompt is auto-split into five time-band prompts written in ONE extra LLM call with ===BAND n=== split points and split in-graph, full delimited text shown in one BAND PROMPTS display with an editable override box that wins when filled (one per context window at 60s, references repeated per band, each band's effective prompt visible read-only in the graph; missing/empty band sections fall back to the full prompt); PROMPT BANDS toggle off restores single-prompt behaviour and the band writer does not run. The band writer is told the DURATION node's seconds in-graph and
+  writes five equal fifths (300s timeout; no fallback-on-error on
+  the node — Stop/Cancel aborts a hung call, then requeue, fill the
+  red OVERRIDE box, or toggle bands OFF; the OVERRIDE STATUS display
+  shows AUTO vs OVERRIDE ACTIVE after each Run). Five bands still
+  fit best near 60s/five windows — toggle off at very different
+  durations. Bands on means 6 ReferenceToVideo conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference. Its 1.5x
   face-safe latent upscale group is OFF by default (bypassed, native
   resolution); select the group and Ctrl+B to enable it for finals
   (audio is untouched either way).
