@@ -1,8 +1,8 @@
 {
   "id": "c7ba1b6b-ea63-460d-85fc-84dd9a08b903",
   "revision": 0,
-  "last_node_id": 259,
-  "last_link_id": 669,
+  "last_node_id": 262,
+  "last_link_id": 679,
   "nodes": [
     {
       "id": 121,
@@ -1892,7 +1892,7 @@
       "title": "START HERE",
       "properties": {},
       "widgets_values": [
-        "# START HERE \u2014 ARN Context Windows 60s\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five 0-12/12-24/24-36/36-48/48-60s band prompts in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph (BAND WRITER RAW OUTPUT shows the unsplit response). Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s. **Bands are written for a 60s arc** \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (To override a band manually, disconnect its fallback-switch output into BAND CONDITIONING and paste into that node's prompt widget.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration, resolution and the bands toggle each have one source node above.\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) \u2014 give it a minute; if it hangs, Cancel the queue, check the OpenRouter key/credits/model, then requeue or toggle PROMPT BANDS OFF to render single-prompt. A missing/empty band section automatically falls back to the full-film prompt for that band.\n"
+        "# START HERE \u2014 ARN Context Windows 60s\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five 0-12/12-24/24-36/36-48/48-60s band prompts in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place \u2014 the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s. **Bands are written for a 60s arc** \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (To override a band manually, disconnect its fallback-switch output into BAND CONDITIONING and paste into that node's prompt widget.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration, resolution and the bands toggle each have one source node above.\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like \u2014 a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) \u2014 give it a minute; if it hangs, Cancel the queue, check the OpenRouter key/credits/model, then requeue or toggle PROMPT BANDS OFF to render single-prompt. A missing/empty band section automatically falls back to the full-film prompt for that band.\n"
       ],
       "widgets_values_named": {
         "text": "# START HERE \u2014 ARN Context Windows 60s\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write ONE continuous scene direction there. This is the only prompt box you type in.\n2. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n3. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s.\n4. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings. This is the queue workhorse for many films.\n\n**Dead / do-not-touch boxes:**\n- The prompt/width/height/length widgets on the MiniMaxH3ReferenceToVideo node are wired inputs \u2014 typing there does nothing.\n- \"Generated Prompt\" is read-only display of what Auto Prompt wrote.\n- Resolution: only the ResolutionSelector node counts (wired to both places). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration and resolution each have one source node above.\n"
@@ -2686,12 +2686,7 @@
           "name": "text",
           "type": "STRING",
           "links": [
-            656,
-            658,
-            660,
-            662,
-            664,
-            667
+            672
           ]
         },
         {
@@ -2735,18 +2730,18 @@
         "user_prompt": "",
         "api_key": ""
       },
-      "title": "STORY BAND WRITER \u2014 ONE OpenRouter call writes all 5 bands, do not type here"
+      "title": "STORY BAND WRITER \u2014 ONE OpenRouter call (skipped if override box filled), do not type here"
     },
     {
       "id": 211,
       "type": "Display Any (rgthree)",
       "pos": [
         -4400,
-        7080
+        7240
       ],
       "size": [
         520,
-        300
+        260
       ],
       "flags": {},
       "order": 39,
@@ -2772,7 +2767,7 @@
       "type": "MiniMaxH3ReferenceToVideo",
       "pos": [
         -4400,
-        7420
+        7540
       ],
       "size": [
         400,
@@ -2998,11 +2993,11 @@
       "type": "Display Any (rgthree)",
       "pos": [
         -3250,
-        7080
+        7240
       ],
       "size": [
         520,
-        300
+        260
       ],
       "flags": {},
       "order": 41,
@@ -3028,7 +3023,7 @@
       "type": "MiniMaxH3ReferenceToVideo",
       "pos": [
         -3250,
-        7420
+        7540
       ],
       "size": [
         400,
@@ -3254,11 +3249,11 @@
       "type": "Display Any (rgthree)",
       "pos": [
         -2100,
-        7080
+        7240
       ],
       "size": [
         520,
-        300
+        260
       ],
       "flags": {},
       "order": 43,
@@ -3284,7 +3279,7 @@
       "type": "MiniMaxH3ReferenceToVideo",
       "pos": [
         -2100,
-        7420
+        7540
       ],
       "size": [
         400,
@@ -3510,11 +3505,11 @@
       "type": "Display Any (rgthree)",
       "pos": [
         -950,
-        7080
+        7240
       ],
       "size": [
         520,
-        300
+        260
       ],
       "flags": {},
       "order": 45,
@@ -3540,7 +3535,7 @@
       "type": "MiniMaxH3ReferenceToVideo",
       "pos": [
         -950,
-        7420
+        7540
       ],
       "size": [
         400,
@@ -3766,11 +3761,11 @@
       "type": "Display Any (rgthree)",
       "pos": [
         200,
-        7080
+        7240
       ],
       "size": [
         520,
-        300
+        260
       ],
       "flags": {},
       "order": 47,
@@ -3796,7 +3791,7 @@
       "type": "MiniMaxH3ReferenceToVideo",
       "pos": [
         200,
-        7420
+        7540
       ],
       "size": [
         400,
@@ -4022,7 +4017,7 @@
       "type": "ConditioningCombine",
       "pos": [
         -3250,
-        8080
+        8200
       ],
       "size": [
         300,
@@ -4063,7 +4058,7 @@
       "type": "ConditioningCombine",
       "pos": [
         -2100,
-        8080
+        8200
       ],
       "size": [
         300,
@@ -4104,7 +4099,7 @@
       "type": "ConditioningCombine",
       "pos": [
         -950,
-        8080
+        8200
       ],
       "size": [
         300,
@@ -4145,7 +4140,7 @@
       "type": "ConditioningCombine",
       "pos": [
         200,
-        8080
+        8200
       ],
       "size": [
         300,
@@ -4237,7 +4232,7 @@
       "type": "MarkdownNote",
       "pos": [
         -4400,
-        8680
+        8720
       ],
       "size": [
         1600,
@@ -4250,7 +4245,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "## PROMPT BANDS \u2014 auto-split (ON by default, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five time bands \u2014 0-12 / 12-24 / 24-36 / 36-48 / 48-60s \u2014 separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND WRITER RAW OUTPUT shows the unsplit response for diagnosis. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** the band writer hardcodes a 60-second arc (0-12/.../48-60s) and there are exactly 5 bands. At other durations the prompts still describe that 60s arc while windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall) the queue stalls/fails at that one node \u2014 Cancel the queue, check key/credits/model on OpenRouter, then requeue or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n"
+        "## PROMPT BANDS \u2014 auto-split (ON by default, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five time bands \u2014 0-12 / 12-24 / 24-36 / 36-48 / 48-60s \u2014 separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit \u2014 a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** the band writer hardcodes a 60-second arc (0-12/.../48-60s) and there are exactly 5 bands. At other durations the prompts still describe that 60s arc while windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall) the queue stalls/fails at that one node \u2014 Cancel the queue, check key/credits/model on OpenRouter, then requeue or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n"
       ],
       "title": "Note: Prompt Bands auto-split"
     },
@@ -4302,7 +4297,7 @@
       "type": "PrimitiveString",
       "pos": [
         -4400,
-        8550
+        8620
       ],
       "size": [
         520,
@@ -4342,7 +4337,7 @@
       "type": "ComfyNotNode",
       "pos": [
         -4400,
-        8200
+        8320
       ],
       "size": [
         240,
@@ -4378,7 +4373,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -4140,
-        8200
+        8320
       ],
       "size": [
         260,
@@ -4433,7 +4428,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -4400,
-        8350
+        8470
       ],
       "size": [
         520,
@@ -4487,7 +4482,7 @@
       "type": "ComfyNotNode",
       "pos": [
         -3250,
-        8200
+        8320
       ],
       "size": [
         240,
@@ -4523,7 +4518,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -2990,
-        8200
+        8320
       ],
       "size": [
         260,
@@ -4578,7 +4573,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -3250,
-        8350
+        8470
       ],
       "size": [
         520,
@@ -4632,7 +4627,7 @@
       "type": "ComfyNotNode",
       "pos": [
         -2100,
-        8200
+        8320
       ],
       "size": [
         240,
@@ -4668,7 +4663,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -1840,
-        8200
+        8320
       ],
       "size": [
         260,
@@ -4723,7 +4718,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -2100,
-        8350
+        8470
       ],
       "size": [
         520,
@@ -4777,7 +4772,7 @@
       "type": "ComfyNotNode",
       "pos": [
         -950,
-        8200
+        8320
       ],
       "size": [
         240,
@@ -4813,7 +4808,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -690,
-        8200
+        8320
       ],
       "size": [
         260,
@@ -4868,7 +4863,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         -950,
-        8350
+        8470
       ],
       "size": [
         520,
@@ -4922,7 +4917,7 @@
       "type": "ComfyNotNode",
       "pos": [
         200,
-        8200
+        8320
       ],
       "size": [
         240,
@@ -4958,7 +4953,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         460,
-        8200
+        8320
       ],
       "size": [
         260,
@@ -5013,7 +5008,7 @@
       "type": "ComfySwitchNode",
       "pos": [
         200,
-        8350
+        8470
       ],
       "size": [
         520,
@@ -5068,7 +5063,7 @@
       "type": "RegexExtract",
       "pos": [
         -4400,
-        6800
+        6950
       ],
       "size": [
         520,
@@ -5081,7 +5076,7 @@
         {
           "name": "string",
           "type": "STRING",
-          "link": 656
+          "link": 674
         },
         {
           "name": "regex_pattern",
@@ -5158,7 +5153,7 @@
       "type": "StringTrim",
       "pos": [
         -4400,
-        6990
+        7140
       ],
       "size": [
         520,
@@ -5204,7 +5199,7 @@
       "type": "RegexExtract",
       "pos": [
         -3250,
-        6800
+        6950
       ],
       "size": [
         520,
@@ -5217,7 +5212,7 @@
         {
           "name": "string",
           "type": "STRING",
-          "link": 658
+          "link": 675
         },
         {
           "name": "regex_pattern",
@@ -5294,7 +5289,7 @@
       "type": "StringTrim",
       "pos": [
         -3250,
-        6990
+        7140
       ],
       "size": [
         520,
@@ -5340,7 +5335,7 @@
       "type": "RegexExtract",
       "pos": [
         -2100,
-        6800
+        6950
       ],
       "size": [
         520,
@@ -5353,7 +5348,7 @@
         {
           "name": "string",
           "type": "STRING",
-          "link": 660
+          "link": 676
         },
         {
           "name": "regex_pattern",
@@ -5430,7 +5425,7 @@
       "type": "StringTrim",
       "pos": [
         -2100,
-        6990
+        7140
       ],
       "size": [
         520,
@@ -5476,7 +5471,7 @@
       "type": "RegexExtract",
       "pos": [
         -950,
-        6800
+        6950
       ],
       "size": [
         520,
@@ -5489,7 +5484,7 @@
         {
           "name": "string",
           "type": "STRING",
-          "link": 662
+          "link": 677
         },
         {
           "name": "regex_pattern",
@@ -5566,7 +5561,7 @@
       "type": "StringTrim",
       "pos": [
         -950,
-        6990
+        7140
       ],
       "size": [
         520,
@@ -5612,7 +5607,7 @@
       "type": "RegexExtract",
       "pos": [
         200,
-        6800
+        6950
       ],
       "size": [
         520,
@@ -5625,7 +5620,7 @@
         {
           "name": "string",
           "type": "STRING",
-          "link": 664
+          "link": 678
         },
         {
           "name": "regex_pattern",
@@ -5702,7 +5697,7 @@
       "type": "StringTrim",
       "pos": [
         200,
-        6990
+        7140
       ],
       "size": [
         520,
@@ -5766,7 +5761,7 @@
         {
           "name": "on_true",
           "type": "STRING",
-          "link": 667
+          "link": 679
         },
         {
           "name": "switch",
@@ -5819,7 +5814,137 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND WRITER RAW OUTPUT \u2014 all 5 bands with ===BAND n=== split points, read-only"
+      "title": "BAND PROMPTS \u2014 auto-filled full text with ===BAND n=== split points (read-only; copy into override box to edit)"
+    },
+    {
+      "id": 260,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1050,
+        6320
+      ],
+      "size": [
+        1750,
+        420
+      ],
+      "flags": {},
+      "order": 84,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            670,
+            671
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "BAND PROMPTS \u2014 EDITABLE OVERRIDE: paste band text here to edit (empty = auto writer)"
+    },
+    {
+      "id": 261,
+      "type": "ComfyNotNode",
+      "pos": [
+        -1050,
+        6780
+      ],
+      "size": [
+        300,
+        60
+      ],
+      "flags": {},
+      "order": 85,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": 670
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            673
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyNotNode"
+      },
+      "widgets_values": [],
+      "title": "OVERRIDE EMPTY? \u2014 auto"
+    },
+    {
+      "id": 262,
+      "type": "ComfySwitchNode",
+      "pos": [
+        -700,
+        6780
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {},
+      "order": 86,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 671
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 672
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 673
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            674,
+            675,
+            676,
+            677,
+            678,
+            679
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "BAND TEXT SOURCE \u2014 override wins when filled, writer skipped"
     }
   ],
   "links": [
@@ -7984,26 +8109,10 @@
       "STRING"
     ],
     [
-      656,
-      210,
-      0,
-      248,
-      0,
-      "STRING"
-    ],
-    [
       657,
       248,
       0,
       249,
-      0,
-      "STRING"
-    ],
-    [
-      658,
-      210,
-      0,
-      250,
       0,
       "STRING"
     ],
@@ -8016,14 +8125,6 @@
       "STRING"
     ],
     [
-      660,
-      210,
-      0,
-      252,
-      0,
-      "STRING"
-    ],
-    [
       661,
       252,
       0,
@@ -8032,26 +8133,10 @@
       "STRING"
     ],
     [
-      662,
-      210,
-      0,
-      254,
-      0,
-      "STRING"
-    ],
-    [
       663,
       254,
       0,
       255,
-      0,
-      "STRING"
-    ],
-    [
-      664,
-      210,
-      0,
-      256,
       0,
       "STRING"
     ],
@@ -8072,14 +8157,6 @@
       "STRING"
     ],
     [
-      667,
-      210,
-      0,
-      258,
-      1,
-      "STRING"
-    ],
-    [
       668,
       231,
       0,
@@ -8093,6 +8170,86 @@
       0,
       259,
       0,
+      "STRING"
+    ],
+    [
+      670,
+      260,
+      0,
+      261,
+      0,
+      "STRING"
+    ],
+    [
+      671,
+      260,
+      0,
+      262,
+      0,
+      "STRING"
+    ],
+    [
+      672,
+      210,
+      0,
+      262,
+      1,
+      "STRING"
+    ],
+    [
+      673,
+      261,
+      0,
+      262,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      674,
+      262,
+      0,
+      248,
+      0,
+      "STRING"
+    ],
+    [
+      675,
+      262,
+      0,
+      250,
+      0,
+      "STRING"
+    ],
+    [
+      676,
+      262,
+      0,
+      252,
+      0,
+      "STRING"
+    ],
+    [
+      677,
+      262,
+      0,
+      254,
+      0,
+      "STRING"
+    ],
+    [
+      678,
+      262,
+      0,
+      256,
+      0,
+      "STRING"
+    ],
+    [
+      679,
+      262,
+      0,
+      258,
+      1,
       "STRING"
     ]
   ],
@@ -8171,14 +8328,27 @@
     },
     {
       "id": 7,
-      "title": "PROMPT BANDS auto-split \u2014 ONE writer call, split in-graph; toggle near BasicGuider OFF = single prompt, writer does not run",
+      "title": "PROMPT BANDS \u2014 writer (left), auto-filled band text (middle), editable override (right); toggle near BasicGuider OFF = single prompt",
       "bounding": [
         -4440,
         6260,
         5830,
-        3120
+        690
       ],
       "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "PROMPT BANDS plumbing \u2014 split/trim/fallback/conditioning, do not touch",
+      "bounding": [
+        -4440,
+        6900,
+        5830,
+        2450
+      ],
+      "color": "#555555",
       "font_size": 24,
       "flags": {}
     }

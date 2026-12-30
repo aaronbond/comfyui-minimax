@@ -190,7 +190,7 @@
       "id": "minimax-h3-reference-to-video-context-windows",
       "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
       "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Context Windows 60s",
-      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are written for 60s. Optional 1.5x face-safe latent upscale.",
+      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are written for 60s. Optional 1.5x face-safe latent upscale.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
