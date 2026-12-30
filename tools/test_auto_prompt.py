@@ -267,6 +267,15 @@ class AutoPromptContract(unittest.TestCase):
                      if n['type'] == 'MiniMaxH3MotionContextNexus')
         state = json.loads(nexus['widgets_values'][0])['execState']
         self.assertEqual((state['width'], state['height']), (1344, 768))
+        # aspect lock pinned landscape: an unlocked preset let clip 2
+        # flip to 768x1344 portrait on pod (context_latent mismatch)
+        self.assertEqual(state['aspect_lock'], '16:9')
+        named = json.loads(nexus['widgets_values_named']['nexus_ui'])
+        self.assertEqual(named['execState']['aspect_lock'], '16:9')
+        start = next(n for n in docs['nexus']['nodes']
+                     if n['type'] == 'MarkdownNote')
+        self.assertIn('context_latent is 1344x768',
+                      start['widgets_values'][0])
         self.assertEqual((state['frames'], state['segments']), (328, 5))
         self.assertEqual(state['story']['clips'], 5)
         self.assertEqual(state['story']['ahead'], 2)
@@ -301,6 +310,45 @@ class AutoPromptContract(unittest.TestCase):
         batch_dsts = {nodes[links[l][3]]['type']
                       for l in batch['outputs'][0]['links']}
         self.assertEqual(batch_dsts, {'VHS_LoadVideo', 'VHS_VideoCombine'})
+
+    def test_band_split_robustness_and_status(self):
+        # Pod failure: all five band displays identical = every regex
+        # extraction empty, fallback fired silently. Splitter must
+        # tolerate delimiter variants and status must count missing.
+        import re
+        base = ROOT / 'workflows' / 'MiniMax H3'
+        ctx = json.loads((base / 'ARN - MiniMax - R2V - Auto Prompt - '
+                          'Context Windows 60s.json').read_text())
+        check_links(self, ctx)
+        pats = [n['widgets_values'][0] for n in ctx['nodes']
+                if n['type'] == 'RegexExtract']
+        self.assertEqual(len(pats), 5)
+        variants = ['===BAND %d===', '**===BAND %d===**', '## Band %d:',
+                    '[BAND %d]', '===band %d===',
+                    '=== BAND %d ===']
+        for fmt in variants:
+            text = '\n'.join((fmt + '\ncontent %d') % (i, i)
+                              for i in range(1, 6))
+            got = [re.search(p, text, re.I | re.M | re.S).group(1).strip()
+                   for p in pats]
+            self.assertEqual(got, [f'content {i}' for i in range(1, 6)],
+                             fmt)
+        self.assertFalse(any(re.search(p, 'no delimiters here',
+                                       re.I | re.M | re.S) for p in pats))
+        writer = next(n for n in ctx['nodes']
+                      if n['type'] == 'OpenRouterSimple')
+        vals = writer['widgets_values_named']
+        self.assertEqual(vals['temperature'], 0.2)
+        self.assertGreaterEqual(vals['max_tokens'], 16384)
+        self.assertIn('OUTPUT FORMAT IS MACHINE-PARSED',
+                      vals['system_prompt'])
+        self.assertIn('===BAND 5===', vals['system_prompt'])
+        status = [n for n in ctx['nodes']
+                  if 'BANDS STATUS' in (n.get('title') or '')]
+        self.assertTrue(any(n['type'] == 'Display Any (rgthree)'
+                            for n in status))
+        self.assertTrue(any('BANDS FAILED' in str(n.get('widgets_values'))
+                            for n in ctx['nodes']))
 
 
 if __name__ == '__main__':
