@@ -10,7 +10,7 @@ sigma shift and the guider, and duration preset to 60 seconds (1450
 frames), from a video reference or multiple image references. That
 samples a long take in overlapping windows instead of one
 pass past H3's 15-second trained range, which otherwise comes out as
-garbled blocks. Raise Float (duration) for longer takes, up to about 149
+garbled blocks. Raise DURATION for longer takes, up to about 149
 seconds (the R2V node's 3600-frame cap); write one continuous scene,
 because timed cut lists do not line up across windows. Resolution is preset to **16:9 landscape, 0.98 MP, multiple 32 =
 exactly 1344x768** on the ResolutionSelector (1.0 MP would give
@@ -87,7 +87,11 @@ re-download the correct file on next boot.
   writes five equal fifths (300s timeout; no fallback-on-error on
   the node — Stop/Cancel aborts a hung call, then requeue, fill the
   red OVERRIDE box, or toggle bands OFF; the OVERRIDE STATUS display
-  shows AUTO vs OVERRIDE ACTIVE after each Run). Five bands still
+  shows AUTO vs OVERRIDE ACTIVE after each Run; the BANDS STATUS
+  display counts missing band sections — 0 OK, 5 = BANDS FAILED,
+  all bands fell back to the identical full-film prompt, usually
+  writer refusal/truncation/format drift; check raw BAND PROMPTS/
+  sidecar, requeue, change only the writer model, override, or OFF). Five bands still
   fit best near 60s/five windows — toggle off at very different
   durations. Bands on means 6 ReferenceToVideo conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference. Its 1.5x
   face-safe latent upscale group is OFF by default (bypassed, native

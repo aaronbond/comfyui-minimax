@@ -1,1257 +1,1259 @@
 {
-  "schemaVersion": 1,
-  "workflows": [
+ "schemaVersion": 1,
+ "workflows": [
+  {
+   "id": "minimax-h3-image-to-video-auto-prompt",
+   "file": "workflows/MiniMax H3/MiniMax - I2V - Auto Prompt.json",
+   "title": "MiniMax H3 image to video \u00b7 Auto Prompt",
+   "description": "Animate any image with MiniMax H3 while AI writes the prompt. Photo-to-video with sound for AI influencers, characters and cartoons.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "image-to-video",
+    "auto-prompt",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-08-11T08:28:38Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running.",
+    "Add your OpenRouter API key to use Auto Prompt."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Load an image and type a short idea. Gemini 3 Flash looks at your image and writes the detailed prompt for you.\n\n**Great for:**\n- Animating AI influencer photos without prompt writing\n- Cartoon and character animation\n- Fast image-to-video tests\n\n### How it works\n1. Add your OpenRouter API key.\n2. Load your image and type a short idea.\n3. Run it and get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+   "settings": [
     {
-      "id": "minimax-h3-image-to-video-auto-prompt",
-      "file": "workflows/MiniMax H3/MiniMax - I2V - Auto Prompt.json",
-      "title": "MiniMax H3 image to video · Auto Prompt",
-      "description": "Animate any image with MiniMax H3 while AI writes the prompt. Photo-to-video with sound for AI influencers, characters and cartoons.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "image-to-video",
-        "auto-prompt",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-08-11T08:28:38Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running.",
-        "Add your OpenRouter API key to use Auto Prompt."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Load an image and type a short idea. Gemini 3 Flash looks at your image and writes the detailed prompt for you.\n\n**Great for:**\n- Animating AI influencer photos without prompt writing\n- Cartoon and character animation\n- Fast image-to-video tests\n\n### How it works\n1. Add your OpenRouter API key.\n2. Load your image and type a short idea.\n3. Run it and get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
     },
     {
-      "id": "minimax-h3-image-to-video",
-      "file": "workflows/MiniMax H3/MiniMax - I2V - Custom Prompt.json",
-      "title": "MiniMax H3 image to video",
-      "description": "Turn a photo into an AI video with sound using MiniMax H3 in ComfyUI. Animate your AI influencer, AI character or cartoon image.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "image-to-video",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-08-11T08:28:38Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Beginner",
-      "inputs": [
-        "Image",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Start from an image, so your character keeps the exact look you already made.\n\n**Great for:**\n- Bringing AI influencer photos to life\n- Animating cartoon and anime characters\n- Product and portrait animations\n\n### How it works\n1. Load your image as the first frame.\n2. Describe the motion, dialogue or sound you want.\n3. Run it and get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
+     "label": "Sampler",
+     "value": "euler"
     },
     {
-      "id": "minimax-h3-reference-to-video-auto-prompt",
-      "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
-      "title": "MiniMax H3 reference to video · Auto Prompt",
-      "description": "Consistent AI characters in video: give MiniMax H3 image, video or audio references and let AI write the prompt. Sound included.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "reference-to-video",
-        "auto-prompt",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-08-15T07:15:42Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running.",
-        "Add your OpenRouter API key to use Auto Prompt."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Video",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Add images, video or audio of your character as references, type a short idea, and Gemini 3 Flash writes the prompt.\n\n**Great for:**\n- Consistent AI influencer videos across many posts\n- Recurring cartoon and anime characters\n- Reusing a voice or motion from a reference clip\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references.\n3. Type a short idea and run it.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
+     "label": "Scheduler",
+     "value": "simple"
     },
     {
-      "id": "minimax-h3-reference-to-video-context-windows",
-      "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
-      "title": "ARN · MiniMax H3 reference to video · Context Windows 60s",
-      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are five equal fifths of the duration node (60s preset). Landscape 1344x768 preset, chunked tiled decode, latent + prompt/seed sidecar saved before upscale/decode, seed in filenames. Optional 1.5x face-safe latent upscale.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "reference-to-video",
-        "auto-prompt",
-        "audio",
-        "context-windows",
-        "long-video",
-        "ComfyUI",
-        "upscale"
-      ],
-      "status": "published",
-      "publishedAt": "2026-12-29T05:52:00Z",
-      "notes": [
-        "Duration is preset to 60 seconds (1450 frames). Change the DURATION node for shorter or longer takes, up to about 149 seconds; the band writer is told the seconds and writes five equal fifths, but 5 bands fit best near 60s/5 windows — toggle bands OFF at very different durations.",
-        "Write the whole minute's arc as one continuous shot; one band-writer call (300s timeout, no fallback-on-error: Stop/Cancel aborts a hung call, then requeue, fill the override, or toggle bands OFF) writes all five bands with ===BAND n=== split points, split in-graph (visible read-only after Run). PROMPT BANDS toggle off = single prompt every window and the band writer does not run. Bands on = 6 conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference. Any text in the red override box = OVERRIDE ACTIVE (writer skipped); the OVERRIDE STATUS display shows AUTO vs ACTIVE after each Run — clear it before a new film.",
-        "Add your OpenRouter API key (or set LLM_KEY env) to use Auto Prompt + band writer. Resolution preset is 16:9 landscape 0.98MP x32 = exactly 1344x768 on the ResolutionSelector (only place to change it). Live preview 640px, 248 frames at 10fps. ref_image_size preset is match (not max): 9 refs at max+2048px edge hit 191.79s/step on PRO 6000 WK; max only for hero/few-ref finals, change all 7 R2V nodes together. Sage already on in template - check log it engaged if still slow.",
-        "Outputs are automatic and share a seed-carrying filename prefix: video, sampled latent (.latent, saved BEFORE upscale/decode so a decode freeze never loses the take) and prompt+seed sidecar (.txt). Decode is chunked VAEDecodeTiled (temporal 64/8); no VHS meta-batch in this graph (it needs a Load Video/Images input to slice/requeue, which a generated nested audio+video latent does not have) — queueing stays native Run/Run/Run with per-film snapshots.",
-        "1.5x latent upscale + face-safe refine (3 steps, denoise 0.25, same references re-anchoring identity) is OFF by default (group bypassed, native resolution); select the group and Ctrl+B to enable. Audio decodes from the original latent, untouched."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Video",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "The R2V Auto Prompt workflow with **MiniMaxH3ContextWindows** (362-frame windows, 56-frame overlap) between the sigma shift and the guider, so a take can run past MiniMax H3's 15-second single-pass trained range. Duration is preset to 60 seconds; references condition every window and audio stays in sync across seams. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references in the reference manager.\n3. Type the whole minute's arc as one continuous shot and run it; one band-writer call writes all five time bands with ===BAND n=== split points, split in-graph (toggle PROMPT BANDS off for single-prompt).\n\nIf seams ghost on fast motion, raise context_overlap before changing context_length.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        },
-        {
-          "label": "Context windows",
-          "value": "362 frames, 56 overlap, pyramid"
-        },
-        {
-          "label": "Duration preset",
-          "value": "60 seconds (1450 frames)"
-        },
-        {
-          "label": "Resolution",
-          "value": "1344x768 (16:9, 0.98MP x32)"
-        },
-        {
-          "label": "Decode",
-          "value": "VAEDecodeTiled temporal 64/8; latent+sidecar saved first"
-        }
-      ]
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
     },
     {
-      "id": "minimax-h3-reference-to-video-motion-context-story",
-      "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Motion Context Story 60s.json",
-      "title": "ARN · MiniMax H3 reference to video · Motion Context Story 60s",
-      "description": "Minute-long reference-to-video from one story idea: the Motion Context Story LLM plans the film and writes each chained clip’s prompt in turn, from a video reference or multiple images, sound included.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "reference-to-video",
-        "motion-context",
-        "story",
-        "audio",
-        "long-video",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-12-29T06:56:00Z",
-      "notes": [
-        "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip’s prompt. Use the Chain node buttons, not ComfyUI’s Run button.",
-        "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
-        "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM.",
-        "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real — check clip 1 prompt tags. Resolution preset 16:9 landscape 0.98MP x32 = exactly 1344x768 (keep fixed for the whole chain). ref_image_size preset is match (not max) for speed with many refs; max only hero/few-ref finals. Decode is chunked VAEDecodeTiled (temporal 64/8) and live preview is 640px, 248 frames at 10fps, matching Context Windows. Each clip filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent with its prompt. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating.",
-        "Anti-Burn LoRA preset OFF at 0.5 in the Power LoRA Loader: keep off for clip 1, flip on after Approving clip 1 for clips 2-5, off again on Reset for a new film. A/B 0.4/0.5/0.6."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Video",
-        "Text",
-        "Audio"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "The Motion Context chain with the pack's **Story** node writing the prompts: you give one idea for the whole film and the LLM plans it and writes each of the five chained clips' prompts, each picking up where the last clip ended. References still load through Hearmeman's reference manager; its Auto Prompt output is unused. Each clip's tail latent, picture and sound, is pinned into the next clip's head, so motion and the soundtrack continue across joins. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your image, video or audio references in the reference manager.\n2. In the Story panel, write the whole-film idea, add a ref note per reference, and set the LLM to Online service / OpenRouter.\n3. Use the Chain node's Run/Re-roll, Approve and Chain buttons instead of ComfyUI's Run button. Approve writes the next clip; re-roll reuses the clip's prompt.\n4. Concatenate the trimmed clips in order.\n\nAudio can dull down a long chain, especially with the turbo LoRA.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        },
-        {
-          "label": "Chain",
-          "value": "5 clips × 13.5 seconds (about 61 seconds delivered)"
-        },
-        {
-          "label": "Motion Context",
-          "value": "context 22, audio context 120, geiru_drop on"
-        },
-        {
-          "label": "Story",
-          "value": "5 clips, 328 frames/clip, one idea"
-        },
-        {
-          "label": "Resolution",
-          "value": "1344x768 (16:9, 0.98MP x32)"
-        }
-      ]
+     "label": "Steps",
+     "value": "8"
     },
     {
-      "id": "minimax-h3-refmod",
-      "file": "workflows/MiniMax H3/MiniMax - RefMod.json",
-      "title": "MiniMax H3 RefMod",
-      "description": "Skip LoRA training: load saved RefMods of your character, video or voice into MiniMax H3 and make consistent AI video with sound.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "reference-to-video",
-        "RefMod",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-10T18:58:03Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Reference pack",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. For example, feed 24 photos of your AI influencer into the image workflow, save a RefMod, and load it here to generate videos of that exact character.\n\n**Great for:**\n- Consistent AI influencers without training a LoRA\n- Recurring cartoon and anime characters\n- Reusing a motion or a sound across many videos\n\n### How it works\n1. Create RefMods with the [image](/comfyui-workflows/minimax-h3-refmod-image-pack/), [video](/comfyui-workflows/minimax-h3-refmod-video-pack/) or [audio](/comfyui-workflows/minimax-h3-refmod-audio-pack/) workflows.\n2. Load up to eight RefMods here.\n3. Write your scene and run it to get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Settings",
-          "value": "Keep the workflow defaults"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-text-to-video-auto-prompt",
-      "file": "workflows/MiniMax H3/MiniMax - T2V - Auto Prompt.json",
-      "title": "MiniMax H3 text to video · Auto Prompt",
-      "description": "Text-to-video with MiniMax H3 where AI writes the prompt for you. Give a simple idea and get an AI video with sound in ComfyUI.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "text-to-video",
-        "auto-prompt",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-08-11T08:28:38Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running.",
-        "Add your OpenRouter API key to use Auto Prompt."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Here you only type a short idea. Gemini 3 Flash (through OpenRouter) expands it into the detailed, structured prompt MiniMax H3 needs.\n\n**Great for:**\n- Beginners who don't want to learn prompt formats\n- Quick AI influencer and character video ideas\n- Cartoon and story clips from one sentence\n\n### How it works\n1. Add your OpenRouter API key.\n2. Type a short idea, like \"a cartoon fox dancing in the rain\".\n3. Run it. The prompt is written for you and the video comes out with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-text-to-video",
-      "file": "workflows/MiniMax H3/MiniMax - T2V - Custom Prompt.json",
-      "title": "MiniMax H3 text to video",
-      "description": "Free ComfyUI workflow for MiniMax H3 text-to-video with built-in audio. Type a prompt and get AI video of your AI influencer, character or cartoon scene.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "text-to-video",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-08-11T08:28:38Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Beginner",
-      "inputs": [
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Describe a scene and this workflow turns it into a short clip, ready to post.\n\n**Great for:**\n- AI influencer clips and talking-head videos\n- Cartoon and animated shorts\n- Social media video ideas you can test fast\n\n### How it works\n1. Write what should happen in the scene, including any dialogue or sound.\n2. Pick a size (vertical 9:16 by default, perfect for Reels and TikTok).\n3. Run it and get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-refmod-audio-pack",
-      "file": "workflows/MiniMax H3/RefMod Studio/RefMod - Audio.json",
-      "title": "MiniMax H3 audio reference pack",
-      "description": "Save a sound or voice clip as a MiniMax H3 RefMod and reuse it in your AI videos. Audio references, no training needed.",
-      "model": "MiniMax H3",
-      "output": "Reference pack",
-      "tags": [
-        "MiniMax H3",
-        "reference-pack",
-        "audio",
-        "RefMod",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-10T18:58:03Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Audio"
-      ],
-      "outputs": [
-        "Reference pack"
-      ],
-      "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. This workflow turns an audio clip, like a voice, music or ambience, into an audio RefMod.\n\n**Great for:**\n- Giving an AI influencer a recurring voice or sound\n- Consistent music or ambience across videos\n- Sound-driven character clips\n\n### How it works\n1. Upload your audio (the first 30 seconds are used).\n2. Run the workflow to save the RefMod.\n3. Load it in the [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Settings",
-          "value": "Keep the workflow defaults"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-refmod-image-pack",
-      "file": "workflows/MiniMax H3/RefMod Studio/RefMod - Images.json",
-      "title": "MiniMax H3 image reference pack",
-      "description": "Save your AI character as a MiniMax H3 RefMod from a few photos. No LoRA training: a fast way to keep AI influencers consistent.",
-      "model": "MiniMax H3",
-      "output": "Reference pack",
-      "tags": [
-        "MiniMax H3",
-        "reference-pack",
-        "image-reference",
-        "RefMod",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-10T18:58:03Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image"
-      ],
-      "outputs": [
-        "Reference pack"
-      ],
-      "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. This workflow turns photos of a person or character into an image RefMod.\n\n**Great for:**\n- AI influencers you want to reuse in many videos\n- Cartoon and anime characters\n- Any character you'd otherwise train a LoRA for\n\n### How it works\n1. Put your character photos in the input folder. 3-5 clear portraits work, and you can use more.\n2. Run the workflow to save the RefMod.\n3. Load it in the [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Settings",
-          "value": "Keep the workflow defaults"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-refmod-video-pack",
-      "file": "workflows/MiniMax H3/RefMod Studio/RefMod - Video.json",
-      "title": "MiniMax H3 video reference pack",
-      "description": "Save a video clip as a MiniMax H3 RefMod and reuse its look and motion in new AI videos. A free alternative to LoRA training.",
-      "model": "MiniMax H3",
-      "output": "Reference pack",
-      "tags": [
-        "MiniMax H3",
-        "reference-pack",
-        "video-reference",
-        "RefMod",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-10T18:58:03Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Video"
-      ],
-      "outputs": [
-        "Reference pack"
-      ],
-      "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. This workflow turns a short video clip into a video RefMod that captures its appearance and motion.\n\n**Great for:**\n- Reusing a dance or movement across AI character videos\n- Keeping a scene's look consistent\n- Building a library of motion references\n\n### How it works\n1. Put your clip in the input folder.\n2. Run the workflow to save the RefMod.\n3. Load it in the [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Settings",
-          "value": "Keep the workflow defaults"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-image-to-video-auto-prompt-upscale",
-      "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 image to video · Auto Prompt + upscale",
-      "description": "One-click MiniMax H3 image-to-video: AI writes the prompt, then your video is upscaled to 2160p at 48 fps. Great for AI influencers.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "image-to-video",
-        "auto-prompt",
-        "upscale",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-09T16:13:55Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running.",
-        "Add your OpenRouter API key to use Auto Prompt."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Load an image, type a short idea, and Gemini 3 Flash writes the prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- The most hands-off way to animate an AI influencer\n- Cartoon and anime character animation\n- Polished clips for social media\n\n### How it works\n1. Add your OpenRouter API key.\n2. Load your image and type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-image-to-video-upscale",
-      "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Custom Prompt - Upscaling.json",
-      "title": "MiniMax H3 image to video + upscale",
-      "description": "MiniMax H3 image-to-video with sound, upscaled to 2160p at 48 fps. Animate your AI influencer or cartoon character in sharper quality.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "image-to-video",
-        "upscale",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-09T16:13:55Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version starts from your image. IC refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- High-quality AI influencer animations\n- Crisp cartoon and character clips\n- Portrait and product videos\n\n### How it works\n1. Load your image and describe the motion.\n2. Run the base generation.\n3. The upscale saves a second version at 2160p and 48 fps. Both versions have audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-reference-to-video-auto-prompt-upscale",
-      "file": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 reference to video · Auto Prompt + upscale",
-      "description": "MiniMax H3 reference-to-video with auto prompting, upscaled to 2160p at 48 fps. Keep your AI character consistent, with sound.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "reference-to-video",
-        "auto-prompt",
-        "upscale",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-09T16:13:55Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running.",
-        "Add your OpenRouter API key to use Auto Prompt."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Video",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Give it references of your character and let AI write the prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- High-quality, consistent AI influencer videos\n- Recurring cartoon characters in polished clips\n- Longer 7-second scenes\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your references and type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), and add them to the LoRA loader. It's used for both the base video and the upscale.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-text-to-video-auto-prompt-upscale",
-      "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 text to video · Auto Prompt + upscale",
-      "description": "The easiest MiniMax H3 text-to-video: AI writes your prompt, then your video is upscaled to 2160p at 48 fps. Audio included.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "text-to-video",
-        "auto-prompt",
-        "upscale",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-09T16:13:55Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running.",
-        "Add your OpenRouter API key to use Auto Prompt."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Type a short idea and let Gemini 3 Flash write the full prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- Polished AI influencer and character clips with minimal effort\n- Cartoon and animated shorts\n- Testing many video ideas quickly\n\n### How it works\n1. Add your OpenRouter API key.\n2. Type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-text-to-video-upscale",
-      "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Custom Prompt - Upscaling.json",
-      "title": "MiniMax H3 text to video + upscale",
-      "description": "MiniMax H3 text-to-video with sound, upscaled to 2160p at 48 fps. Built for AI influencer, character and cartoon content.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "text-to-video",
-        "upscale",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-09-09T16:13:55Z",
-      "notes": [
-        "Replace prompt placeholders and supply your own input images, video or audio before running."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version saves the normal clip, then an upscaled one: IC refines it at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- Higher-quality AI influencer videos\n- Cartoon and animated shorts that need crisp detail\n- Clips you want to post in better resolution\n\n### How it works\n1. Write your scene prompt.\n2. Run the base generation.\n3. The upscale saves a second version at 2160p and 48 fps. Both versions have audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "H100",
-            "H200",
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        }
-      ]
-    },
-    {
-      "id": "p-h3-image-text-to-image",
-      "file": "workflows/P-H3 Image/p-h3-image_text_to_image.json",
-      "title": "P-H3 Image text to image",
-      "description": "Generate an image from a text prompt with P-H3 Image.",
-      "model": "P-H3 Image",
-      "output": "Image",
-      "status": "published",
-      "publishedAt": "2026-11-05T14:42:39Z",
-      "difficulty": "Beginner",
-      "outputs": [
-        "Image"
-      ],
-      "tags": [
-        "P-H3 Image",
-        "text-to-image",
-        "ComfyUI"
-      ],
-      "notes": [
-        "Enable download_p_h3_image to install the workflow and models.",
-        "Requires ComfyUI 0.44.0 or newer.",
-        "The prompt upsampler runs locally and does not require API credentials."
-      ],
-      "inputs": [
-        "Text"
-      ]
-    },
-    {
-      "id": "p-h3-image-editing",
-      "file": "workflows/P-H3 Image/p-h3-image_edit.json",
-      "title": "P-H3 Image editing with reference",
-      "description": "Edit an image using a text instruction and a second reference image with P-H3 Image.",
-      "model": "P-H3 Image",
-      "output": "Image",
-      "status": "published",
-      "publishedAt": "2026-11-05T14:42:39Z",
-      "difficulty": "Beginner",
-      "outputs": [
-        "Image"
-      ],
-      "tags": [
-        "P-H3 Image",
-        "image-editing",
-        "ComfyUI"
-      ],
-      "notes": [
-        "Enable download_p_h3_image to install the workflow and models.",
-        "Requires ComfyUI 0.44.0 or newer.",
-        "Upload the image to edit and a second reference image before running.",
-        "The prompt upsampler runs locally and does not require API credentials."
-      ],
-      "inputs": [
-        "Image",
-        "Text"
-      ]
-    },
-    {
-      "id": "minimax-h3-image-text-to-image",
-      "file": "workflows/MiniMax H3 Image/MiniMax H3 Image - Text to Image.json",
-      "title": "MiniMax H3 Image text to image",
-      "description": "Generate a photoreal or graphic image from a text prompt with MiniMax H3 Image in ComfyUI.",
-      "model": "MiniMax H3 Image",
-      "output": "Image",
-      "status": "published",
-      "publishedAt": "2026-11-10T17:00:00Z",
-      "difficulty": "Beginner",
-      "outputs": [
-        "Image"
-      ],
-      "tags": [
-        "MiniMax H3 Image",
-        "text-to-image",
-        "ComfyUI"
-      ],
-      "notes": [
-        "Enable download_minimax_image to install the workflow and models.",
-        "Requires ComfyUI 0.45.0 or newer.",
-        "The prompt enhancer runs locally and does not require API credentials.",
-        "MiniMax H3 Image has its own license: commercial use above 1M USD annual revenue, or as a hosted service, needs MiniMax's written permission."
-      ],
-      "inputs": [
-        "Text"
-      ],
-      "settings": [
-        {
-          "label": "Steps",
-          "value": "6"
-        },
-        {
-          "label": "CFG",
-          "value": "1"
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        }
-      ]
-    },
-    {
-      "id": "minimax-h3-image-editing",
-      "file": "workflows/MiniMax H3 Image/MiniMax H3 Image - Image Edit.json",
-      "title": "MiniMax H3 Image editing",
-      "description": "Edit a picture by describing the change with MiniMax H3 Image, keeping the rest of the frame intact.",
-      "model": "MiniMax H3 Image",
-      "output": "Image",
-      "status": "published",
-      "publishedAt": "2026-11-10T17:00:00Z",
-      "difficulty": "Beginner",
-      "outputs": [
-        "Image"
-      ],
-      "tags": [
-        "MiniMax H3 Image",
-        "image-editing",
-        "ComfyUI"
-      ],
-      "notes": [
-        "Enable download_minimax_image to install the workflow and models.",
-        "Requires ComfyUI 0.45.0 or newer.",
-        "Upload the image to edit before running.",
-        "The prompt enhancer runs locally and does not require API credentials.",
-        "MiniMax H3 Image has its own license: commercial use above 1M USD annual revenue, or as a hosted service, needs MiniMax's written permission."
-      ],
-      "inputs": [
-        "Image",
-        "Text"
-      ],
-      "settings": [
-        {
-          "label": "Steps",
-          "value": "6"
-        },
-        {
-          "label": "CFG",
-          "value": "1"
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        }
-      ]
-    },
-    {
-      "id": "arn-minimax-h3-nexus-story",
-      "file": "workflows/MiniMax H3/ARN - MiniMax - Nexus Story 60s.json",
-      "title": "ARN · MiniMax H3 Nexus Story 60s · upscale 48fps",
-      "description": "All-in-one Nexus panel preset: Story-written chained clips from references, optional long audio track, 1.5x latent upscale with refine, 48fps smoothing and Create movie, about 61 seconds.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "reference-to-video",
-        "nexus",
-        "motion-context",
-        "story",
-        "upscale",
-        "48fps",
-        "audio",
-        "long-video",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-12-29T18:40:00Z",
-      "notes": [
-        "Everything is in the single Nexus panel; follow the START HERE note. Turn off ComfyUI Nodes 2.0 if the panel misbehaves.",
-        "First time: set the panel LLM to Online service / OpenRouter with a vision-capable model and key.",
-        "Preset: 5 clips x 328 frames (13.5s), Story prompts written 2 ahead (same as Motion Context Story), 1344x768 fixed in the panel (no ResolutionSelector; same landscape size as the Context/Story presets), Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie.",
-        "int8 preset: on fp8/nvfp4/bf16 pods, pick the downloaded model file in the Nexus Model section.",
-        "Anti-Burn LoRA preset disabled at 0.5 in the panel LoRAs list: enable manually after Approving clip 1 for clips 2-5 (clip-by-clip Approve, not hands-off Chain), disable on Reset. A/B 0.4/0.5/0.6."
-      ],
-      "difficulty": "Advanced",
-      "inputs": [
-        "Image",
-        "Video",
-        "Audio",
-        "Text"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "The H3 Motion Context **Nexus** all-in-one node, preset for Aaron's longform recipe: Reference mode, Story prompt mode (5 clips x 328 frames), base Ref2VA int8 with the Pika turbo LoRA at 8 steps euler/simple, sigma shift 12/3, context pin 22, geiru_drop on. Approve auto-upscales each clip 1.5x through the latent upscaler with refine (start noise 63, 4 steps), smooths to 48fps with RIFE, and Create movie joins the chain with no manual concatenation. An optional long audio track is sliced per clip and carried into the movie as the original sound.\n\n### How it works\n1. First time: set the panel LLM to Online service / OpenRouter with a vision model.\n2. Load references with notes, write the whole-film idea in Story.\n3. Run/Re-roll clip 1, Approve through clip 5, then Create movie.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "RTX PRO 6000",
-            "H100",
-            "H200",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Sampler",
-          "value": "euler"
-        },
-        {
-          "label": "Scheduler",
-          "value": "simple"
-        },
-        {
-          "label": "Turbo LoRA",
-          "value": "Pika 8-step turbo LoRA"
-        },
-        {
-          "label": "Steps",
-          "value": "8"
-        },
-        {
-          "label": "Shift",
-          "value": "12 video, 3 audio"
-        },
-        {
-          "label": "Chain",
-          "value": "5 clips x 13.5 seconds (about 61 seconds delivered)"
-        },
-        {
-          "label": "Upscale",
-          "value": "1.5x latent upscale, refine 63/4, auto on Approve"
-        },
-        {
-          "label": "Frame rate",
-          "value": "48 fps (RIFE v4.26 heavy)"
-        },
-        {
-          "label": "Resolution",
-          "value": "1344x768 fixed in panel"
-        }
-      ]
-    },
-    {
-      "id": "arn-rtx-upscale-video",
-      "file": "workflows/MiniMax H3/ARN - RTX Upscale Video.json",
-      "title": "ARN · RTX Upscale Video · finished minute to higher resolution",
-      "description": "Utility: load a finished 1 minute+ MP4 (e.g. an ARN Context Windows output) and RTX Super Resolution upscale it 1.5x with source audio carried over (re-encoded), streamed in meta-batches so long videos fit in RAM.",
-      "model": "MiniMax H3",
-      "output": "Video",
-      "tags": [
-        "MiniMax H3",
-        "upscale",
-        "rtx",
-        "utility",
-        "long-video",
-        "audio",
-        "ComfyUI"
-      ],
-      "status": "published",
-      "publishedAt": "2026-12-29T17:12:44Z",
-      "notes": [
-        "Select a finished MP4 in 1. INPUT VIDEO, press Run. Scale 1.5 preset (set 2 for bigger), quality ULTRA.",
-        "Source audio carried over (re-encoded); set frame_rate to your source fps (24 preset, 48 Nexus, 30 phone).",
-        "Meta Batch Manager streams 240 frames at a time and auto-requeues; wait for a film to finish before queueing the next.",
-        "Needs an NVIDIA GPU and the ComfyUI Nvidia VFX nodes (installed by template runtime at boot); untested on this fork's pod, incl. meta-batch audio sync."
-      ],
-      "difficulty": "Beginner",
-      "inputs": [
-        "Video"
-      ],
-      "outputs": [
-        "Video",
-        "Audio"
-      ],
-      "body": "Pixel-space RTX Super Resolution for finished videos: no generation, no prompt, faces not redrawn. VHS Load Video feeds RTXVideoSuperResolution (scale by multiplier 1.5, ULTRA, strength 1 — the same node/settings as Hearmeman's RTX Finish) and Video Combine saves H.264 CRF12 with the original audio.\n\n### How it works\n1. Select the finished MP4 in 1. INPUT VIDEO.\n2. Leave scale 1.5 or set 2.\n3. Run; the Meta Batch Manager streams 240-frame chunks so a 1450-frame minute fits in RAM.",
-      "settings": [
-        {
-          "label": "GPU",
-          "value": [
-            "RTX PRO 6000",
-            "RTX 5090"
-          ]
-        },
-        {
-          "label": "Upscale",
-          "value": "RTX Super Resolution 1.5x ULTRA (scale widget: set 2 for 2x)"
-        },
-        {
-          "label": "Frame rate",
-          "value": "24 fps preset (set to source fps)"
-        },
-        {
-          "label": "Chunking",
-          "value": "Meta Batch 240 frames"
-        }
-      ]
+     "label": "Shift",
+     "value": "12 video, 3 audio"
     }
-  ]
+   ]
+  },
+  {
+   "id": "minimax-h3-image-to-video",
+   "file": "workflows/MiniMax H3/MiniMax - I2V - Custom Prompt.json",
+   "title": "MiniMax H3 image to video",
+   "description": "Turn a photo into an AI video with sound using MiniMax H3 in ComfyUI. Animate your AI influencer, AI character or cartoon image.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "image-to-video",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-08-11T08:28:38Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Beginner",
+   "inputs": [
+    "Image",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Start from an image, so your character keeps the exact look you already made.\n\n**Great for:**\n- Bringing AI influencer photos to life\n- Animating cartoon and anime characters\n- Product and portrait animations\n\n### How it works\n1. Load your image as the first frame.\n2. Describe the motion, dialogue or sound you want.\n3. Run it and get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-reference-to-video-auto-prompt",
+   "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
+   "title": "MiniMax H3 reference to video \u00b7 Auto Prompt",
+   "description": "Consistent AI characters in video: give MiniMax H3 image, video or audio references and let AI write the prompt. Sound included.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "reference-to-video",
+    "auto-prompt",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-08-15T07:15:42Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running.",
+    "Add your OpenRouter API key to use Auto Prompt."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Video",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Add images, video or audio of your character as references, type a short idea, and Gemini 3 Flash writes the prompt.\n\n**Great for:**\n- Consistent AI influencer videos across many posts\n- Recurring cartoon and anime characters\n- Reusing a voice or motion from a reference clip\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references.\n3. Type a short idea and run it.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-reference-to-video-context-windows",
+   "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
+   "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Context Windows 60s",
+   "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are five equal fifths of the duration node (60s preset). Landscape 1344x768 preset, chunked tiled decode, latent saved before upscale/decode (sidecar order vs decode not guaranteed), seed in filenames. Optional 1.5x face-safe latent upscale.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "reference-to-video",
+    "auto-prompt",
+    "audio",
+    "context-windows",
+    "long-video",
+    "ComfyUI",
+    "upscale"
+   ],
+   "status": "published",
+   "publishedAt": "2026-12-29T05:52:00Z",
+   "notes": [
+    "Duration is preset to 60 seconds (1450 frames). Change the DURATION node for shorter or longer takes, up to about 149 seconds; the band writer is told the seconds and writes five equal fifths, but 5 bands fit best near 60s/5 windows \u2014 toggle bands OFF at very different durations.",
+    "Write the whole minute's arc as one continuous shot; one band-writer call (300s timeout, no fallback-on-error: Stop/Cancel aborts a hung call, then requeue, fill the override, or toggle bands OFF) writes all five bands with ===BAND n=== split points, split in-graph (visible read-only after Run). PROMPT BANDS toggle off = single prompt every window and the band writer does not run. Bands on = 6 conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference. Any text in the red override box = OVERRIDE ACTIVE (writer skipped); the OVERRIDE STATUS display shows AUTO vs ACTIVE after each Run \u2014 clear it before a new film.",
+    "Add your OpenRouter API key (or set LLM_KEY env) to use Auto Prompt + band writer. Resolution preset is 16:9 landscape 0.98MP x32 = exactly 1344x768 on the ResolutionSelector (only place to change it). Live preview 640px, 248 frames at 10fps. ref_image_size preset is match (not max): 9 refs at max+2048px edge hit 191.79s/step on PRO 6000 WK; max only for hero/few-ref finals, change all 7 R2V nodes together. Sage already on in template - check log it engaged if still slow.",
+    "Outputs are automatic and share a seed-carrying filename prefix: video, sampled latent (.latent, saved BEFORE upscale/decode so a decode freeze never loses the take) and prompt+seed sidecar (.txt). Decode is chunked VAEDecodeTiled (temporal 64/8); no VHS meta-batch in this graph (it needs a Load Video/Images input to slice/requeue, which a generated nested audio+video latent does not have) \u2014 queueing stays native Run/Run/Run with per-film snapshots.",
+    "1.5x latent upscale + face-safe refine (3 steps, denoise 0.25, same references re-anchoring identity) is OFF by default (group bypassed, native resolution); select the group and Ctrl+B to enable. Audio decodes from the original latent, untouched.",
+    "BANDS STATUS display: 0 = all five sections present (read band displays; not a quality guarantee), 5 = BANDS FAILED fallback. Displays show last completed run. Tiled decode does not bound RAM (~18GB float frames at 60s, ~40GB upscaled)."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Video",
+    "Text",
+    "Audio"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "The R2V Auto Prompt workflow with **MiniMaxH3ContextWindows** (362-frame windows, 56-frame overlap) between the sigma shift and the guider, so a take can run past MiniMax H3's 15-second single-pass trained range. Duration is preset to 60 seconds; references condition every window and audio stays in sync across seams. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your image, video or audio references in the reference manager.\n3. Type the whole minute's arc as one continuous shot and run it; one band-writer call writes all five time bands with ===BAND n=== split points, split in-graph (toggle PROMPT BANDS off for single-prompt).\n\nIf seams ghost on fast motion, raise context_overlap before changing context_length.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    },
+    {
+     "label": "Context windows",
+     "value": "362 frames, 56 overlap, pyramid"
+    },
+    {
+     "label": "Duration preset",
+     "value": "60 seconds (1450 frames)"
+    },
+    {
+     "label": "Resolution",
+     "value": "1344x768 (16:9, 0.98MP x32)"
+    },
+    {
+     "label": "Decode",
+     "value": "VAEDecodeTiled temporal 64/8; latent+sidecar saved first"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-reference-to-video-motion-context-story",
+   "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Motion Context Story 60s.json",
+   "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Motion Context Story 60s",
+   "description": "Minute-long reference-to-video from one story idea: the Motion Context Story LLM plans the film and writes each chained clip\u2019s prompt in turn, from a video reference or multiple images, sound included.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "reference-to-video",
+    "motion-context",
+    "story",
+    "audio",
+    "long-video",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-12-29T06:56:00Z",
+   "notes": [
+    "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip\u2019s prompt. Use the Chain node buttons, not ComfyUI\u2019s Run button.",
+    "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
+    "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM.",
+    "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real \u2014 check clip 1 prompt tags. Resolution preset 16:9 landscape 0.98MP x32 = exactly 1344x768 (keep fixed for the whole chain). ref_image_size preset is match (not max) for speed with many refs; max only hero/few-ref finals. Decode is chunked VAEDecodeTiled (temporal 64/8) and live preview is 640px, 248 frames at 10fps, matching Context Windows. Each clip filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent with its prompt. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating.",
+    "Anti-Burn LoRA preset OFF at 0.5 in the Power LoRA Loader: keep off for clip 1, flip on after Approving clip 1 for clips 2-5, off again on Reset for a new film. A/B 0.4/0.5/0.6."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Video",
+    "Text",
+    "Audio"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "The Motion Context chain with the pack's **Story** node writing the prompts: you give one idea for the whole film and the LLM plans it and writes each of the five chained clips' prompts, each picking up where the last clip ended. References still load through Hearmeman's reference manager; its Auto Prompt output is unused. Each clip's tail latent, picture and sound, is pinned into the next clip's head, so motion and the soundtrack continue across joins. Base Ref2VA with the Pika turbo LoRA, 8 steps, unchanged.\n\n### How it works\n1. Add your image, video or audio references in the reference manager.\n2. In the Story panel, write the whole-film idea, add a ref note per reference, and set the LLM to Online service / OpenRouter.\n3. Use the Chain node's Run/Re-roll, Approve and Chain buttons instead of ComfyUI's Run button. Approve writes the next clip; re-roll reuses the clip's prompt.\n4. Concatenate the trimmed clips in order.\n\nAudio can dull down a long chain, especially with the turbo LoRA.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    },
+    {
+     "label": "Chain",
+     "value": "5 clips \u00d7 13.5 seconds (about 61 seconds delivered)"
+    },
+    {
+     "label": "Motion Context",
+     "value": "context 22, audio context 120, geiru_drop on"
+    },
+    {
+     "label": "Story",
+     "value": "5 clips, 328 frames/clip, one idea"
+    },
+    {
+     "label": "Resolution",
+     "value": "1344x768 (16:9, 0.98MP x32)"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-refmod",
+   "file": "workflows/MiniMax H3/MiniMax - RefMod.json",
+   "title": "MiniMax H3 RefMod",
+   "description": "Skip LoRA training: load saved RefMods of your character, video or voice into MiniMax H3 and make consistent AI video with sound.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "reference-to-video",
+    "RefMod",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-10T18:58:03Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Reference pack",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. For example, feed 24 photos of your AI influencer into the image workflow, save a RefMod, and load it here to generate videos of that exact character.\n\n**Great for:**\n- Consistent AI influencers without training a LoRA\n- Recurring cartoon and anime characters\n- Reusing a motion or a sound across many videos\n\n### How it works\n1. Create RefMods with the [image](/comfyui-workflows/minimax-h3-refmod-image-pack/), [video](/comfyui-workflows/minimax-h3-refmod-video-pack/) or [audio](/comfyui-workflows/minimax-h3-refmod-audio-pack/) workflows.\n2. Load up to eight RefMods here.\n3. Write your scene and run it to get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Settings",
+     "value": "Keep the workflow defaults"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-text-to-video-auto-prompt",
+   "file": "workflows/MiniMax H3/MiniMax - T2V - Auto Prompt.json",
+   "title": "MiniMax H3 text to video \u00b7 Auto Prompt",
+   "description": "Text-to-video with MiniMax H3 where AI writes the prompt for you. Give a simple idea and get an AI video with sound in ComfyUI.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "text-to-video",
+    "auto-prompt",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-08-11T08:28:38Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running.",
+    "Add your OpenRouter API key to use Auto Prompt."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Here you only type a short idea. Gemini 3 Flash (through OpenRouter) expands it into the detailed, structured prompt MiniMax H3 needs.\n\n**Great for:**\n- Beginners who don't want to learn prompt formats\n- Quick AI influencer and character video ideas\n- Cartoon and story clips from one sentence\n\n### How it works\n1. Add your OpenRouter API key.\n2. Type a short idea, like \"a cartoon fox dancing in the rain\".\n3. Run it. The prompt is written for you and the video comes out with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-text-to-video",
+   "file": "workflows/MiniMax H3/MiniMax - T2V - Custom Prompt.json",
+   "title": "MiniMax H3 text to video",
+   "description": "Free ComfyUI workflow for MiniMax H3 text-to-video with built-in audio. Type a prompt and get AI video of your AI influencer, character or cartoon scene.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "text-to-video",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-08-11T08:28:38Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Beginner",
+   "inputs": [
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Describe a scene and this workflow turns it into a short clip, ready to post.\n\n**Great for:**\n- AI influencer clips and talking-head videos\n- Cartoon and animated shorts\n- Social media video ideas you can test fast\n\n### How it works\n1. Write what should happen in the scene, including any dialogue or sound.\n2. Pick a size (vertical 9:16 by default, perfect for Reels and TikTok).\n3. Run it and get a video with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-refmod-audio-pack",
+   "file": "workflows/MiniMax H3/RefMod Studio/RefMod - Audio.json",
+   "title": "MiniMax H3 audio reference pack",
+   "description": "Save a sound or voice clip as a MiniMax H3 RefMod and reuse it in your AI videos. Audio references, no training needed.",
+   "model": "MiniMax H3",
+   "output": "Reference pack",
+   "tags": [
+    "MiniMax H3",
+    "reference-pack",
+    "audio",
+    "RefMod",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-10T18:58:03Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Audio"
+   ],
+   "outputs": [
+    "Reference pack"
+   ],
+   "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. This workflow turns an audio clip, like a voice, music or ambience, into an audio RefMod.\n\n**Great for:**\n- Giving an AI influencer a recurring voice or sound\n- Consistent music or ambience across videos\n- Sound-driven character clips\n\n### How it works\n1. Upload your audio (the first 30 seconds are used).\n2. Run the workflow to save the RefMod.\n3. Load it in the [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Settings",
+     "value": "Keep the workflow defaults"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-refmod-image-pack",
+   "file": "workflows/MiniMax H3/RefMod Studio/RefMod - Images.json",
+   "title": "MiniMax H3 image reference pack",
+   "description": "Save your AI character as a MiniMax H3 RefMod from a few photos. No LoRA training: a fast way to keep AI influencers consistent.",
+   "model": "MiniMax H3",
+   "output": "Reference pack",
+   "tags": [
+    "MiniMax H3",
+    "reference-pack",
+    "image-reference",
+    "RefMod",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-10T18:58:03Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image"
+   ],
+   "outputs": [
+    "Reference pack"
+   ],
+   "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. This workflow turns photos of a person or character into an image RefMod.\n\n**Great for:**\n- AI influencers you want to reuse in many videos\n- Cartoon and anime characters\n- Any character you'd otherwise train a LoRA for\n\n### How it works\n1. Put your character photos in the input folder. 3-5 clear portraits work, and you can use more.\n2. Run the workflow to save the RefMod.\n3. Load it in the [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Settings",
+     "value": "Keep the workflow defaults"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-refmod-video-pack",
+   "file": "workflows/MiniMax H3/RefMod Studio/RefMod - Video.json",
+   "title": "MiniMax H3 video reference pack",
+   "description": "Save a video clip as a MiniMax H3 RefMod and reuse its look and motion in new AI videos. A free alternative to LoRA training.",
+   "model": "MiniMax H3",
+   "output": "Reference pack",
+   "tags": [
+    "MiniMax H3",
+    "reference-pack",
+    "video-reference",
+    "RefMod",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-10T18:58:03Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Video"
+   ],
+   "outputs": [
+    "Reference pack"
+   ],
+   "body": "A RefMod replaces LoRA training for MiniMax H3. Instead of training a LoRA, you save a reusable reference of a character, a video or a sound in a few minutes, then load it whenever you generate.\n\nThe RefMod pack has four workflows: three that **create** RefMods (from images, video or audio) and the main [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow that **uses** them. This workflow turns a short video clip into a video RefMod that captures its appearance and motion.\n\n**Great for:**\n- Reusing a dance or movement across AI character videos\n- Keeping a scene's look consistent\n- Building a library of motion references\n\n### How it works\n1. Put your clip in the input folder.\n2. Run the workflow to save the RefMod.\n3. Load it in the [MiniMax H3 RefMod](/comfyui-workflows/minimax-h3-refmod/) workflow.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Settings",
+     "value": "Keep the workflow defaults"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-image-to-video-auto-prompt-upscale",
+   "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Auto Prompt - Upscaling.json",
+   "title": "MiniMax H3 image to video \u00b7 Auto Prompt + upscale",
+   "description": "One-click MiniMax H3 image-to-video: AI writes the prompt, then your video is upscaled to 2160p at 48 fps. Great for AI influencers.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "image-to-video",
+    "auto-prompt",
+    "upscale",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-09T16:13:55Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running.",
+    "Add your OpenRouter API key to use Auto Prompt."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Load an image, type a short idea, and Gemini 3 Flash writes the prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- The most hands-off way to animate an AI influencer\n- Cartoon and anime character animation\n- Polished clips for social media\n\n### How it works\n1. Add your OpenRouter API key.\n2. Load your image and type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-image-to-video-upscale",
+   "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Custom Prompt - Upscaling.json",
+   "title": "MiniMax H3 image to video + upscale",
+   "description": "MiniMax H3 image-to-video with sound, upscaled to 2160p at 48 fps. Animate your AI influencer or cartoon character in sharper quality.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "image-to-video",
+    "upscale",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-09T16:13:55Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version starts from your image. IC refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- High-quality AI influencer animations\n- Crisp cartoon and character clips\n- Portrait and product videos\n\n### How it works\n1. Load your image and describe the motion.\n2. Run the base generation.\n3. The upscale saves a second version at 2160p and 48 fps. Both versions have audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-reference-to-video-auto-prompt-upscale",
+   "file": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
+   "title": "MiniMax H3 reference to video \u00b7 Auto Prompt + upscale",
+   "description": "MiniMax H3 reference-to-video with auto prompting, upscaled to 2160p at 48 fps. Keep your AI character consistent, with sound.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "reference-to-video",
+    "auto-prompt",
+    "upscale",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-09T16:13:55Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running.",
+    "Add your OpenRouter API key to use Auto Prompt."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Video",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Give it references of your character and let AI write the prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- High-quality, consistent AI influencer videos\n- Recurring cartoon characters in polished clips\n- Longer 7-second scenes\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your references and type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), and add them to the LoRA loader. It's used for both the base video and the upscale.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-text-to-video-auto-prompt-upscale",
+   "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Auto Prompt - Upscaling.json",
+   "title": "MiniMax H3 text to video \u00b7 Auto Prompt + upscale",
+   "description": "The easiest MiniMax H3 text-to-video: AI writes your prompt, then your video is upscaled to 2160p at 48 fps. Audio included.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "text-to-video",
+    "auto-prompt",
+    "upscale",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-09T16:13:55Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running.",
+    "Add your OpenRouter API key to use Auto Prompt."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Type a short idea and let Gemini 3 Flash write the full prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- Polished AI influencer and character clips with minimal effort\n- Cartoon and animated shorts\n- Testing many video ideas quickly\n\n### How it works\n1. Add your OpenRouter API key.\n2. Type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-text-to-video-upscale",
+   "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Custom Prompt - Upscaling.json",
+   "title": "MiniMax H3 text to video + upscale",
+   "description": "MiniMax H3 text-to-video with sound, upscaled to 2160p at 48 fps. Built for AI influencer, character and cartoon content.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "text-to-video",
+    "upscale",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-09-09T16:13:55Z",
+   "notes": [
+    "Replace prompt placeholders and supply your own input images, video or audio before running."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version saves the normal clip, then an upscaled one: IC refines it at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- Higher-quality AI influencer videos\n- Cartoon and animated shorts that need crisp detail\n- Clips you want to post in better resolution\n\n### How it works\n1. Write your scene prompt.\n2. Run the base generation.\n3. The upscale saves a second version at 2160p and 48 fps. Both versions have audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "H100",
+      "H200",
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    }
+   ]
+  },
+  {
+   "id": "p-h3-image-text-to-image",
+   "file": "workflows/P-H3 Image/p-h3-image_text_to_image.json",
+   "title": "P-H3 Image text to image",
+   "description": "Generate an image from a text prompt with P-H3 Image.",
+   "model": "P-H3 Image",
+   "output": "Image",
+   "status": "published",
+   "publishedAt": "2026-11-05T14:42:39Z",
+   "difficulty": "Beginner",
+   "outputs": [
+    "Image"
+   ],
+   "tags": [
+    "P-H3 Image",
+    "text-to-image",
+    "ComfyUI"
+   ],
+   "notes": [
+    "Enable download_p_h3_image to install the workflow and models.",
+    "Requires ComfyUI 0.44.0 or newer.",
+    "The prompt upsampler runs locally and does not require API credentials."
+   ],
+   "inputs": [
+    "Text"
+   ]
+  },
+  {
+   "id": "p-h3-image-editing",
+   "file": "workflows/P-H3 Image/p-h3-image_edit.json",
+   "title": "P-H3 Image editing with reference",
+   "description": "Edit an image using a text instruction and a second reference image with P-H3 Image.",
+   "model": "P-H3 Image",
+   "output": "Image",
+   "status": "published",
+   "publishedAt": "2026-11-05T14:42:39Z",
+   "difficulty": "Beginner",
+   "outputs": [
+    "Image"
+   ],
+   "tags": [
+    "P-H3 Image",
+    "image-editing",
+    "ComfyUI"
+   ],
+   "notes": [
+    "Enable download_p_h3_image to install the workflow and models.",
+    "Requires ComfyUI 0.44.0 or newer.",
+    "Upload the image to edit and a second reference image before running.",
+    "The prompt upsampler runs locally and does not require API credentials."
+   ],
+   "inputs": [
+    "Image",
+    "Text"
+   ]
+  },
+  {
+   "id": "minimax-h3-image-text-to-image",
+   "file": "workflows/MiniMax H3 Image/MiniMax H3 Image - Text to Image.json",
+   "title": "MiniMax H3 Image text to image",
+   "description": "Generate a photoreal or graphic image from a text prompt with MiniMax H3 Image in ComfyUI.",
+   "model": "MiniMax H3 Image",
+   "output": "Image",
+   "status": "published",
+   "publishedAt": "2026-11-10T17:00:00Z",
+   "difficulty": "Beginner",
+   "outputs": [
+    "Image"
+   ],
+   "tags": [
+    "MiniMax H3 Image",
+    "text-to-image",
+    "ComfyUI"
+   ],
+   "notes": [
+    "Enable download_minimax_image to install the workflow and models.",
+    "Requires ComfyUI 0.45.0 or newer.",
+    "The prompt enhancer runs locally and does not require API credentials.",
+    "MiniMax H3 Image has its own license: commercial use above 1M USD annual revenue, or as a hosted service, needs MiniMax's written permission."
+   ],
+   "inputs": [
+    "Text"
+   ],
+   "settings": [
+    {
+     "label": "Steps",
+     "value": "6"
+    },
+    {
+     "label": "CFG",
+     "value": "1"
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    }
+   ]
+  },
+  {
+   "id": "minimax-h3-image-editing",
+   "file": "workflows/MiniMax H3 Image/MiniMax H3 Image - Image Edit.json",
+   "title": "MiniMax H3 Image editing",
+   "description": "Edit a picture by describing the change with MiniMax H3 Image, keeping the rest of the frame intact.",
+   "model": "MiniMax H3 Image",
+   "output": "Image",
+   "status": "published",
+   "publishedAt": "2026-11-10T17:00:00Z",
+   "difficulty": "Beginner",
+   "outputs": [
+    "Image"
+   ],
+   "tags": [
+    "MiniMax H3 Image",
+    "image-editing",
+    "ComfyUI"
+   ],
+   "notes": [
+    "Enable download_minimax_image to install the workflow and models.",
+    "Requires ComfyUI 0.45.0 or newer.",
+    "Upload the image to edit before running.",
+    "The prompt enhancer runs locally and does not require API credentials.",
+    "MiniMax H3 Image has its own license: commercial use above 1M USD annual revenue, or as a hosted service, needs MiniMax's written permission."
+   ],
+   "inputs": [
+    "Image",
+    "Text"
+   ],
+   "settings": [
+    {
+     "label": "Steps",
+     "value": "6"
+    },
+    {
+     "label": "CFG",
+     "value": "1"
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    }
+   ]
+  },
+  {
+   "id": "arn-minimax-h3-nexus-story",
+   "file": "workflows/MiniMax H3/ARN - MiniMax - Nexus Story 60s.json",
+   "title": "ARN \u00b7 MiniMax H3 Nexus Story 60s \u00b7 upscale 48fps",
+   "description": "All-in-one Nexus panel preset: Story-written chained clips from references, optional long audio track, 1.5x latent upscale with refine, 48fps smoothing and Create movie, about 61 seconds.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "reference-to-video",
+    "nexus",
+    "motion-context",
+    "story",
+    "upscale",
+    "48fps",
+    "audio",
+    "long-video",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-12-29T18:40:00Z",
+   "notes": [
+    "Everything is in the single Nexus panel; follow the START HERE note. Turn off ComfyUI Nodes 2.0 if the panel misbehaves.",
+    "First time: set the panel LLM to Online service / OpenRouter with a vision-capable model and key.",
+    "Preset: 5 clips x 328 frames (13.5s), Story prompts written 2 ahead (same as Motion Context Story), 1344x768 landscape fixed in the panel with aspect lock 16:9 (no ResolutionSelector; same landscape size as the Context/Story presets; never change resolution mid-chain \u2014 recovery in START HERE), Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie.",
+    "int8 preset: on fp8/nvfp4/bf16 pods, pick the downloaded model file in the Nexus Model section.",
+    "Anti-Burn LoRA preset disabled at 0.5 in the panel LoRAs list: enable manually after Approving clip 1 for clips 2-5 (clip-by-clip Approve, not hands-off Chain), disable on Reset. A/B 0.4/0.5/0.6."
+   ],
+   "difficulty": "Advanced",
+   "inputs": [
+    "Image",
+    "Video",
+    "Audio",
+    "Text"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "The H3 Motion Context **Nexus** all-in-one node, preset for Aaron's longform recipe: Reference mode, Story prompt mode (5 clips x 328 frames), base Ref2VA int8 with the Pika turbo LoRA at 8 steps euler/simple, sigma shift 12/3, context pin 22, geiru_drop on. Approve auto-upscales each clip 1.5x through the latent upscaler with refine (start noise 63, 4 steps), smooths to 48fps with RIFE, and Create movie joins the chain with no manual concatenation. An optional long audio track is sliced per clip and carried into the movie as the original sound.\n\n### How it works\n1. First time: set the panel LLM to Online service / OpenRouter with a vision model.\n2. Load references with notes, write the whole-film idea in Story.\n3. Run/Re-roll clip 1, Approve through clip 5, then Create movie.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "RTX PRO 6000",
+      "H100",
+      "H200",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Sampler",
+     "value": "euler"
+    },
+    {
+     "label": "Scheduler",
+     "value": "simple"
+    },
+    {
+     "label": "Turbo LoRA",
+     "value": "Pika 8-step turbo LoRA"
+    },
+    {
+     "label": "Steps",
+     "value": "8"
+    },
+    {
+     "label": "Shift",
+     "value": "12 video, 3 audio"
+    },
+    {
+     "label": "Chain",
+     "value": "5 clips x 13.5 seconds (about 61 seconds delivered)"
+    },
+    {
+     "label": "Upscale",
+     "value": "1.5x latent upscale, refine 63/4, auto on Approve"
+    },
+    {
+     "label": "Frame rate",
+     "value": "48 fps (RIFE v4.26 heavy)"
+    },
+    {
+     "label": "Resolution",
+     "value": "1344x768 fixed in panel"
+    }
+   ]
+  },
+  {
+   "id": "arn-rtx-upscale-video",
+   "file": "workflows/MiniMax H3/ARN - RTX Upscale Video.json",
+   "title": "ARN \u00b7 RTX Upscale Video \u00b7 finished minute to higher resolution",
+   "description": "Utility: load a finished 1 minute+ MP4 (e.g. an ARN Context Windows output) and RTX Super Resolution upscale it 1.5x with source audio carried over (re-encoded), streamed in meta-batches so long videos fit in RAM.",
+   "model": "MiniMax H3",
+   "output": "Video",
+   "tags": [
+    "MiniMax H3",
+    "upscale",
+    "rtx",
+    "utility",
+    "long-video",
+    "audio",
+    "ComfyUI"
+   ],
+   "status": "published",
+   "publishedAt": "2026-12-29T17:12:44Z",
+   "notes": [
+    "Select a finished MP4 in 1. INPUT VIDEO, press Run. Scale 1.5 preset (set 2 for bigger), quality ULTRA.",
+    "Source audio carried over (re-encoded); set frame_rate to your source fps (24 preset, 48 Nexus, 30 phone).",
+    "Meta Batch Manager streams 240 frames at a time and auto-requeues; wait for a film to finish before queueing the next.",
+    "Needs an NVIDIA GPU and the ComfyUI Nvidia VFX nodes (installed by template runtime at boot); untested on this fork's pod, incl. meta-batch audio sync."
+   ],
+   "difficulty": "Beginner",
+   "inputs": [
+    "Video"
+   ],
+   "outputs": [
+    "Video",
+    "Audio"
+   ],
+   "body": "Pixel-space RTX Super Resolution for finished videos: no generation, no prompt, faces not redrawn. VHS Load Video feeds RTXVideoSuperResolution (scale by multiplier 1.5, ULTRA, strength 1 \u2014 the same node/settings as Hearmeman's RTX Finish) and Video Combine saves H.264 CRF12 with the original audio.\n\n### How it works\n1. Select the finished MP4 in 1. INPUT VIDEO.\n2. Leave scale 1.5 or set 2.\n3. Run; the Meta Batch Manager streams 240-frame chunks so a 1450-frame minute fits in RAM.",
+   "settings": [
+    {
+     "label": "GPU",
+     "value": [
+      "RTX PRO 6000",
+      "RTX 5090"
+     ]
+    },
+    {
+     "label": "Upscale",
+     "value": "RTX Super Resolution 1.5x ULTRA (scale widget: set 2 for 2x)"
+    },
+    {
+     "label": "Frame rate",
+     "value": "24 fps preset (set to source fps)"
+    },
+    {
+     "label": "Chunking",
+     "value": "Meta Batch 240 frames"
+    }
+   ]
+  }
+ ]
 }
