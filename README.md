@@ -33,6 +33,8 @@ Run, change refs/direction, Run again, each film snapshotting its
 own seed/settings with no auto-requeue. Meta-batch streaming lives
 in the ARN RTX Upscale utility, where the input really is a file.
 
+**Reference size / speed:** ARN Context and Motion Context Story preset `ref_image_size=match` on every ReferenceToVideo node. A pod run with 9 image references (no video) hit 191.79s/step on an RTX PRO 6000 WK under the old `max` preset combined with ReferencePack `max_reference_edge=2048` — up to 9 references at a 2048px short edge is a huge reference-token count per context window. `match` sizes references to the output frame and should cut step time drastically (verify from the first step's s/it; no step time is quoted until measured). The tradeoff is identity detail: `match` can soften small faces, text and fine detail, so reserve `max` for hero/final renders with few references (1-3) and change it on all ReferenceToVideo nodes together (7 in Context). `max_reference_edge` stays 2048 so `max` remains available; lowering it is a further lever with many refs. SageAttention is already enabled in the template (`"sage": true`) — if steps stay slow, check the ComfyUI startup log that SageAttention actually engaged instead of falling back.
+
 Second addition: **ARN - MiniMax - Nexus Story 60s**, the H3 Motion
 Context pack's all-in-one Nexus panel preset to the same recipe (Reference
 mode, Story prompts, 5 clips x 328 frames, Pika turbo 8 steps) with

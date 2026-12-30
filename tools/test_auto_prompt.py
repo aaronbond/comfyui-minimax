@@ -144,6 +144,11 @@ class AutoPromptContract(unittest.TestCase):
             for n in doc['nodes']:
                 if n['type'] == 'MiniMaxH3ReferenceToVideo':
                     self.assertEqual(n['widgets_values_named']['prompt'], '')
+                    # speed preset: match, not max (9 refs at max+2048px
+                    # edge measured 191.79s/step on PRO 6000 WK)
+                    self.assertEqual(
+                        n['widgets_values_named']['ref_image_size'], 'match')
+                    self.assertEqual(n['widgets_values'][4], 'match')
             seed = next(n for n in doc['nodes']
                         if n['type'] == 'PrimitiveInt'
                         and n['title'].startswith('SEED'))
