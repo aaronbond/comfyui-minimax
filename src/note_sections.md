@@ -6,7 +6,7 @@ out of the same generation, with nothing to sync afterwards. Clips are
 768p, 4 to 15 seconds, at 24 fps (longer with the Context Windows and
 Motion Context R2V workflows below).
 
-It comes with seventeen MiniMax H3 workflows. These are the standard ones:
+It comes with eighteen MiniMax H3 workflows. These are the standard ones:
 
 - MiniMax - T2V - Custom Prompt: text to video and audio.
 - MiniMax - T2V - Auto Prompt: same, but writes the full H3 prompt for
@@ -36,6 +36,11 @@ It comes with seventeen MiniMax H3 workflows. These are the standard ones:
   prompt output is unused); add a ref note per reference in the Story
   panel, and set its LLM to Online service / OpenRouter. Use the Chain
   node's buttons; Approve writes the next clip, re-roll reuses its prompt.
+
+- ARN - RTX Upscale Video: utility for finished videos — load a
+  minute-plus MP4, RTX Super Resolution 1.5x (scale widget, ULTRA),
+  original audio, meta-batched in 240-frame chunks so long videos fit
+  in RAM. Wait for one film to finish before queueing the next.
 
 The MiniMax H3/Upscaling folder adds five upscaling variants
 of the curated T2V, I2V and R2V workflows.

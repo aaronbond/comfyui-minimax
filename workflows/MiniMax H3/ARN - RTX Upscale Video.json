@@ -1,0 +1,389 @@
+{
+  "id": "3f17de41-6da5-466c-81a0-15b0f47f02af",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -1050,
+        0
+      ],
+      "size": [
+        950,
+        980
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "# START HERE \u2014 ARN RTX Upscale Video (utility)\n\nUpscales a **finished** video (e.g. an ARN Context Windows minute) with NVIDIA RTX Super Resolution. No generation, no prompt, no LLM key. Faces are not redrawn \u2014 this is pixel-space AI upscaling, fast (minutes, not tens of minutes).\n\n## 1. INPUT \u2014 load your finished video\nUpload/select the MP4 in **1. INPUT VIDEO** (files live in ComfyUI `input/`; drag-and-drop onto the node also works). Leave force_rate 0, size Disabled, caps 0 \u2014 the whole file loads at native size/rate.\n\n## 2. SCALE \u2014 1.5x preset\n**2. RTX UPSCALE** is preset `scale by multiplier` **1.5**, quality ULTRA, strength 1 (1344x768 \u2192 2016x1152). Set scale **2** for 2688x1536 (slower, more RAM/disk); 1.25 for a gentle lift. Quality HIGH is faster if ULTRA stalls.\n\n## 3. RUN\nPress **Run**. Output: `ARN_RTXupscale_#####-audio.mp4` in `output/`, H.264 CRF12, **original audio passed through**, frame rate 24 (ARN outputs are 24fps \u2014 if your source is 48fps, set Video Combine frame_rate to 48 or audio will drift).\n\n## RAM / long videos\nThe **Meta Batch Manager** (240 frames/batch) streams the file in chunks and auto-requeues itself until done, so a 1450-frame minute never sits in RAM at once. Don't touch the queue while a film is mid-batch. Lower frames_per_batch to 120 if the pod RAM graph spikes; raise to 480 on big-RAM pods for fewer chunks. Chunk boundaries can show a faint temporal-smoothing jump \u2014 inherent to meta-batching.\n\n## Queueing several videos\nWait for one film's batches to finish, change the input file, Run again. (Meta-batch auto-requeue makes hit-Run-change-hit-Run mid-film unsafe.) Each film is independent \u2014 no chain state.\n\n## If it errors\nRTX nodes need an NVIDIA GPU + the ComfyUI Nvidia VFX pack (in this template's image, same nodes Hearmeman's Upscaling workflows use \u2014 but untested on this fork's pod). \"Node not found\" = old cached image; deploy fresh. CUDA/driver errors: try quality HIGH, scale 1.25, frames_per_batch 120.\n"
+      ],
+      "title": "START HERE"
+    },
+    {
+      "id": 2,
+      "type": "VHS_BatchManager",
+      "pos": [
+        0,
+        420
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "meta_batch",
+          "type": "VHS_BatchManager",
+          "links": [
+            1,
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "Node name for S&R": "VHS_BatchManager",
+        "cnr_id": "comfyui-videohelpersuite"
+      },
+      "widgets_values": [
+        240
+      ],
+      "title": "Meta Batch \u2014 RAM chunking (240 frames)"
+    },
+    {
+      "id": 3,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        380,
+        360
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "type": "VHS_BatchManager",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "Node name for S&R": "VHS_LoadVideo",
+        "cnr_id": "comfyui-videohelpersuite"
+      },
+      "widgets_values": [
+        "",
+        0,
+        "Disabled",
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "title": "1. INPUT VIDEO \u2014 select finished MP4"
+    },
+    {
+      "id": 4,
+      "type": "RTXVideoSuperResolution",
+      "pos": [
+        480,
+        0
+      ],
+      "size": [
+        360,
+        154
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "localized_name": "scale",
+          "name": "resize_type.scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "resize_type.scale"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resize_type",
+          "name": "resize_type",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "resize_type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "quality",
+          "name": "quality",
+          "type": "COMBO",
+          "widget": {
+            "name": "quality"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "image_encoding",
+          "name": "image_encoding",
+          "type": "COMBO",
+          "widget": {
+            "name": "image_encoding"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upscaled_images",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_nvidia_rtx_nodes",
+        "ver": "38d790ded00650681fa3645362efe28c8560cf40",
+        "Node name for S&R": "RTXVideoSuperResolution"
+      },
+      "widgets_values": [
+        "scale by multiplier",
+        1.5,
+        "ULTRA",
+        1,
+        "8-bit RGB"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.scale": 1.5,
+        "quality": "ULTRA",
+        "strength": 1,
+        "image_encoding": "8-bit RGB"
+      },
+      "title": "2. RTX UPSCALE \u2014 scale 1.5 (set 2 for bigger)"
+    },
+    {
+      "id": 5,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        900,
+        0
+      ],
+      "size": [
+        820.0874427083781,
+        805.1928244047875
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 4
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": 2
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "title": "3. SAVE \u2014 original audio, 24fps, CRF12",
+      "properties": {
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b",
+        "Node name for S&R": "VHS_VideoCombine",
+        "cnr_id": "comfyui-videohelpersuite"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "ARN_RTXupscale",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 12,
+        "save_metadata": false,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {}
+        }
+      },
+      "widgets_values_named": {
+        "frame_rate": 48,
+        "loop_count": 0,
+        "filename_prefix": "Upscaled",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 12,
+        "save_metadata": false,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {}
+        }
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "VHS_BatchManager"
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      2,
+      "VHS_BatchManager"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      2,
+      5,
+      1,
+      "AUDIO"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "ARN RTX Upscale \u2014 finished video in, higher resolution out",
+      "bounding": [
+        -60,
+        -80,
+        1420,
+        620
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8,
+      "offset": [
+        1100,
+        80
+      ]
+    }
+  },
+  "version": 0.4
+}

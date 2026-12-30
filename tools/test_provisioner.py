@@ -127,6 +127,8 @@ SOURCE_WORKFLOW_DEFAULTS = {
         (FL2VA_INT8, PIKA_FL2VA, 1, False),
 }
 NEXUS_WORKFLOWS = {"ARN - MiniMax - Nexus Story 60s.json"}
+# Utility: no diffusion model/sampler, RTX-upscales a finished video.
+UTILITY_WORKFLOWS = {"ARN - RTX Upscale Video.json"}
 UPSCALING_WORKFLOWS = {
     "MiniMax - I2V - Auto Prompt - Upscaling.json",
     "MiniMax - I2V - Custom Prompt - Upscaling.json",
@@ -305,7 +307,7 @@ def assert_nodes_inside_groups(graph: dict, label: str) -> None:
 def assert_source_workflows(registry: dict) -> None:
     workflow_root = REPO / "workflows" / "MiniMax H3"
     workflow_files = sorted(workflow_root.rglob("*.json"))
-    expected_workflows = set(SOURCE_WORKFLOW_DEFAULTS) | NEXUS_WORKFLOWS | {
+    expected_workflows = set(SOURCE_WORKFLOW_DEFAULTS) | NEXUS_WORKFLOWS | UTILITY_WORKFLOWS | {
         f"Upscaling/{name}" for name in UPSCALING_WORKFLOWS
     } | REFMOD_WORKFLOWS
     found_workflows = {

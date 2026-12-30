@@ -1,7 +1,7 @@
 # MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod — longform fork
 
 Fork of [Hearmeman24/comfyui-minimax](https://github.com/Hearmeman24/comfyui-minimax)
-by HearmemanAI, with three ARN additions: **ARN - MiniMax - R2V - Auto Prompt - Context
+by HearmemanAI, with four ARN additions (three longform generators plus an RTX upscale utility): **ARN - MiniMax - R2V - Auto Prompt - Context
 Windows 60s**, the reference-to-video workflow with a
 `MiniMaxH3ContextWindows` node (362-frame windows, 56-frame overlap,
 pyramid fusion, freenoise on, `split_conds_to_windows` off) between the
@@ -51,6 +51,12 @@ that key is separate from the reference manager's.
   later clips. Instead duplicate the Nexus node — one node per film, each
   with its own chain name, references and idea — and press Chain on each.
   Each panel drives its own chain.
+- **ARN RTX Upscale Video** (utility, fourth ARN workflow): load a
+  finished minute-plus MP4, RTX Super Resolution 1.5x (scale widget,
+  ULTRA), original audio, CRF12. Meta Batch Manager streams
+  240-frame chunks and auto-requeues, so wait for one film to finish
+  before changing the input and running the next. Fast pixel-space
+  upscale, faces not redrawn; RTX nodes untested on this fork's pod.
 - **ARN Motion Context Story 60s does not queue**: shared chain state
   (latent files, Story plan) across the graph. One film at a time.
 - **Unattended batch script** `tools/arn_batch.py` (stdlib only, untested
@@ -108,7 +114,7 @@ FYI: this template is built for CUDA 13.0 and above.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `download_minimax_h3` | true | Downloads the models and installs the seventeen MiniMax H3 workflows: nine video workflows (including ARN R2V Context Windows 60s, ARN Nexus Story 60s and ARN R2V Motion Context Story 60s), three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
+| `download_minimax_h3` | true | Downloads the models and installs the eighteen MiniMax H3 workflows: ten video workflows (including ARN R2V Context Windows 60s, ARN Nexus Story 60s, ARN R2V Motion Context Story 60s and the ARN RTX Upscale Video utility), three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
 | `download_minimax_image` | false | Downloads MiniMax H3 Image and installs two workflows for it, text to image and image edit, under `MiniMax H3 Image`. Follows `minimax_quant`. Works independently of `download_minimax_h3`. |
 | `download_p_h3_image` | false | Downloads P-H3 Image and installs two workflows for it, text to image and image editing, under `P-H3 Image`. Works independently of `download_minimax_h3`. |
 | `download_viggle_animate` | false | Downloads the pruned BF16 Viggle-Animate model, original full DMD LoRA, frozen conditioning, video VAE and RIFE 4.26 interpolation weights (`models/frame_interpolation`). No workflows ship for it, and this template does not install the Viggle node pack. Works independently of `download_minimax_h3`. |
