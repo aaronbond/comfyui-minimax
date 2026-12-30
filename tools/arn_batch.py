@@ -8,7 +8,10 @@ so latents/story never collide): clips are submitted one at a time through
 ComfyUI's /prompt API, each followed by its upscale, then Create movie.
 The script waits for each submission to finish before sending the next, so
 chains never queue on top of each other. Completed jobs are recorded in a
-state file beside the jobs file and skipped on re-run (--force redoes).
+state file beside the jobs file and skipped on re-run (--force redoes;
+a job interrupted mid-chain is redone from clip 1 in the same chain
+folder). The Anti-Burn LoRA stays OFF for the whole batch: there is no
+clip-1 Approve moment to flip it on, same as hands-off Nexus Chain.
 
 Prerequisites on the pod:
   * ComfyUI running (default http://127.0.0.1:8188).
@@ -30,7 +33,6 @@ import re
 import sys
 import time
 import urllib.request
-import uuid
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
 VIDEO_EXT = {".mp4", ".mov", ".mkv", ".webm", ".avi"}

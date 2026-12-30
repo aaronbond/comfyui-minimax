@@ -37,7 +37,8 @@ in the ARN RTX Upscale utility, where the input really is a file.
 
 Second addition: **ARN - MiniMax - Nexus Story 60s**, the H3 Motion
 Context pack's all-in-one Nexus panel preset to the same recipe (Reference
-mode, Story prompts, 5 clips x 328 frames, Pika turbo 8 steps) with
+mode, Story prompts written 2 ahead like Motion Context Story, 5 clips
+x 328 frames, Pika turbo 8 steps) with
 auto-upscale on Approve (1.5x latent upscale + refine), 48fps RIFE
 smoothing, sharpen 0.35, an optional long audio track sliced per clip, and
 Create movie instead of manual concatenation. The Nexus preset names the
@@ -57,7 +58,9 @@ and because they don't come from Load Image nodes the Story LLM may not see
 them — add a ref note per reference in the Story panel. Set the Story
 panel's LLM to Online service / OpenRouter with a vision-capable model;
 that key is separate from the reference manager's. Story resolution
-is preset to the same 16:9 1344x768 selector; each clip video
+is preset to the same 16:9 1344x768 selector, decode is chunked
+VAEDecodeTiled (temporal 64/8) and the live preview matches Context
+(640px, 248 frames at 10fps, temporal taeh3); each clip video
 filename carries its seed with a prompt+seed `.txt` sidecar beside
 it, and the chain already saves each clip latent (with prompt).
 Nexus needs no selector: its panel is already fixed at 1344x768
