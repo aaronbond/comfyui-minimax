@@ -1,8 +1,8 @@
 {
   "id": "c7ba1b6b-ea63-460d-85fc-84dd9a08b903",
   "revision": 0,
-  "last_node_id": 274,
-  "last_link_id": 702,
+  "last_node_id": 281,
+  "last_link_id": 715,
   "nodes": [
     {
       "id": 121,
@@ -1928,10 +1928,10 @@
       "title": "START HERE",
       "properties": {},
       "widgets_values": [
-        "# START HERE \u2014 ARN Context Windows 60s\n\n**Load refs, type direction, Run. Change refs/direction, Run again. That's it** \u2014 defaults need zero manual steps per film: PROMPT BANDS on, one extra auto writer call, override box empty = auto, upscale off, seed randomizes, resolution preset 16:9 landscape 1344x768. Each queued run snapshots its own refs/direction/settings and regenerates its prompts, so queue a few and walk away.\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five band prompts (equal fifths of the DURATION node; 0-12/12-24/24-36/36-48/48-60s at the 60s preset) in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place \u2014 the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it, including the band writer (it is told the total seconds and writes five equal fifths). Max ~149s. **Warning:** there are still exactly 5 bands while the context-window count changes with duration, so bands fit best near 60s (5 windows) \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. **Warning:** a filled BAND PROMPTS OVERRIDE persists across queued films and would reuse the old band prompts against new refs \u2014 clear it (completely empty) before queueing a different film. The override only applies with PROMPT BANDS ON. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (Prefer the override box below for edits; disconnecting a fallback switch to type a band manually makes that BAND n display stop showing the effective prompt.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is **16:9 landscape, 0.98 MP, multiple 32 = exactly 1344x768** (1.0 MP would give 1376x768). Change aspect/megapixels there, nowhere else; portrait is 9:16 at the same megapixels if you want it back.\n\n**Duplicates that must agree:** duration, resolution and the bands toggle each have one source node above. One pair to keep in sync manually: the OpenRouter **model** appears in the reference manager AND the STORY BAND WRITER node \u2014 change both (the API key is single-sourced).\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like \u2014 a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box completely (whitespace counts as empty) to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) with a **300s timeout**. The node has no fallback-on-error output: a timeout/provider error fails that queue item BEFORE sampling starts (nothing half-rendered, paid request is not auto-retried), and a missing/empty band section in a successful response automatically falls back to the full-film prompt for that band. To cancel a hung writer, press ComfyUI **Stop/Cancel** \u2014 the node treats Stop as cancellation and aborts the HTTP call rather than leaving it running. Then check key/credits/model and requeue, fill the OVERRIDE box, or toggle PROMPT BANDS OFF to render single-prompt.\n\n**Outputs (all automatic):** video, sampled **latent (.latent, saved BEFORE upscale/decode)** and a **prompt+seed sidecar (.txt)** share one filename prefix carrying the seed, e.g. `MiniMaxH3_R2V_context60s_seed123456_00001.mp4/.latent/.txt` in the output folder. If decode/combine ever freezes, the latent is already on disk: load it with LoadLatent into a decode+combine graph instead of re-sampling. Decode is **tiled/chunked** (VAEDecodeTiled, temporal 64/8) so the VAE never decodes the whole minute in one pass. **Queueing is unchanged and native:** no meta-batch auto-requeue in this graph (meta batch needs a Load Video/Images input to slice; the sampler's nested audio+video latent cannot be sliced that way, and meta-batch on the combine alone would requeue and re-sample the whole graph) \u2014 Run, change refs/direction, Run again; each queued film snapshots its own seed/settings. The ARN RTX Upscale utility is where meta-batch streaming lives, for finished MP4s.\n\n**OVERRIDE ACTIVE indicator:** the override box is red-titled \u2014 any text in it means the writer is skipped. The OVERRIDE STATUS display beside it fills after each Run (AUTO vs \u26a0 OVERRIDE ACTIVE); if it says ACTIVE, clear the override box before queueing a different film.\n\n\n**Direction tips for clean band splits:** give the arc as five beats or a beginning/middle/end, quote dialogue lines verbatim with who says them, name each speaker's accent, and keep it one continuous shot/location. The writer allocates beats and lines to bands; vague direction gets invented pacing.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** a pod run with 9 image refs (no video) hit **191.79s/step** on an RTX PRO 6000 WK with `ref_image_size=max` on every ReferenceToVideo node plus ReferencePack `max_reference_edge=2048` \u2014 i.e. up to 9 references encoded at a 2048px short edge, a huge reference-token count in every context window. The preset is now `match` (references sized to the output frame) on ALL 7 ReferenceToVideo nodes, which should cut step time drastically; check the first step's s/it in the log rather than trusting a quoted number. Tradeoff: `match` can soften fine identity detail (small faces, text, jewellery) versus `max`. Use `max` only for hero/final renders with few refs (1-3), and if you change it, change it on ALL 7 nodes so bands/upscale agree. `max_reference_edge` stays 2048 so `max` remains available; lowering it is another speed lever if many refs are unavoidable. SageAttention is already on in the template (`\"sage\": true`) \u2014 if steps are still slow after this change, check the ComfyUI startup log that SageAttention actually engaged (no fallback-to-SDPA warning) before blaming the graph."
+        "# START HERE \u2014 ARN Context Windows 60s\n\n**Load refs, type direction, Run. Change refs/direction, Run again. That's it** \u2014 defaults need zero manual steps per film: PROMPT BANDS on, one extra auto writer call, override box empty = auto, upscale off, seed randomizes, resolution preset 16:9 landscape 1344x768. Each queued run snapshots its own refs/direction/settings and regenerates its prompts, so queue a few and walk away.\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five band prompts (equal fifths of the DURATION node; 0-12/12-24/24-36/36-48/48-60s at the 60s preset) in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place \u2014 the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it, including the band writer (it is told the total seconds and writes five equal fifths). Max ~149s. **Warning:** there are still exactly 5 bands while the context-window count changes with duration, so bands fit best near 60s (5 windows) \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. **Warning:** a filled BAND PROMPTS OVERRIDE persists across queued films and would reuse the old band prompts against new refs \u2014 clear it (completely empty) before queueing a different film. The override only applies with PROMPT BANDS ON. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (Prefer the override box below for edits; disconnecting a fallback switch to type a band manually makes that BAND n display stop showing the effective prompt.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is **16:9 landscape, 0.98 MP, multiple 32 = exactly 1344x768** (1.0 MP would give 1376x768). Change aspect/megapixels there, nowhere else; portrait is 9:16 at the same megapixels if you want it back.\n\n**Duplicates that must agree:** duration, resolution and the bands toggle each have one source node above. One pair to keep in sync manually: the OpenRouter **model** appears in the reference manager AND the STORY BAND WRITER node \u2014 change both (the API key is single-sourced).\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like \u2014 a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box completely (whitespace counts as empty) to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) with a **300s timeout**. The node has no fallback-on-error output: a timeout/provider error fails that queue item BEFORE sampling starts (nothing half-rendered, paid request is not auto-retried), and a missing/empty band section in a successful response automatically falls back to the full-film prompt for that band. To cancel a hung writer, press ComfyUI **Stop/Cancel** \u2014 the node treats Stop as cancellation and aborts the HTTP call rather than leaving it running. Then check key/credits/model and requeue, fill the OVERRIDE box, or toggle PROMPT BANDS OFF to render single-prompt.\n\n**Outputs (all automatic):** video, sampled **latent (.latent, saved BEFORE upscale/decode)** and a **prompt+seed sidecar (.txt)** share one filename prefix carrying the seed, e.g. `MiniMaxH3_R2V_context60s_seed123456_00001.mp4/.latent/.txt` in the output folder. If decode/combine ever freezes, the latent is already on disk: load it with LoadLatent into a decode+combine graph instead of re-sampling. Decode is **tiled/chunked** (VAEDecodeTiled, temporal 64/8) so the VAE never decodes the whole minute in one pass. **Queueing is unchanged and native:** no meta-batch auto-requeue in this graph (meta batch needs a Load Video/Images input to slice; the sampler's nested audio+video latent cannot be sliced that way, and meta-batch on the combine alone would requeue and re-sample the whole graph) \u2014 Run, change refs/direction, Run again; each queued film snapshots its own seed/settings. The ARN RTX Upscale utility is where meta-batch streaming lives, for finished MP4s.\n\n**OVERRIDE ACTIVE indicator:** the override box is red-titled \u2014 any text in it means the writer is skipped. The OVERRIDE STATUS display beside it fills after each Run (AUTO vs \u26a0 OVERRIDE ACTIVE); if it says ACTIVE, clear the override box before queueing a different film.\n\n\n**Direction tips for clean band splits:** give the arc as five beats or a beginning/middle/end, quote dialogue lines verbatim with who says them, name each speaker's accent, and keep it one continuous shot/location. The writer allocates beats and lines to bands; vague direction gets invented pacing.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** a pod run with 9 image refs (no video) hit **191.79s/step** on an RTX PRO 6000 WK with `ref_image_size=max` on every ReferenceToVideo node plus ReferencePack `max_reference_edge=2048` \u2014 i.e. up to 9 references encoded at a 2048px short edge, a huge reference-token count in every context window. The preset is now `match` (references sized to the output frame) on ALL 7 ReferenceToVideo nodes, which should cut step time drastically; check the first step's s/it in the log rather than trusting a quoted number. Tradeoff: `match` can soften fine identity detail (small faces, text, jewellery) versus `max`. Use `max` only for hero/final renders with few refs (1-3), and if you change it, change it on ALL 7 nodes so bands/upscale agree. `max_reference_edge` stays 2048 so `max` remains available; lowering it is another speed lever if many refs are unavoidable. SageAttention is already on in the template (`\"sage\": true`) \u2014 if steps are still slow after this change, check the ComfyUI startup log that SageAttention actually engaged (no fallback-to-SDPA warning) before blaming the graph.\n\n**BANDS STATUS display** (beside OVERRIDE STATUS) counts missing/empty band sections after Run: 0 = split OK; 1-4 = partial fallback; 5 = **BANDS FAILED** \u2014 writer output had no recognised ===BAND n=== delimiters (refusal, truncation or format drift) and every band used the full-film prompt, so all five BAND displays look identical. Check the raw BAND PROMPTS display / sidecar .txt for what the writer actually returned; requeue, change ONLY the STORY BAND WRITER model, fill the override, or toggle bands OFF. Display boxes may visually truncate long prompts \u2014 the sidecar holds the full text."
       ],
       "widgets_values_named": {
-        "text": "# START HERE \u2014 ARN Context Windows 60s\n\n**Load refs, type direction, Run. Change refs/direction, Run again. That's it** \u2014 defaults need zero manual steps per film: PROMPT BANDS on, one extra auto writer call, override box empty = auto, upscale off, seed randomizes, resolution preset 16:9 landscape 1344x768. Each queued run snapshots its own refs/direction/settings and regenerates its prompts, so queue a few and walk away.\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five band prompts (equal fifths of the DURATION node; 0-12/12-24/24-36/36-48/48-60s at the 60s preset) in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place \u2014 the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it, including the band writer (it is told the total seconds and writes five equal fifths). Max ~149s. **Warning:** there are still exactly 5 bands while the context-window count changes with duration, so bands fit best near 60s (5 windows) \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. **Warning:** a filled BAND PROMPTS OVERRIDE persists across queued films and would reuse the old band prompts against new refs \u2014 clear it (completely empty) before queueing a different film. The override only applies with PROMPT BANDS ON. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (Prefer the override box below for edits; disconnecting a fallback switch to type a band manually makes that BAND n display stop showing the effective prompt.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is **16:9 landscape, 0.98 MP, multiple 32 = exactly 1344x768** (1.0 MP would give 1376x768). Change aspect/megapixels there, nowhere else; portrait is 9:16 at the same megapixels if you want it back.\n\n**Duplicates that must agree:** duration, resolution and the bands toggle each have one source node above. One pair to keep in sync manually: the OpenRouter **model** appears in the reference manager AND the STORY BAND WRITER node \u2014 change both (the API key is single-sourced).\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like \u2014 a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box completely (whitespace counts as empty) to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) with a **300s timeout**. The node has no fallback-on-error output: a timeout/provider error fails that queue item BEFORE sampling starts (nothing half-rendered, paid request is not auto-retried), and a missing/empty band section in a successful response automatically falls back to the full-film prompt for that band. To cancel a hung writer, press ComfyUI **Stop/Cancel** \u2014 the node treats Stop as cancellation and aborts the HTTP call rather than leaving it running. Then check key/credits/model and requeue, fill the OVERRIDE box, or toggle PROMPT BANDS OFF to render single-prompt.\n\n**Outputs (all automatic):** video, sampled **latent (.latent, saved BEFORE upscale/decode)** and a **prompt+seed sidecar (.txt)** share one filename prefix carrying the seed, e.g. `MiniMaxH3_R2V_context60s_seed123456_00001.mp4/.latent/.txt` in the output folder. If decode/combine ever freezes, the latent is already on disk: load it with LoadLatent into a decode+combine graph instead of re-sampling. Decode is **tiled/chunked** (VAEDecodeTiled, temporal 64/8) so the VAE never decodes the whole minute in one pass. **Queueing is unchanged and native:** no meta-batch auto-requeue in this graph (meta batch needs a Load Video/Images input to slice; the sampler's nested audio+video latent cannot be sliced that way, and meta-batch on the combine alone would requeue and re-sample the whole graph) \u2014 Run, change refs/direction, Run again; each queued film snapshots its own seed/settings. The ARN RTX Upscale utility is where meta-batch streaming lives, for finished MP4s.\n\n**OVERRIDE ACTIVE indicator:** the override box is red-titled \u2014 any text in it means the writer is skipped. The OVERRIDE STATUS display beside it fills after each Run (AUTO vs \u26a0 OVERRIDE ACTIVE); if it says ACTIVE, clear the override box before queueing a different film.\n\n\n**Direction tips for clean band splits:** give the arc as five beats or a beginning/middle/end, quote dialogue lines verbatim with who says them, name each speaker's accent, and keep it one continuous shot/location. The writer allocates beats and lines to bands; vague direction gets invented pacing.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** a pod run with 9 image refs (no video) hit **191.79s/step** on an RTX PRO 6000 WK with `ref_image_size=max` on every ReferenceToVideo node plus ReferencePack `max_reference_edge=2048` \u2014 i.e. up to 9 references encoded at a 2048px short edge, a huge reference-token count in every context window. The preset is now `match` (references sized to the output frame) on ALL 7 ReferenceToVideo nodes, which should cut step time drastically; check the first step's s/it in the log rather than trusting a quoted number. Tradeoff: `match` can soften fine identity detail (small faces, text, jewellery) versus `max`. Use `max` only for hero/final renders with few refs (1-3), and if you change it, change it on ALL 7 nodes so bands/upscale agree. `max_reference_edge` stays 2048 so `max` remains available; lowering it is another speed lever if many refs are unavoidable. SageAttention is already on in the template (`\"sage\": true`) \u2014 if steps are still slow after this change, check the ComfyUI startup log that SageAttention actually engaged (no fallback-to-SDPA warning) before blaming the graph."
+        "text": "# START HERE \u2014 ARN Context Windows 60s\n\n**Load refs, type direction, Run. Change refs/direction, Run again. That's it** \u2014 defaults need zero manual steps per film: PROMPT BANDS on, one extra auto writer call, override box empty = auto, upscale off, seed randomizes, resolution preset 16:9 landscape 1344x768. Each queued run snapshots its own refs/direction/settings and regenerates its prompts, so queue a few and walk away.\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five band prompts (equal fifths of the DURATION node; 0-12/12-24/24-36/36-48/48-60s at the 60s preset) in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place \u2014 the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it, including the band writer (it is told the total seconds and writes five equal fifths). Max ~149s. **Warning:** there are still exactly 5 bands while the context-window count changes with duration, so bands fit best near 60s (5 windows) \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. **Warning:** a filled BAND PROMPTS OVERRIDE persists across queued films and would reuse the old band prompts against new refs \u2014 clear it (completely empty) before queueing a different film. The override only applies with PROMPT BANDS ON. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (Prefer the override box below for edits; disconnecting a fallback switch to type a band manually makes that BAND n display stop showing the effective prompt.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is **16:9 landscape, 0.98 MP, multiple 32 = exactly 1344x768** (1.0 MP would give 1376x768). Change aspect/megapixels there, nowhere else; portrait is 9:16 at the same megapixels if you want it back.\n\n**Duplicates that must agree:** duration, resolution and the bands toggle each have one source node above. One pair to keep in sync manually: the OpenRouter **model** appears in the reference manager AND the STORY BAND WRITER node \u2014 change both (the API key is single-sourced).\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like \u2014 a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box completely (whitespace counts as empty) to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) with a **300s timeout**. The node has no fallback-on-error output: a timeout/provider error fails that queue item BEFORE sampling starts (nothing half-rendered, paid request is not auto-retried), and a missing/empty band section in a successful response automatically falls back to the full-film prompt for that band. To cancel a hung writer, press ComfyUI **Stop/Cancel** \u2014 the node treats Stop as cancellation and aborts the HTTP call rather than leaving it running. Then check key/credits/model and requeue, fill the OVERRIDE box, or toggle PROMPT BANDS OFF to render single-prompt.\n\n**Outputs (all automatic):** video, sampled **latent (.latent, saved BEFORE upscale/decode)** and a **prompt+seed sidecar (.txt)** share one filename prefix carrying the seed, e.g. `MiniMaxH3_R2V_context60s_seed123456_00001.mp4/.latent/.txt` in the output folder. If decode/combine ever freezes, the latent is already on disk: load it with LoadLatent into a decode+combine graph instead of re-sampling. Decode is **tiled/chunked** (VAEDecodeTiled, temporal 64/8) so the VAE never decodes the whole minute in one pass. **Queueing is unchanged and native:** no meta-batch auto-requeue in this graph (meta batch needs a Load Video/Images input to slice; the sampler's nested audio+video latent cannot be sliced that way, and meta-batch on the combine alone would requeue and re-sample the whole graph) \u2014 Run, change refs/direction, Run again; each queued film snapshots its own seed/settings. The ARN RTX Upscale utility is where meta-batch streaming lives, for finished MP4s.\n\n**OVERRIDE ACTIVE indicator:** the override box is red-titled \u2014 any text in it means the writer is skipped. The OVERRIDE STATUS display beside it fills after each Run (AUTO vs \u26a0 OVERRIDE ACTIVE); if it says ACTIVE, clear the override box before queueing a different film.\n\n\n**Direction tips for clean band splits:** give the arc as five beats or a beginning/middle/end, quote dialogue lines verbatim with who says them, name each speaker's accent, and keep it one continuous shot/location. The writer allocates beats and lines to bands; vague direction gets invented pacing.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** a pod run with 9 image refs (no video) hit **191.79s/step** on an RTX PRO 6000 WK with `ref_image_size=max` on every ReferenceToVideo node plus ReferencePack `max_reference_edge=2048` \u2014 i.e. up to 9 references encoded at a 2048px short edge, a huge reference-token count in every context window. The preset is now `match` (references sized to the output frame) on ALL 7 ReferenceToVideo nodes, which should cut step time drastically; check the first step's s/it in the log rather than trusting a quoted number. Tradeoff: `match` can soften fine identity detail (small faces, text, jewellery) versus `max`. Use `max` only for hero/final renders with few refs (1-3), and if you change it, change it on ALL 7 nodes so bands/upscale agree. `max_reference_edge` stays 2048 so `max` remains available; lowering it is another speed lever if many refs are unavoidable. SageAttention is already on in the template (`\"sage\": true`) \u2014 if steps are still slow after this change, check the ComfyUI startup log that SageAttention actually engaged (no fallback-to-SDPA warning) before blaming the graph.\n\n**BANDS STATUS display** (beside OVERRIDE STATUS) counts missing/empty band sections after Run: 0 = split OK; 1-4 = partial fallback; 5 = **BANDS FAILED** \u2014 writer output had no recognised ===BAND n=== delimiters (refusal, truncation or format drift) and every band used the full-film prompt, so all five BAND displays look identical. Check the raw BAND PROMPTS display / sidecar .txt for what the writer actually returned; requeue, change ONLY the STORY BAND WRITER model, fill the override, or toggle bands OFF. Display boxes may visually truncate long prompts \u2014 the sidecar holds the full text."
       },
       "color": "#1a3a2a",
       "bgcolor": "#0d2417"
@@ -2765,12 +2765,12 @@
         "google/gemini-3-flash-preview",
         "none",
         300,
-        0.3,
+        0.2,
         16384,
         "text",
         false,
         true,
-        "You split a MiniMax H3 reference-to-video prompt into five time bands for context-window sampling. The user message starts with the TOTAL DURATION in seconds and the equal band length, then the full-film prompt for ONE continuous take of that duration, already in H3 format with reference tags (<Picture N>, <Video N>, <Audio N>, <Subject N>), subject definitions, and fields such as summary, retention_analysis, integrated_multimodal_description (or detailed_description), overall_soundscape and non_diegetic_music.\n\nFirst, silently plan: allocate every action beat and every dialogue line to exactly one of five EQUAL bands (band 1 opening fifth, 2 development, 3 middle, 4 turn, 5 ending fifth; at the 60s preset that is 0-12/12-24/24-36/36-48/48-60s, otherwise scale proportionally to the stated duration), and note the exact physical state at each boundary (positions, poses, gaze, props in hand, camera framing and move, lighting). Then write five complete standalone H3 band prompts in ONE response, separated by delimiter lines exactly like ===BAND 1===, each delimiter alone on its own line, nothing before ===BAND 1=== or after band 5, no preamble, commentary or markdown fences.\n\nEach band prompt, rules:\n- Keep the input's field names and order. subject_definitions: copy VERBATIM, complete, in every band (identity anchor). summary: rewrite band-local in 1-2 sentences - never summarise the whole film. retention_analysis: copy only entries for references actually used in this band, wording unchanged; never add a tag, subject, speaker or reference number that is not in the input, and never cite a reference in the description that this band does not use.\n- Description field: ONE continuous shot unless the input explicitly cuts. Restart numbering at [Shot 1] with NO timestamp; any cut inside the band uses a LOCAL time within one band length (e.g. halfway through the band), never global film time. 120-200 words: one main action filling the full band length stated in the user message at natural pace, plus the seam handoff below. State only what is visible/audible; no meta phrases like \"continuing from the previous band\", no negatives, no beat from another band.\n- Seam handoff: bands 2-5 OPEN in the exact state the previous band ended (same framing, pose mid-motion, gaze, prop, camera move already in progress - do not reset, re-establish or restart the camera move), and bands 1-4 END mid-action in a state the next band can continue, not on a completed pose or finished gesture. Adjacent bands must agree about the boundary seconds.\n- Camera: same framing, lens feel and move across all bands unless the input changes it; write the move as an action in the shot (type, amplitude, speed), continuing across seams.\n- Dialogue: each line from the input appears in exactly ONE band, verbatim inside <d>[Language]...</d>, never split across a seam and never repeated. At most ~30 spoken words per band; leave a natural pause before the seam. Keep speaker IDs (S1), (S2) stable; on each speaker's first line in EACH band repeat their voice identity outside the tag (age/gender/pitch/timbre/accent, and \"in the voice referenced from <Audio N>\" when the input ties them to an audio reference). Delivery and action stay outside <d>; no dialogue in retention_analysis.\n- overall_soundscape: only this band's ambient/SFX, 1-3 sentences, continuous with neighbours (same room tone/ambience wording). non_diegetic_music: if the input has score, repeat the same track description verbatim in every band so it reads as one unbroken track; if none, keep the input's N/A.\n- Characters, wardrobe, location, lighting, on-screen text (verbatim, in double quotes) and voice/accent identity identical across bands. Invent no new characters, props, locations or events; if the input arc is thin for the stated duration, stretch pacing and micro-actions rather than adding beats.\n- Never emit a delimiter-like line inside a band; delimiters appear exactly five times.",
+        "You split a MiniMax H3 reference-to-video prompt into five time bands for context-window sampling. The user message starts with the TOTAL DURATION in seconds and the equal band length, then the full-film prompt for ONE continuous take of that duration, already in H3 format with reference tags (<Picture N>, <Video N>, <Audio N>, <Subject N>), subject definitions, and fields such as summary, retention_analysis, integrated_multimodal_description (or detailed_description), overall_soundscape and non_diegetic_music.\n\nFirst, silently plan: allocate every action beat and every dialogue line to exactly one of five EQUAL bands (band 1 opening fifth, 2 development, 3 middle, 4 turn, 5 ending fifth; at the 60s preset that is 0-12/12-24/24-36/36-48/48-60s, otherwise scale proportionally to the stated duration), and note the exact physical state at each boundary (positions, poses, gaze, props in hand, camera framing and move, lighting). Then write five complete standalone H3 band prompts in ONE response, separated by delimiter lines exactly like ===BAND 1===, each delimiter alone on its own line, nothing before ===BAND 1=== or after band 5, no preamble, commentary or markdown fences.\n\nEach band prompt, rules:\n- Keep the input's field names and order. subject_definitions: copy VERBATIM, complete, in every band (identity anchor). summary: rewrite band-local in 1-2 sentences - never summarise the whole film. retention_analysis: copy only entries for references actually used in this band, wording unchanged; never add a tag, subject, speaker or reference number that is not in the input, and never cite a reference in the description that this band does not use.\n- Description field: ONE continuous shot unless the input explicitly cuts. Restart numbering at [Shot 1] with NO timestamp; any cut inside the band uses a LOCAL time within one band length (e.g. halfway through the band), never global film time. 120-200 words: one main action filling the full band length stated in the user message at natural pace, plus the seam handoff below. State only what is visible/audible; no meta phrases like \"continuing from the previous band\", no negatives, no beat from another band.\n- Seam handoff: bands 2-5 OPEN in the exact state the previous band ended (same framing, pose mid-motion, gaze, prop, camera move already in progress - do not reset, re-establish or restart the camera move), and bands 1-4 END mid-action in a state the next band can continue, not on a completed pose or finished gesture. Adjacent bands must agree about the boundary seconds.\n- Camera: same framing, lens feel and move across all bands unless the input changes it; write the move as an action in the shot (type, amplitude, speed), continuing across seams.\n- Dialogue: each line from the input appears in exactly ONE band, verbatim inside <d>[Language]...</d>, never split across a seam and never repeated. At most ~30 spoken words per band; leave a natural pause before the seam. Keep speaker IDs (S1), (S2) stable; on each speaker's first line in EACH band repeat their voice identity outside the tag (age/gender/pitch/timbre/accent, and \"in the voice referenced from <Audio N>\" when the input ties them to an audio reference). Delivery and action stay outside <d>; no dialogue in retention_analysis.\n- overall_soundscape: only this band's ambient/SFX, 1-3 sentences, continuous with neighbours (same room tone/ambience wording). non_diegetic_music: if the input has score, repeat the same track description verbatim in every band so it reads as one unbroken track; if none, keep the input's N/A.\n- Characters, wardrobe, location, lighting, on-screen text (verbatim, in double quotes) and voice/accent identity identical across bands. Invent no new characters, props, locations or events; if the input arc is thin for the stated duration, stretch pacing and micro-actions rather than adding beats.\n- Never emit a delimiter-like line inside a band; delimiters appear exactly five times.\n\nOUTPUT FORMAT IS MACHINE-PARSED. Your entire response must match this skeleton exactly, with each delimiter alone on its own line and no markdown bold, headings, fences, preamble or closing note:\n===BAND 1===\n<band 1 prompt>\n===BAND 2===\n<band 2 prompt>\n===BAND 3===\n<band 3 prompt>\n===BAND 4===\n<band 4 prompt>\n===BAND 5===\n<band 5 prompt>\nBefore answering, check all five exact delimiter lines are present once each, in order. If any delimiter is missing the parser discards the split and every band falls back to the full-film prompt.",
         "",
         ""
       ],
@@ -2778,12 +2778,12 @@
         "model": "google/gemini-3-flash-preview",
         "reasoning_effort": "none",
         "timeout_seconds": 300,
-        "temperature": 0.3,
+        "temperature": 0.2,
         "max_tokens": 16384,
         "response_format": "text",
         "zdr": false,
         "regenerate": true,
-        "system_prompt": "You split a MiniMax H3 reference-to-video prompt into five time bands for context-window sampling. The user message starts with the TOTAL DURATION in seconds and the equal band length, then the full-film prompt for ONE continuous take of that duration, already in H3 format with reference tags (<Picture N>, <Video N>, <Audio N>, <Subject N>), subject definitions, and fields such as summary, retention_analysis, integrated_multimodal_description (or detailed_description), overall_soundscape and non_diegetic_music.\n\nFirst, silently plan: allocate every action beat and every dialogue line to exactly one of five EQUAL bands (band 1 opening fifth, 2 development, 3 middle, 4 turn, 5 ending fifth; at the 60s preset that is 0-12/12-24/24-36/36-48/48-60s, otherwise scale proportionally to the stated duration), and note the exact physical state at each boundary (positions, poses, gaze, props in hand, camera framing and move, lighting). Then write five complete standalone H3 band prompts in ONE response, separated by delimiter lines exactly like ===BAND 1===, each delimiter alone on its own line, nothing before ===BAND 1=== or after band 5, no preamble, commentary or markdown fences.\n\nEach band prompt, rules:\n- Keep the input's field names and order. subject_definitions: copy VERBATIM, complete, in every band (identity anchor). summary: rewrite band-local in 1-2 sentences - never summarise the whole film. retention_analysis: copy only entries for references actually used in this band, wording unchanged; never add a tag, subject, speaker or reference number that is not in the input, and never cite a reference in the description that this band does not use.\n- Description field: ONE continuous shot unless the input explicitly cuts. Restart numbering at [Shot 1] with NO timestamp; any cut inside the band uses a LOCAL time within one band length (e.g. halfway through the band), never global film time. 120-200 words: one main action filling the full band length stated in the user message at natural pace, plus the seam handoff below. State only what is visible/audible; no meta phrases like \"continuing from the previous band\", no negatives, no beat from another band.\n- Seam handoff: bands 2-5 OPEN in the exact state the previous band ended (same framing, pose mid-motion, gaze, prop, camera move already in progress - do not reset, re-establish or restart the camera move), and bands 1-4 END mid-action in a state the next band can continue, not on a completed pose or finished gesture. Adjacent bands must agree about the boundary seconds.\n- Camera: same framing, lens feel and move across all bands unless the input changes it; write the move as an action in the shot (type, amplitude, speed), continuing across seams.\n- Dialogue: each line from the input appears in exactly ONE band, verbatim inside <d>[Language]...</d>, never split across a seam and never repeated. At most ~30 spoken words per band; leave a natural pause before the seam. Keep speaker IDs (S1), (S2) stable; on each speaker's first line in EACH band repeat their voice identity outside the tag (age/gender/pitch/timbre/accent, and \"in the voice referenced from <Audio N>\" when the input ties them to an audio reference). Delivery and action stay outside <d>; no dialogue in retention_analysis.\n- overall_soundscape: only this band's ambient/SFX, 1-3 sentences, continuous with neighbours (same room tone/ambience wording). non_diegetic_music: if the input has score, repeat the same track description verbatim in every band so it reads as one unbroken track; if none, keep the input's N/A.\n- Characters, wardrobe, location, lighting, on-screen text (verbatim, in double quotes) and voice/accent identity identical across bands. Invent no new characters, props, locations or events; if the input arc is thin for the stated duration, stretch pacing and micro-actions rather than adding beats.\n- Never emit a delimiter-like line inside a band; delimiters appear exactly five times.",
+        "system_prompt": "You split a MiniMax H3 reference-to-video prompt into five time bands for context-window sampling. The user message starts with the TOTAL DURATION in seconds and the equal band length, then the full-film prompt for ONE continuous take of that duration, already in H3 format with reference tags (<Picture N>, <Video N>, <Audio N>, <Subject N>), subject definitions, and fields such as summary, retention_analysis, integrated_multimodal_description (or detailed_description), overall_soundscape and non_diegetic_music.\n\nFirst, silently plan: allocate every action beat and every dialogue line to exactly one of five EQUAL bands (band 1 opening fifth, 2 development, 3 middle, 4 turn, 5 ending fifth; at the 60s preset that is 0-12/12-24/24-36/36-48/48-60s, otherwise scale proportionally to the stated duration), and note the exact physical state at each boundary (positions, poses, gaze, props in hand, camera framing and move, lighting). Then write five complete standalone H3 band prompts in ONE response, separated by delimiter lines exactly like ===BAND 1===, each delimiter alone on its own line, nothing before ===BAND 1=== or after band 5, no preamble, commentary or markdown fences.\n\nEach band prompt, rules:\n- Keep the input's field names and order. subject_definitions: copy VERBATIM, complete, in every band (identity anchor). summary: rewrite band-local in 1-2 sentences - never summarise the whole film. retention_analysis: copy only entries for references actually used in this band, wording unchanged; never add a tag, subject, speaker or reference number that is not in the input, and never cite a reference in the description that this band does not use.\n- Description field: ONE continuous shot unless the input explicitly cuts. Restart numbering at [Shot 1] with NO timestamp; any cut inside the band uses a LOCAL time within one band length (e.g. halfway through the band), never global film time. 120-200 words: one main action filling the full band length stated in the user message at natural pace, plus the seam handoff below. State only what is visible/audible; no meta phrases like \"continuing from the previous band\", no negatives, no beat from another band.\n- Seam handoff: bands 2-5 OPEN in the exact state the previous band ended (same framing, pose mid-motion, gaze, prop, camera move already in progress - do not reset, re-establish or restart the camera move), and bands 1-4 END mid-action in a state the next band can continue, not on a completed pose or finished gesture. Adjacent bands must agree about the boundary seconds.\n- Camera: same framing, lens feel and move across all bands unless the input changes it; write the move as an action in the shot (type, amplitude, speed), continuing across seams.\n- Dialogue: each line from the input appears in exactly ONE band, verbatim inside <d>[Language]...</d>, never split across a seam and never repeated. At most ~30 spoken words per band; leave a natural pause before the seam. Keep speaker IDs (S1), (S2) stable; on each speaker's first line in EACH band repeat their voice identity outside the tag (age/gender/pitch/timbre/accent, and \"in the voice referenced from <Audio N>\" when the input ties them to an audio reference). Delivery and action stay outside <d>; no dialogue in retention_analysis.\n- overall_soundscape: only this band's ambient/SFX, 1-3 sentences, continuous with neighbours (same room tone/ambience wording). non_diegetic_music: if the input has score, repeat the same track description verbatim in every band so it reads as one unbroken track; if none, keep the input's N/A.\n- Characters, wardrobe, location, lighting, on-screen text (verbatim, in double quotes) and voice/accent identity identical across bands. Invent no new characters, props, locations or events; if the input arc is thin for the stated duration, stretch pacing and micro-actions rather than adding beats.\n- Never emit a delimiter-like line inside a band; delimiters appear exactly five times.\n\nOUTPUT FORMAT IS MACHINE-PARSED. Your entire response must match this skeleton exactly, with each delimiter alone on its own line and no markdown bold, headings, fences, preamble or closing note:\n===BAND 1===\n<band 1 prompt>\n===BAND 2===\n<band 2 prompt>\n===BAND 3===\n<band 3 prompt>\n===BAND 4===\n<band 4 prompt>\n===BAND 5===\n<band 5 prompt>\nBefore answering, check all five exact delimiter lines are present once each, in order. If any delimiter is missing the parser discards the split and every band falls back to the full-film prompt.",
         "user_prompt": "",
         "api_key": ""
       },
@@ -4320,11 +4320,11 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "## PROMPT BANDS \u2014 auto-split (ON by default, duration-aware, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five equal time bands \u2014 fifths of the DURATION node (0-12 / 12-24 / 24-36 / 36-48 / 48-60s at the 60s preset; the writer's user prompt is prefixed in-graph with the total seconds and band length) \u2014 separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit \u2014 a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** band timings now scale with the DURATION node (five equal fifths, writer told the seconds), but there are still exactly 5 bands while the context-window count changes with duration and windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall; 300s timeout, no fallback-on-error output on the node) that queue item fails at the writer before sampling \u2014 press Stop/Cancel to abort a hung call (the node cancels its HTTP request on Stop), check key/credits/model on OpenRouter, then requeue, fill the override, or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n\n- **OVERRIDE ACTIVE:** any text in the red override box skips the writer; the OVERRIDE STATUS display beside it shows AUTO vs \u26a0 OVERRIDE ACTIVE after each Run. Clear the box completely for auto and before queueing a different film.\n"
+        "## PROMPT BANDS \u2014 auto-split (ON by default, duration-aware, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five equal time bands \u2014 fifths of the DURATION node (0-12 / 12-24 / 24-36 / 36-48 / 48-60s at the 60s preset; the writer's user prompt is prefixed in-graph with the total seconds and band length) \u2014 separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit \u2014 a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** band timings now scale with the DURATION node (five equal fifths, writer told the seconds), but there are still exactly 5 bands while the context-window count changes with duration and windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall; 300s timeout, no fallback-on-error output on the node) that queue item fails at the writer before sampling \u2014 press Stop/Cancel to abort a hung call (the node cancels its HTTP request on Stop), check key/credits/model on OpenRouter, then requeue, fill the override, or toggle bands OFF to render single-prompt. The BANDS STATUS display counts missing sections (0 OK, 5 = BANDS FAILED, all bands fell back identically); check raw BAND PROMPTS/sidecar for refusal, truncation or format drift, then requeue, change only the writer model, override, or toggle OFF. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n\n- **OVERRIDE ACTIVE:** any text in the red override box skips the writer; the OVERRIDE STATUS display beside it shows AUTO vs \u26a0 OVERRIDE ACTIVE after each Run. Clear the box completely for auto and before queueing a different film.\n"
       ],
       "title": "Note: Prompt Bands auto-split",
       "widgets_values_named": {
-        "text": "## PROMPT BANDS \u2014 auto-split (ON by default, duration-aware, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five equal time bands \u2014 fifths of the DURATION node (0-12 / 12-24 / 24-36 / 36-48 / 48-60s at the 60s preset; the writer's user prompt is prefixed in-graph with the total seconds and band length) \u2014 separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit \u2014 a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** band timings now scale with the DURATION node (five equal fifths, writer told the seconds), but there are still exactly 5 bands while the context-window count changes with duration and windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall; 300s timeout, no fallback-on-error output on the node) that queue item fails at the writer before sampling \u2014 press Stop/Cancel to abort a hung call (the node cancels its HTTP request on Stop), check key/credits/model on OpenRouter, then requeue, fill the override, or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n\n- **OVERRIDE ACTIVE:** any text in the red override box skips the writer; the OVERRIDE STATUS display beside it shows AUTO vs \u26a0 OVERRIDE ACTIVE after each Run. Clear the box completely for auto and before queueing a different film.\n"
+        "text": "## PROMPT BANDS \u2014 auto-split (ON by default, duration-aware, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five equal time bands \u2014 fifths of the DURATION node (0-12 / 12-24 / 24-36 / 36-48 / 48-60s at the 60s preset; the writer's user prompt is prefixed in-graph with the total seconds and band length) \u2014 separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit \u2014 a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** band timings now scale with the DURATION node (five equal fifths, writer told the seconds), but there are still exactly 5 bands while the context-window count changes with duration and windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall; 300s timeout, no fallback-on-error output on the node) that queue item fails at the writer before sampling \u2014 press Stop/Cancel to abort a hung call (the node cancels its HTTP request on Stop), check key/credits/model on OpenRouter, then requeue, fill the override, or toggle bands OFF to render single-prompt. The BANDS STATUS display counts missing sections (0 OK, 5 = BANDS FAILED, all bands fell back identically); check raw BAND PROMPTS/sidecar for refusal, truncation or format drift, then requeue, change only the writer model, override, or toggle OFF. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n\n- **OVERRIDE ACTIVE:** any text in the red override box skips the writer; the OVERRIDE STATUS display beside it shows AUTO vs \u26a0 OVERRIDE ACTIVE after each Run. Clear the box completely for auto and before queueing a different film.\n"
       }
     },
     {
@@ -4352,7 +4352,8 @@
             636,
             645,
             654,
-            668
+            668,
+            714
           ]
         }
       ],
@@ -4395,7 +4396,8 @@
             635,
             644,
             653,
-            666
+            666,
+            713
           ]
         }
       ],
@@ -4436,7 +4438,8 @@
           "name": "BOOLEAN",
           "type": "BOOLEAN",
           "links": [
-            614
+            614,
+            703
           ]
         }
       ],
@@ -4581,7 +4584,8 @@
           "name": "BOOLEAN",
           "type": "BOOLEAN",
           "links": [
-            623
+            623,
+            704
           ]
         }
       ],
@@ -4726,7 +4730,8 @@
           "name": "BOOLEAN",
           "type": "BOOLEAN",
           "links": [
-            632
+            632,
+            706
           ]
         }
       ],
@@ -4871,7 +4876,8 @@
           "name": "BOOLEAN",
           "type": "BOOLEAN",
           "links": [
-            641
+            641,
+            708
           ]
         }
       ],
@@ -5016,7 +5022,8 @@
           "name": "BOOLEAN",
           "type": "BOOLEAN",
           "links": [
-            650
+            650,
+            710
           ]
         }
       ],
@@ -5217,16 +5224,16 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*1\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*1\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 1 SPLIT \u2014 extracts ===BAND 1=== section, auto",
+      "title": "BAND 1 SPLIT \u2014 extracts ===BAND 1=== section (markdown/plain variants tolerated), auto",
       "widgets_values_named": {
-        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*1\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "regex_pattern": "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*1\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "mode": "First Group",
         "case_insensitive": true,
         "multiline": true,
@@ -5364,16 +5371,16 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*2\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*2\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 2 SPLIT \u2014 extracts ===BAND 2=== section, auto",
+      "title": "BAND 2 SPLIT \u2014 extracts ===BAND 2=== section (markdown/plain variants tolerated), auto",
       "widgets_values_named": {
-        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*2\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "regex_pattern": "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*2\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "mode": "First Group",
         "case_insensitive": true,
         "multiline": true,
@@ -5511,16 +5518,16 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*3\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*3\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 3 SPLIT \u2014 extracts ===BAND 3=== section, auto",
+      "title": "BAND 3 SPLIT \u2014 extracts ===BAND 3=== section (markdown/plain variants tolerated), auto",
       "widgets_values_named": {
-        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*3\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "regex_pattern": "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*3\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "mode": "First Group",
         "case_insensitive": true,
         "multiline": true,
@@ -5658,16 +5665,16 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*4\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*4\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 4 SPLIT \u2014 extracts ===BAND 4=== section, auto",
+      "title": "BAND 4 SPLIT \u2014 extracts ===BAND 4=== section (markdown/plain variants tolerated), auto",
       "widgets_values_named": {
-        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*4\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "regex_pattern": "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*4\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "mode": "First Group",
         "case_insensitive": true,
         "multiline": true,
@@ -5805,16 +5812,16 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*5\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*5\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 5 SPLIT \u2014 extracts ===BAND 5=== section, auto",
+      "title": "BAND 5 SPLIT \u2014 extracts ===BAND 5=== section (markdown/plain variants tolerated), auto",
       "widgets_values_named": {
-        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*5\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "regex_pattern": "^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*5\\b[ \\t]*(?:\\]|:|={2,}|-{2,}|\\*{2,}|__)?[ \\t]*(?:\\*\\*|__)?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:\\*\\*|__)?[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,}|\\[)?[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "mode": "First Group",
         "case_insensitive": true,
         "multiline": true,
@@ -6695,6 +6702,386 @@
       "color": "#a33",
       "bgcolor": "#3a1515",
       "order": 98,
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "output": ""
+      }
+    },
+    {
+      "id": 275,
+      "type": "ComfyMathExpression",
+      "pos": [
+        760,
+        8620
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 703
+        },
+        {
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 704
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            705
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "title": "BANDS MISSING COUNT step 1 \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "order": 375,
+      "widgets_values": [
+        "a + b"
+      ],
+      "widgets_values_named": {
+        "expression": "a + b"
+      }
+    },
+    {
+      "id": 276,
+      "type": "ComfyMathExpression",
+      "pos": [
+        1320,
+        8620
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 705
+        },
+        {
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 706
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            707
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "title": "BANDS MISSING COUNT step 2 \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "order": 376,
+      "widgets_values": [
+        "a + b"
+      ],
+      "widgets_values_named": {
+        "expression": "a + b"
+      }
+    },
+    {
+      "id": 277,
+      "type": "ComfyMathExpression",
+      "pos": [
+        1880,
+        8620
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 707
+        },
+        {
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 708
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            709
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "title": "BANDS MISSING COUNT step 3 \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "order": 377,
+      "widgets_values": [
+        "a + b"
+      ],
+      "widgets_values_named": {
+        "expression": "a + b"
+      }
+    },
+    {
+      "id": 278,
+      "type": "ComfyMathExpression",
+      "pos": [
+        2440,
+        8620
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 709
+        },
+        {
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 710
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            711
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "title": "BANDS MISSING COUNT step 4 \u2014 auto",
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "order": 378,
+      "widgets_values": [
+        "a + b"
+      ],
+      "widgets_values_named": {
+        "expression": "a + b"
+      }
+    },
+    {
+      "id": 279,
+      "type": "StringFormat",
+      "pos": [
+        760,
+        8760
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "*",
+          "link": 711
+        },
+        {
+          "name": "values.b",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "values.c",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "values.d",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            712
+          ]
+        }
+      ],
+      "title": "BANDS STATUS TEXT \u2014 auto",
+      "properties": {
+        "Node name for S&R": "StringFormat",
+        "cnr_id": "comfy-core",
+        "ver": "0.48.0"
+      },
+      "order": 379,
+      "widgets_values": [
+        "BANDS STATUS: {a} of 5 band sections missing/empty. 0 = split OK. 1-4 = partial fallback. 5 = \u26a0 BANDS FAILED \u2014 no recognised ===BAND n=== delimiters in writer/override text; every band fell back to the full-film prompt. Check raw BAND PROMPTS display / sidecar, then requeue, change only the STORY BAND WRITER model, fill override, or toggle bands OFF."
+      ],
+      "widgets_values_named": {
+        "f_string": "BANDS STATUS: {a} of 5 band sections missing/empty. 0 = split OK. 1-4 = partial fallback. 5 = \u26a0 BANDS FAILED \u2014 no recognised ===BAND n=== delimiters in writer/override text; every band fell back to the full-film prompt. Check raw BAND PROMPTS display / sidecar, then requeue, change only the STORY BAND WRITER model, fill override, or toggle bands OFF."
+      }
+    },
+    {
+      "id": 280,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1340,
+        6560
+      ],
+      "size": [
+        520,
+        110
+      ],
+      "flags": {},
+      "order": 380,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 713
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 712
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 714
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            715
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "BANDS STATUS DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 281,
+      "type": "Display Any (rgthree)",
+      "pos": [
+        1340,
+        6320
+      ],
+      "size": [
+        520,
+        200
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 715
+        }
+      ],
+      "outputs": [],
+      "title": "BANDS STATUS \u2014 0 OK; 5 = \u26a0 BANDS FAILED (all bands fell back identical)",
+      "properties": {
+        "Node name for S&R": "Display Any (rgthree)",
+        "cnr_id": "rgthree-comfy",
+        "aux_id": "rgthree/rgthree-comfy"
+      },
+      "color": "#a33",
+      "bgcolor": "#3a1515",
+      "order": 381,
       "widgets_values": [
         ""
       ],
@@ -9167,6 +9554,110 @@
       274,
       0,
       "STRING"
+    ],
+    [
+      703,
+      233,
+      0,
+      275,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      704,
+      236,
+      0,
+      275,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      705,
+      275,
+      1,
+      276,
+      0,
+      "INT"
+    ],
+    [
+      706,
+      239,
+      0,
+      276,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      707,
+      276,
+      1,
+      277,
+      0,
+      "INT"
+    ],
+    [
+      708,
+      242,
+      0,
+      277,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      709,
+      277,
+      1,
+      278,
+      0,
+      "INT"
+    ],
+    [
+      710,
+      245,
+      0,
+      278,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      711,
+      278,
+      1,
+      279,
+      0,
+      "INT"
+    ],
+    [
+      712,
+      279,
+      0,
+      280,
+      1,
+      "STRING"
+    ],
+    [
+      713,
+      232,
+      0,
+      280,
+      0,
+      "STRING"
+    ],
+    [
+      714,
+      231,
+      0,
+      280,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      715,
+      280,
+      0,
+      281,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
@@ -9248,7 +9739,7 @@
       "bounding": [
         -4440,
         6260,
-        5830,
+        6400,
         650
       ],
       "color": "#3f789e",
