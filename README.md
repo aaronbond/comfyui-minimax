@@ -53,7 +53,7 @@ that key is separate from the reference manager's.
   Each panel drives its own chain.
 - **ARN RTX Upscale Video** (utility, fourth ARN workflow): load a
   finished minute-plus MP4, RTX Super Resolution 1.5x (scale widget,
-  ULTRA), original audio, CRF12. Meta Batch Manager streams
+  ULTRA), source audio carried over (re-encoded), CRF12. Meta Batch Manager streams
   240-frame chunks and auto-requeues, so wait for one film to finish
   before changing the input and running the next. Fast pixel-space
   upscale, faces not redrawn; RTX nodes untested on this fork's pod.
@@ -178,7 +178,7 @@ commercially.
 
 ## Workflows on hearmemanai.com
 
-Each workflow has its own page on hearmemanai.com with setup steps, the workflow download and the
+Each stock workflow has its own page on hearmemanai.com (the four ARN additions are repo/template-only for now, not yet on the website) with setup steps, the workflow download and the
 models it needs.
 
 **MiniMax H3 video**

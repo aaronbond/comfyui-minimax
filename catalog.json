@@ -4,7 +4,7 @@
     {
       "id": "minimax-h3-image-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - I2V - Auto Prompt.json",
-      "title": "MiniMax H3 image to video \u00b7 Auto Prompt",
+      "title": "MiniMax H3 image to video · Auto Prompt",
       "description": "Animate any image with MiniMax H3 while AI writes the prompt. Photo-to-video with sound for AI influencers, characters and cartoons.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -126,7 +126,7 @@
     {
       "id": "minimax-h3-reference-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
-      "title": "MiniMax H3 reference to video \u00b7 Auto Prompt",
+      "title": "MiniMax H3 reference to video · Auto Prompt",
       "description": "Consistent AI characters in video: give MiniMax H3 image, video or audio references and let AI write the prompt. Sound included.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -189,7 +189,7 @@
     {
       "id": "minimax-h3-reference-to-video-context-windows",
       "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
-      "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Context Windows 60s",
+      "title": "ARN · MiniMax H3 reference to video · Context Windows 60s",
       "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are written for 60s. Optional 1.5x face-safe latent upscale.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -208,7 +208,7 @@
       "notes": [
         "Duration is preset to 60 seconds (1450 frames). Change Float (duration) for shorter or longer takes, up to about 149 seconds.",
         "Write the whole minute's arc as one continuous shot; one band-writer call writes all five 0-12/12-24/24-36/36-48/48-60s bands with ===BAND n=== split points, split in-graph (visible read-only after Run). PROMPT BANDS toggle off = single prompt every window and the band writer does not run. Bands hardcode a 60s arc; toggle off at very different durations. Bands on = 6 conditioning encodes per queue by default (7 with upscale enabled), expensive with a video reference.",
-        "Add your OpenRouter API key to use Auto Prompt.",
+        "Add your OpenRouter API key (or set LLM_KEY env) to use Auto Prompt + band writer. Resolution preset is 2:3 portrait 0.7MP — set 16:9 ~1.0MP on ResolutionSelector for 1344x768 landscape.",
         "1.5x latent upscale + face-safe refine (3 steps, denoise 0.25, same references re-anchoring identity) is OFF by default (group bypassed, native resolution); select the group and Ctrl+B to enable. Audio decodes from the original latent, untouched."
       ],
       "difficulty": "Advanced",
@@ -265,8 +265,8 @@
     {
       "id": "minimax-h3-reference-to-video-motion-context-story",
       "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Motion Context Story 60s.json",
-      "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Motion Context Story 60s",
-      "description": "Minute-long reference-to-video from one story idea: the Motion Context Story LLM plans the film and writes each chained clip\u2019s prompt in turn, from a video reference or multiple images, sound included.",
+      "title": "ARN · MiniMax H3 reference to video · Motion Context Story 60s",
+      "description": "Minute-long reference-to-video from one story idea: the Motion Context Story LLM plans the film and writes each chained clip’s prompt in turn, from a video reference or multiple images, sound included.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -281,15 +281,17 @@
       "status": "published",
       "publishedAt": "2026-12-29T06:56:00Z",
       "notes": [
-        "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip\u2019s prompt. Use the Chain node buttons, not ComfyUI\u2019s Run button.",
+        "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip’s prompt. Use the Chain node buttons, not ComfyUI’s Run button.",
         "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
-        "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM."
+        "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM.",
+        "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real — check clip 1 prompt tags. Resolution preset 2:3 portrait 0.7MP; set 16:9 ~1.0MP for landscape. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating."
       ],
       "difficulty": "Advanced",
       "inputs": [
         "Image",
         "Video",
-        "Text"
+        "Text",
+        "Audio"
       ],
       "outputs": [
         "Video",
@@ -328,7 +330,7 @@
         },
         {
           "label": "Chain",
-          "value": "5 clips \u00d7 13.5 seconds (about 61 seconds delivered)"
+          "value": "5 clips × 13.5 seconds (about 61 seconds delivered)"
         },
         {
           "label": "Motion Context",
@@ -388,7 +390,7 @@
     {
       "id": "minimax-h3-text-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - T2V - Auto Prompt.json",
-      "title": "MiniMax H3 text to video \u00b7 Auto Prompt",
+      "title": "MiniMax H3 text to video · Auto Prompt",
       "description": "Text-to-video with MiniMax H3 where AI writes the prompt for you. Give a simple idea and get an AI video with sound in ComfyUI.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -637,7 +639,7 @@
     {
       "id": "minimax-h3-image-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 image to video \u00b7 Auto Prompt + upscale",
+      "title": "MiniMax H3 image to video · Auto Prompt + upscale",
       "description": "One-click MiniMax H3 image-to-video: AI writes the prompt, then your video is upscaled to 2160p at 48 fps. Great for AI influencers.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -761,7 +763,7 @@
     {
       "id": "minimax-h3-reference-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 reference to video \u00b7 Auto Prompt + upscale",
+      "title": "MiniMax H3 reference to video · Auto Prompt + upscale",
       "description": "MiniMax H3 reference-to-video with auto prompting, upscaled to 2160p at 48 fps. Keep your AI character consistent, with sound.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -825,7 +827,7 @@
     {
       "id": "minimax-h3-text-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 text to video \u00b7 Auto Prompt + upscale",
+      "title": "MiniMax H3 text to video · Auto Prompt + upscale",
       "description": "The easiest MiniMax H3 text-to-video: AI writes your prompt, then your video is upscaled to 2160p at 48 fps. Audio included.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -1097,7 +1099,7 @@
     {
       "id": "arn-minimax-h3-nexus-story",
       "file": "workflows/MiniMax H3/ARN - MiniMax - Nexus Story 60s.json",
-      "title": "ARN \u00b7 MiniMax H3 Nexus Story 60s \u00b7 upscale 48fps",
+      "title": "ARN · MiniMax H3 Nexus Story 60s · upscale 48fps",
       "description": "All-in-one Nexus panel preset: Story-written chained clips from references, optional long audio track, 1.5x latent upscale with refine, 48fps smoothing and Create movie, about 61 seconds.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -1180,8 +1182,8 @@
     {
       "id": "arn-rtx-upscale-video",
       "file": "workflows/MiniMax H3/ARN - RTX Upscale Video.json",
-      "title": "ARN \u00b7 RTX Upscale Video \u00b7 finished minute to higher resolution",
-      "description": "Utility: load a finished 1 minute+ MP4 (e.g. an ARN Context Windows output) and RTX Super Resolution upscale it 1.5x with original audio, streamed in meta-batches so long videos fit in RAM.",
+      "title": "ARN · RTX Upscale Video · finished minute to higher resolution",
+      "description": "Utility: load a finished 1 minute+ MP4 (e.g. an ARN Context Windows output) and RTX Super Resolution upscale it 1.5x with source audio carried over (re-encoded), streamed in meta-batches so long videos fit in RAM.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -1197,9 +1199,9 @@
       "publishedAt": "2026-12-29T17:12:44Z",
       "notes": [
         "Select a finished MP4 in 1. INPUT VIDEO, press Run. Scale 1.5 preset (set 2 for bigger), quality ULTRA.",
-        "Original audio passes through; frame rate preset 24 for ARN outputs (set 48 for 48fps sources).",
+        "Source audio carried over (re-encoded); set frame_rate to your source fps (24 preset, 48 Nexus, 30 phone).",
         "Meta Batch Manager streams 240 frames at a time and auto-requeues; wait for a film to finish before queueing the next.",
-        "Needs an NVIDIA GPU and the ComfyUI Nvidia VFX nodes in the template image; untested on this fork's pod."
+        "Needs an NVIDIA GPU and the ComfyUI Nvidia VFX nodes (installed by template runtime at boot); untested on this fork's pod, incl. meta-batch audio sync."
       ],
       "difficulty": "Beginner",
       "inputs": [
@@ -1209,14 +1211,13 @@
         "Video",
         "Audio"
       ],
-      "body": "Pixel-space RTX Super Resolution for finished videos: no generation, no prompt, faces not redrawn. VHS Load Video feeds RTXVideoSuperResolution (scale by multiplier 1.5, ULTRA, strength 1 \u2014 the same node/settings as Hearmeman's RTX Finish) and Video Combine saves H.264 CRF12 with the original audio.\n\n### How it works\n1. Select the finished MP4 in 1. INPUT VIDEO.\n2. Leave scale 1.5 or set 2.\n3. Run; the Meta Batch Manager streams 240-frame chunks so a 1450-frame minute fits in RAM.",
+      "body": "Pixel-space RTX Super Resolution for finished videos: no generation, no prompt, faces not redrawn. VHS Load Video feeds RTXVideoSuperResolution (scale by multiplier 1.5, ULTRA, strength 1 — the same node/settings as Hearmeman's RTX Finish) and Video Combine saves H.264 CRF12 with the original audio.\n\n### How it works\n1. Select the finished MP4 in 1. INPUT VIDEO.\n2. Leave scale 1.5 or set 2.\n3. Run; the Meta Batch Manager streams 240-frame chunks so a 1450-frame minute fits in RAM.",
       "settings": [
         {
           "label": "GPU",
           "value": [
             "RTX PRO 6000",
-            "RTX 5090",
-            "H100"
+            "RTX 5090"
           ]
         },
         {
@@ -1225,7 +1226,7 @@
         },
         {
           "label": "Frame rate",
-          "value": "24 fps (set 48 for 48fps sources)"
+          "value": "24 fps preset (set to source fps)"
         },
         {
           "label": "Chunking",

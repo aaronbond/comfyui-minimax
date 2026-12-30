@@ -813,7 +813,7 @@
       "widgets_values_named": {
         "frame_rate": 24,
         "loop_count": 0,
-        "filename_prefix": "MiniMaxH3_R2V_motioncontext",
+        "filename_prefix": "MiniMaxH3_R2V_motionstory",
         "format": "video/h264-mp4",
         "pix_fmt": "yuv420p",
         "crf": 12,
@@ -879,7 +879,7 @@
       },
       "color": "#232",
       "bgcolor": "#353",
-      "title": "RESOLUTION \u2014 only place to change it (preset 2:3 portrait 0.7MP)"
+      "title": "RESOLUTION — only place to change it (preset 2:3 portrait 0.7MP)"
     },
     {
       "id": 154,
@@ -946,7 +946,7 @@
           ]
         }
       ],
-      "title": "Clip duration 13.5s \u2014 must match Story Frames 328",
+      "title": "Clip duration 13.5s — must match Story Frames 328",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.30.1",
@@ -1239,7 +1239,7 @@
         ""
       ],
       "widgets_values_named": {
-        "direction": "The woman from <Picture 1> appears in the scene from <Video 1>, keeping her own face and clothes. One continuous shot, handheld, natural light.",
+        "direction": "",
         "references_json": "{\"references\":[]}",
         "system_prompt": "",
         "prompt_provider": "openrouter",
@@ -1255,7 +1255,7 @@
         "max_reference_edge": 2048,
         "mmrp_block": ""
       },
-      "title": "1. REFERENCES ONLY \u2014 load here (direction + key boxes DEAD)"
+      "title": "1. REFERENCES ONLY — load here (direction + key boxes DEAD)"
     },
     {
       "id": 137,
@@ -1323,7 +1323,7 @@
         "PowerLoraLoaderHeaderWidget": {
           "type": "PowerLoraLoaderHeaderWidget"
         },
-        "\u2795 Add Lora": ""
+        "➕ Add Lora": ""
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -1352,7 +1352,7 @@
           ]
         }
       ],
-      "title": "DEAD \u2014 do not use (Story has its own key)",
+      "title": "DEAD — do not use (Story has its own key)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.32.0",
@@ -1651,7 +1651,7 @@
       },
       "color": "#223",
       "bgcolor": "#335",
-      "title": "H3 Motion Context \u2014 carry previous clip"
+      "title": "H3 Motion Context — carry previous clip"
     },
     {
       "id": 197,
@@ -1691,13 +1691,13 @@
         }
       ],
       "widgets_values": [
-        "h3_context",
+        "motion_story_60s",
         0,
         false,
         "output"
       ],
       "widgets_values_named": {
-        "latent_path": "h3_context",
+        "latent_path": "motion_story_60s",
         "clip_index": 0,
         "stock_format": false,
         "folder": "output"
@@ -1762,11 +1762,11 @@
         }
       ],
       "widgets_values": [
-        "h3_context/clip",
+        "motion_story_60s/clip",
         1
       ],
       "widgets_values_named": {
-        "filename_prefix": "h3_context/clip",
+        "filename_prefix": "motion_story_60s/clip",
         "clip_index": 1
       },
       "color": "#223",
@@ -1878,7 +1878,7 @@
       },
       "color": "#223",
       "bgcolor": "#335",
-      "title": "3. CHAIN \u2014 Run/Re-roll, Approve here (not ComfyUI Run)"
+      "title": "3. CHAIN — Run/Re-roll, Approve here (not ComfyUI Run)"
     },
     {
       "id": 201,
@@ -1899,10 +1899,10 @@
       "title": "Note: Motion Context Story chain",
       "properties": {},
       "widgets_values": [
-        "## Motion Context Story (~60s, one idea)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered, but you write\n**one story idea for the whole film** in the STORY panel below the reference\nmanager. The Story LLM plans the film and writes each clip's prompt in turn,\neach picking up where the last clip ended \u2014 no more Auto Prompt compressing\nthe whole story into clip 1. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Load references in the reference manager as usual (images / video / audio).\n   Its direction box and prompt output are **unused** in this workflow \u2014 leave\n   the direction minimal and the OpenRouter key box blank so it doesn't make a\n   wasted Auto Prompt call. Story has its own LLM settings (next step).\n2. In the STORY panel: write the whole-film idea, set **Clips** to 5, and in\n   the panel's LLM section pick **Online service \u2192 OpenRouter** and enter\n   your key/model there (separate from the reference manager's key box; the\n   model must be able to see pictures). Keep resolution fixed for the chain.\n3. References reach H3 through the reference manager, not Load Image nodes,\n   so the Story LLM may not see them. Add a **ref note** in the Story panel\n   for each reference describing it (\u201cPicture 1: the woman, blue eyes,\n   high ponytail\u2026\u201d, \u201cVideo 1: the market scene\u2026\u201d) so the written prompts\n   define them correctly. Story lists all 9 picture / 3 video / 3 audio\n   slots in its inventory \u2014 only the references you loaded and noted are\n   real; the rest are empty slots, so check clip 1's prompt doesn't cite\n   a <Picture N> you didn't load.\n4. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1\n   (Story writes its prompt first), Approve keeps it and Story writes the\n   next clip, Chain runs all 5 segments automatically. Re-roll reuses the\n   clip's prompt; a new take marks the next clip's prompt to be rewritten.\n5. To keep the final clip's ending, turn on Trim's `last_clip` before\n   approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off\n   and the ending loses 17 frames.\n6. Trimmed clips save in order (MiniMaxH3_R2V_motionstory) ready to\n   concatenate \u2014 but re-rolled rejects save too, so pick the kept take of\n   each clip before joining. Reset on the Chain node starts a new chain;\n   Clear latents deletes the old one. A new film also needs a new story\n   idea / Start over in the Story panel.\n\nSettings: context_length 22, audio_context_length 120 (voice carry),\ngeiru_drop on, Story frames preset to 328 (the panel can't read the wired\nclip length, so don't change duration without updating Story frames).\nAudio can dull down a long chain, especially with the turbo LoRA \u2014 listen\ncritically at joins."
+        "## Motion Context Story (~60s, one idea)\n\nFive chained 13.5s clips (328 frames each) ≈ 61s delivered, but you write\n**one story idea for the whole film** in the STORY panel below the reference\nmanager. The Story LLM plans the film and writes each clip's prompt in turn,\neach picking up where the last clip ended — no more Auto Prompt compressing\nthe whole story into clip 1. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Load references in the reference manager as usual (images / video / audio).\n   Its direction box and prompt output are **unused** in this workflow — leave\n   the direction minimal and the OpenRouter key box blank so it doesn't make a\n   wasted Auto Prompt call. Story has its own LLM settings (next step).\n2. In the STORY panel: write the whole-film idea, set **Clips** to 5, and in\n   the panel's LLM section pick **Online service → OpenRouter** and enter\n   your key/model there (separate from the reference manager's key box; the\n   model must be able to see pictures). Keep resolution fixed for the chain.\n3. References reach H3 through the reference manager, not Load Image nodes,\n   so the Story LLM may not see them. Add a **ref note** in the Story panel\n   for each reference describing it (“Picture 1: the woman, blue eyes,\n   high ponytail…”, “Video 1: the market scene…”) so the written prompts\n   define them correctly. Story lists all 9 picture / 3 video / 3 audio\n   slots in its inventory — only the references you loaded and noted are\n   real; the rest are empty slots, so check clip 1's prompt doesn't cite\n   a <Picture N> you didn't load.\n4. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1\n   (Story writes its prompt first), Approve keeps it and Story writes the\n   next clip, Chain runs all 5 segments automatically. Re-roll reuses the\n   clip's prompt; a new take marks the next clip's prompt to be rewritten.\n5. To keep the final clip's ending, turn on Trim's `last_clip` before\n   approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off\n   and the ending loses 17 frames.\n6. Trimmed clips save in order (MiniMaxH3_R2V_motionstory) ready to\n   concatenate — but re-rolled rejects save too, so pick the kept take of\n   each clip before joining. Reset on the Chain node starts a new chain;\n   Clear latents deletes the old one. A new film also needs a new story\n   idea / Start over in the Story panel.\n\nSettings: context_length 22, audio_context_length 120 (voice carry),\ngeiru_drop on, Story frames preset to 328 (the panel can't read the wired\nclip length, so don't change duration without updating Story frames).\nAudio can dull down a long chain, especially with the turbo LoRA — listen\ncritically at joins."
       ],
       "widgets_values_named": {
-        "text": "## Motion Context variant (~60s chain)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered. Each clip's tail latent \u2014 picture and sound \u2014 is pinned into the next clip, so motion and audio continue across joins. Works from a video reference or multiple image references in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Add references and a direction as usual. Keep resolution fixed for the whole chain.\n2. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1 (Load 0 / Save 1), Approve keeps it and queues the next, Chain runs all 5 segments automatically.\n3. For story progression, edit the direction between Approve clicks; Chain auto mode reuses one direction.\n4. To keep the final clip's ending, turn on Trim's last_clip before approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off and the ending loses 17 frames.\n5. Trimmed clips save in order (MiniMaxH3_R2V_motioncontext) ready to concatenate \u2014 but re-rolled rejects save too, so pick the kept take of each clip before joining. Each queue also re-runs the Auto Prompt call, so prompts vary slightly between clips even with an unchanged direction. Reset on the Chain node starts a new chain; Clear latents deletes the old one.\n\nSettings: context_length 22, audio_context_length 120 (voice carry), geiru_drop on. Audio can dull down a long chain, especially with the turbo LoRA \u2014 listen critically at joins."
+        "text": "## Motion Context Story (~60s, one idea)\n\nFive chained 13.5s clips (328 frames each) ≈ 61s delivered, but you write\n**one story idea for the whole film** in the STORY panel below the reference\nmanager. The Story LLM plans the film and writes each clip's prompt in turn,\neach picking up where the last clip ended — no more Auto Prompt compressing\nthe whole story into clip 1. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Load references in the reference manager as usual (images / video / audio).\n   Its direction box and prompt output are **unused** in this workflow — leave\n   the direction minimal and the OpenRouter key box blank so it doesn't make a\n   wasted Auto Prompt call. Story has its own LLM settings (next step).\n2. In the STORY panel: write the whole-film idea, set **Clips** to 5, and in\n   the panel's LLM section pick **Online service → OpenRouter** and enter\n   your key/model there (separate from the reference manager's key box; the\n   model must be able to see pictures). Keep resolution fixed for the chain.\n3. References reach H3 through the reference manager, not Load Image nodes,\n   so the Story LLM may not see them. Add a **ref note** in the Story panel\n   for each reference describing it (“Picture 1: the woman, blue eyes,\n   high ponytail…”, “Video 1: the market scene…”) so the written prompts\n   define them correctly. Story lists all 9 picture / 3 video / 3 audio\n   slots in its inventory — only the references you loaded and noted are\n   real; the rest are empty slots, so check clip 1's prompt doesn't cite\n   a <Picture N> you didn't load.\n4. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1\n   (Story writes its prompt first), Approve keeps it and Story writes the\n   next clip, Chain runs all 5 segments automatically. Re-roll reuses the\n   clip's prompt; a new take marks the next clip's prompt to be rewritten.\n5. To keep the final clip's ending, turn on Trim's `last_clip` before\n   approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off\n   and the ending loses 17 frames.\n6. Trimmed clips save in order (MiniMaxH3_R2V_motionstory) ready to\n   concatenate — but re-rolled rejects save too, so pick the kept take of\n   each clip before joining. Reset on the Chain node starts a new chain;\n   Clear latents deletes the old one. A new film also needs a new story\n   idea / Start over in the Story panel.\n\nSettings: context_length 22, audio_context_length 120 (voice carry),\ngeiru_drop on, Story frames preset to 328 (the panel can't read the wired\nclip length, so don't change duration without updating Story frames).\nAudio can dull down a long chain, especially with the turbo LoRA — listen\ncritically at joins."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -1946,14 +1946,14 @@
         }
       ],
       "widgets_values": [
-        "{\"version\":1,\"story\":{\"idea\":\"\",\"dialogue\":\"\",\"clips\":5,\"ahead\":2,\"steer\":\"\",\"steer_clip\":0,\"mode\":\"auto\",\"chain\":\"motion story 60s\",\"next_run\":\"auto\",\"think\":false,\"seed\":42,\"frames\":328,\"fps\":24,\"held\":22,\"trim\":17,\"ref_notes\":{},\"extra_refs\":[],\"song\":false,\"song_start\":0}}"
+        "{\"version\": 1, \"story\": {\"idea\": \"\", \"dialogue\": \"\", \"clips\": 5, \"ahead\": 2, \"steer\": \"\", \"steer_clip\": 0, \"mode\": \"auto\", \"chain\": \"motion_story_60s\", \"next_run\": \"auto\", \"think\": false, \"seed\": 42, \"frames\": 328, \"fps\": 24, \"held\": 22, \"trim\": 17, \"ref_notes\": {}, \"extra_refs\": [], \"song\": false, \"song_start\": 0}}"
       ],
       "widgets_values_named": {
-        "story_ui": "{\"version\":1,\"story\":{\"idea\":\"\",\"dialogue\":\"\",\"clips\":5,\"ahead\":2,\"steer\":\"\",\"steer_clip\":0,\"mode\":\"auto\",\"chain\":\"motion story 60s\",\"next_run\":\"auto\",\"think\":false,\"seed\":42,\"frames\":328,\"fps\":24,\"held\":22,\"trim\":17,\"ref_notes\":{},\"extra_refs\":[],\"song\":false,\"song_start\":0}}"
+        "story_ui": "{\"version\": 1, \"story\": {\"idea\": \"\", \"dialogue\": \"\", \"clips\": 5, \"ahead\": 2, \"steer\": \"\", \"steer_clip\": 0, \"mode\": \"auto\", \"chain\": \"motion_story_60s\", \"next_run\": \"auto\", \"think\": false, \"seed\": 42, \"frames\": 328, \"fps\": 24, \"held\": 22, \"trim\": 17, \"ref_notes\": {}, \"extra_refs\": [], \"song\": false, \"song_start\": 0}}"
       },
       "color": "#223",
       "bgcolor": "#335",
-      "title": "2. STORY \u2014 idea + ref notes + LLM here"
+      "title": "2. STORY — idea + ref notes + LLM here"
     },
     {
       "id": 203,
@@ -1974,10 +1974,10 @@
       "title": "START HERE",
       "properties": {},
       "widgets_values": [
-        "# START HERE \u2014 ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow \u2014 leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = \u2026, Video 1 = \u2026, Audio 1 = \u2026; include accent/voice description), set LLM to Online service \u2192 OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 \u2192 Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s\u2192328, 10s\u2192243, 15s\u2192362).\n- Resolution: only the ResolutionSelector node counts (preset 2:3 portrait 0.7 MP; 16:9 + ~1.0 MP for 1344x768). Keep it fixed for the whole chain.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n"
+        "# START HERE — ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow — leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = …, Video 1 = …, Audio 1 = …; include accent/voice description), set LLM to Online service → OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 → Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s→328, 10s→243, 15s→362).\n- Resolution: only the ResolutionSelector node counts (preset 2:3 portrait 0.7 MP; 16:9 + ~1.0 MP for 1344x768). Keep it fixed for the whole chain.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n\n\n**Phantom references:** Story's inventory lists all 9 picture / 3 video / 3 audio slots — only references you loaded AND noted are real. Check clip 1's prompt doesn't cite a <Picture N>/<Video N>/<Audio N> you didn't load. Audio numbering: if a video reference carries sound it may take <Audio 1>, making a standalone voice <Audio 2> — verify tags in clip 1's prompt.\n\n**Dead boxes (also):** Power LoRA Loader CLIP output is unlinked (LoRAs there affect model only); ReferencePack prompt/debug outputs unlinked; Story held/trim are read from the graph. Chain latents live in output/motion_story_60s (distinct from pack defaults); Clear latents deletes that folder."
       ],
       "widgets_values_named": {
-        "text": "# START HERE \u2014 ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow \u2014 leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = \u2026, Video 1 = \u2026, Audio 1 = \u2026; include accent/voice description), set LLM to Online service \u2192 OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 \u2192 Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s\u2192328, 10s\u2192243, 15s\u2192362).\n- Resolution: only the ResolutionSelector node counts (preset 2:3 portrait 0.7 MP; 16:9 + ~1.0 MP for 1344x768). Keep it fixed for the whole chain.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n"
+        "text": "# START HERE — ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow — leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = …, Video 1 = …, Audio 1 = …; include accent/voice description), set LLM to Online service → OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 → Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s→328, 10s→243, 15s→362).\n- Resolution: only the ResolutionSelector node counts (preset 2:3 portrait 0.7 MP; 16:9 + ~1.0 MP for 1344x768). Keep it fixed for the whole chain.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n\n\n**Phantom references:** Story's inventory lists all 9 picture / 3 video / 3 audio slots — only references you loaded AND noted are real. Check clip 1's prompt doesn't cite a <Picture N>/<Video N>/<Audio N> you didn't load. Audio numbering: if a video reference carries sound it may take <Audio 1>, making a standalone voice <Audio 2> — verify tags in clip 1's prompt.\n\n**Dead boxes (also):** Power LoRA Loader CLIP output is unlinked (LoRAs there affect model only); ReferencePack prompt/debug outputs unlinked; Story held/trim are read from the graph. Chain latents live in output/motion_story_60s (distinct from pack defaults); Clear latents deletes that folder."
       },
       "color": "#1a3a2a",
       "bgcolor": "#0d2417"

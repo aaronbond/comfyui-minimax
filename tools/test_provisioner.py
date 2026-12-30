@@ -106,10 +106,6 @@ NVIDIA_VFX_NODE = (
     "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes.git|"
     "38d790ded00650681fa3645362efe28c8560cf40"
 )
-MOTION_CONTEXT_NODE = (
-    "https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context.git|"
-    "e75ffd3981c1df05fc257a338e6011343b65913b"
-)
 SOURCE_WORKFLOW_DEFAULTS = {
     "MiniMax - I2V - Auto Prompt.json":
         (FL2VA_INT8, PIKA_FL2VA, 1, True),
@@ -324,6 +320,17 @@ def assert_source_workflows(registry: dict) -> None:
         doc = load_json(workflow_file, "workflow")
         label = workflow_file.relative_to(workflow_root).as_posix()
         assert_graph_integrity(doc, label, root=True)
+        if label.startswith("ARN"):
+            for node in doc.get("nodes") or []:
+                vals = node.get("widgets_values")
+                named = node.get("widgets_values_named")
+                if isinstance(vals, dict) and isinstance(named, dict):
+                    assert named == vals, f"{label}: {node['type']} named widget drift"
+                elif (isinstance(vals, list) and isinstance(named, dict)
+                      and len(named) == len(vals)
+                      and not node["type"].startswith("Power Lora")):
+                    assert list(named.values()) == vals, (
+                        f"{label}: {node['type']} named widget drift")
         for subgraph in doc.get("definitions", {}).get("subgraphs", []):
             assert_graph_integrity(
                 subgraph,
@@ -482,8 +489,8 @@ def assert_source_workflows(registry: dict) -> None:
                 "your_input_image.png", "image"
             ], f"{name}: stale local image default remains"
 
-    print("✅ all fifteen workflow graphs have internally consistent links")
-    print("✅ ten video workflows draft with Pika, Euler/Simple, 8 steps, shift 12/3")
+    print("✅ all workflow graphs have internally consistent links")
+    print("✅ video workflows draft with Pika, Euler/Simple, 8 steps, shift 12/3")
     print("✅ five upscaling workflows use the IC Upscale and RTX Finish chain")
 
 

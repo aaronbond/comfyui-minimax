@@ -39,7 +39,7 @@ It comes with eighteen MiniMax H3 workflows. These are the standard ones:
 
 - ARN - RTX Upscale Video: utility for finished videos — load a
   minute-plus MP4, RTX Super Resolution 1.5x (scale widget, ULTRA),
-  original audio, meta-batched in 240-frame chunks so long videos fit
+  source audio carried over (re-encoded), meta-batched in 240-frame chunks so long videos fit
   in RAM. Wait for one film to finish before queueing the next.
 
 The MiniMax H3/Upscaling folder adds five upscaling variants

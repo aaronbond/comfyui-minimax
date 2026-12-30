@@ -1,8 +1,8 @@
 {
   "id": "c7ba1b6b-ea63-460d-85fc-84dd9a08b903",
   "revision": 0,
-  "last_node_id": 262,
-  "last_link_id": 679,
+  "last_node_id": 263,
+  "last_link_id": 680,
   "nodes": [
     {
       "id": 121,
@@ -913,7 +913,7 @@
       },
       "color": "#232",
       "bgcolor": "#353",
-      "title": "RESOLUTION \u2014 only place to change it"
+      "title": "RESOLUTION — only place to change it"
     },
     {
       "id": 154,
@@ -952,7 +952,7 @@
       ],
       "widgets_values_named": {
         "noise_seed": 703673408085144,
-        "control_after_generate": "fixed"
+        "control_after_generate": "randomize"
       }
     },
     {
@@ -980,7 +980,7 @@
           ]
         }
       ],
-      "title": "3. DURATION \u2014 60s preset, only length setting",
+      "title": "4. DURATION — 60s preset, only length setting",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.30.1",
@@ -1406,7 +1406,7 @@
         "max_reference_edge": 2048,
         "mmrp_block": ""
       },
-      "title": "1. REFERENCES + DIRECTION \u2014 load refs, write direction here"
+      "title": "1. REFERENCES + DIRECTION — load refs, write direction here"
     },
     {
       "id": 137,
@@ -1474,7 +1474,7 @@
         "PowerLoraLoaderHeaderWidget": {
           "type": "PowerLoraLoaderHeaderWidget"
         },
-        "\u2795 Add Lora": ""
+        "➕ Add Lora": ""
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -1504,7 +1504,7 @@
           ]
         }
       ],
-      "title": "2. OpenRouter API Key \u2014 paste here (or LLM_KEY env)",
+      "title": "3. OpenRouter API Key — paste here (or LLM_KEY env)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.32.0",
@@ -1819,7 +1819,7 @@
           ]
         }
       ],
-      "title": "Context Windows 362/56 \u2014 split conds ON (bands)",
+      "title": "Context Windows 362/56 — split conds ON (bands)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.48.0",
@@ -1839,7 +1839,7 @@
         "context_overlap": 56,
         "fuse_method": "pyramid",
         "freenoise": true,
-        "split_conds_to_windows": false,
+        "split_conds_to_windows": true,
         "sequential_steps": 0,
         "carry_frames": 5
       },
@@ -1865,10 +1865,10 @@
       "title": "Note: Context Windows 60s",
       "properties": {},
       "widgets_values": [
-        "## Context Windows variant (60s preset)\n\nPatched from MiniMax - R2V - Auto Prompt: MiniMaxH3ContextWindows (362/56, pyramid, freenoise on, split_conds_to_windows ON with 5 auto-split prompt bands (see PROMPT BANDS group; toggle OFF for single prompt, writer does not run)) sits between MiniMaxH3SigmaShift and BasicGuider. BasicScheduler still feeds directly from SigmaShift. Duration is preset to 60s = 1450 frames, sampled as 5 overlapping 15s windows; references condition every window. Works from a video reference (with its audio) or multiple image references \u2014 add them in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n- Shorter/longer takes: change Float (duration). ~149s max (3600-frame node cap). Time scales with window count. Band writers hardcode a 60s arc \u2014 at very different durations toggle PROMPT BANDS OFF.\n- Write one continuous scene; timed cut lists will not line up across windows. Expect some drift over a full minute.\n- Live preview is capped at 124 frames so the preview decoder does not try to decode the whole take.\n- If seams ghost on fast motion, raise context_overlap (56 -> 73) before changing context_length.\n- Upscale 1.5x face-safe group after the sampler (UltimateUpscale, refine 3 steps / denoise 0.25, same refs+prompt re-anchoring identity, audio decoded from the original latent) is OFF by default (group bypassed, native resolution). Select the group and Ctrl+B to enable."
+        "## Context Windows variant (60s preset)\n\nPatched from MiniMax - R2V - Auto Prompt: MiniMaxH3ContextWindows (362/56, pyramid, freenoise on, split_conds_to_windows ON with 5 auto-split prompt bands (see PROMPT BANDS group; toggle OFF for single prompt, writer does not run)) sits between MiniMaxH3SigmaShift and BasicGuider. BasicScheduler still feeds directly from SigmaShift. Duration is preset to 60s = 1450 frames, sampled as 5 overlapping 15s windows; references condition every window. Works from a video reference (with its audio) or multiple image references — add them in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n- Shorter/longer takes: change Float (duration). ~149s max (3600-frame node cap). Time scales with window count. Band writers hardcode a 60s arc — at very different durations toggle PROMPT BANDS OFF.\n- Write one continuous scene; timed cut lists will not line up across windows. Expect some drift over a full minute.\n- Live preview is capped at 124 frames so the preview decoder does not try to decode the whole take.\n- If seams ghost on fast motion, raise context_overlap (56 -> 73) before changing context_length.\n- Upscale 1.5x face-safe group after the sampler (UltimateUpscale, refine 3 steps / denoise 0.25, same refs+prompt re-anchoring identity, audio decoded from the original latent) is OFF by default (group bypassed, native resolution). Select the group and Ctrl+B to enable."
       ],
       "widgets_values_named": {
-        "text": "## Context Windows variant (60s preset)\n\nPatched from MiniMax - R2V - Auto Prompt: MiniMaxH3ContextWindows (362/56, pyramid, freenoise on, split_conds_to_windows off) sits between MiniMaxH3SigmaShift and BasicGuider. BasicScheduler still feeds directly from SigmaShift. Duration is preset to 60s = 1450 frames, sampled as 5 overlapping 15s windows; references condition every window. Works from a video reference (with its audio) or multiple image references \u2014 add them in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n- Shorter/longer takes: change Float (duration). ~149s max (3600-frame node cap). Time scales with window count.\n- Write one continuous scene; timed cut lists will not line up across windows. Expect some drift over a full minute.\n- Live preview is capped at 124 frames so the preview decoder does not try to decode the whole take.\n- If seams ghost on fast motion, raise context_overlap (56 -> 73) before changing context_length."
+        "text": "## Context Windows variant (60s preset)\n\nPatched from MiniMax - R2V - Auto Prompt: MiniMaxH3ContextWindows (362/56, pyramid, freenoise on, split_conds_to_windows ON with 5 auto-split prompt bands (see PROMPT BANDS group; toggle OFF for single prompt, writer does not run)) sits between MiniMaxH3SigmaShift and BasicGuider. BasicScheduler still feeds directly from SigmaShift. Duration is preset to 60s = 1450 frames, sampled as 5 overlapping 15s windows; references condition every window. Works from a video reference (with its audio) or multiple image references — add them in the reference manager. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n- Shorter/longer takes: change Float (duration). ~149s max (3600-frame node cap). Time scales with window count. Band writers hardcode a 60s arc — at very different durations toggle PROMPT BANDS OFF.\n- Write one continuous scene; timed cut lists will not line up across windows. Expect some drift over a full minute.\n- Live preview is capped at 124 frames so the preview decoder does not try to decode the whole take.\n- If seams ghost on fast motion, raise context_overlap (56 -> 73) before changing context_length.\n- Upscale 1.5x face-safe group after the sampler (UltimateUpscale, refine 3 steps / denoise 0.25, same refs+prompt re-anchoring identity, audio decoded from the original latent) is OFF by default (group bypassed, native resolution). Select the group and Ctrl+B to enable."
       },
       "color": "#222",
       "bgcolor": "#000"
@@ -1892,10 +1892,10 @@
       "title": "START HERE",
       "properties": {},
       "widgets_values": [
-        "# START HERE \u2014 ARN Context Windows 60s\n\n**Load refs, type direction, Run. Change refs/direction, Run again. That's it** \u2014 defaults need zero manual steps per film: PROMPT BANDS on, one auto writer call, override box empty = auto, upscale off, seed randomizes. Each queued run snapshots its own refs/direction/settings and regenerates its prompts, so queue a few and walk away.\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in \u2014 Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five 0-12/12-24/24-36/36-48/48-60s band prompts in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place \u2014 the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s. **Bands are written for a 60s arc** \u2014 at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references \u2014 7 if you enable upscale. With a video reference that is expensive \u2014 for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs \u2014 typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery \u2014 do not type there. (To override a band manually, disconnect its fallback-switch output into BAND CONDITIONING and paste into that node's prompt widget.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration, resolution and the bands toggle each have one source node above.\n\n**Upscale:** OFF by default \u2014 renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like \u2014 a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) \u2014 give it a minute; if it hangs, Cancel the queue, check the OpenRouter key/credits/model, then requeue or toggle PROMPT BANDS OFF to render single-prompt. A missing/empty band section automatically falls back to the full-film prompt for that band.\n"
+        "# START HERE — ARN Context Windows 60s\n\n**Load refs, type direction, Run. Change refs/direction, Run again. That's it** — defaults need zero manual steps per film: PROMPT BANDS on, one extra auto writer call, override box empty = auto, upscale off, seed randomizes. Each queued run snapshots its own refs/direction/settings and regenerates its prompts, so queue a few and walk away.\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in — Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five 0-12/12-24/24-36/36-48/48-60s band prompts in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place — the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting — everything else derives from it. Max ~149s. **Bands are written for a 60s arc** — at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock — Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. **Warning:** a filled BAND PROMPTS OVERRIDE persists across queued films and would reuse the old band prompts against new refs — clear it (completely empty) before queueing a different film. The override only applies with PROMPT BANDS ON. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references — 7 if you enable upscale. With a video reference that is expensive — for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs — typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery — do not type there. (Prefer the override box below for edits; disconnecting a fallback switch to type a band manually makes that BAND n display stop showing the effective prompt.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is upstream's 2:3 portrait at 0.7 MP — for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** duration, resolution and the bands toggle each have one source node above. One pair to keep in sync manually: the OpenRouter **model** appears in the reference manager AND the STORY BAND WRITER node — change both (the API key is single-sourced).\n\n**Upscale:** OFF by default — renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like — a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box completely (whitespace counts as empty) to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) — give it up to two minutes (120s timeout); if it hangs, Cancel the queue, check the OpenRouter key/credits/model, then requeue or toggle PROMPT BANDS OFF to render single-prompt. A missing/empty band section automatically falls back to the full-film prompt for that band.\n"
       ],
       "widgets_values_named": {
-        "text": "# START HERE \u2014 ARN Context Windows 60s\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write ONE continuous scene direction there. This is the only prompt box you type in.\n2. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n3. **DURATION** node: preset **60s**. This is the ONLY length setting \u2014 everything else derives from it. Max ~149s.\n4. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock \u2014 Run, change refs/direction, Run again. Each queued run snapshots its settings. This is the queue workhorse for many films.\n\n**Dead / do-not-touch boxes:**\n- The prompt/width/height/length widgets on the MiniMaxH3ReferenceToVideo node are wired inputs \u2014 typing there does nothing.\n- \"Generated Prompt\" is read-only display of what Auto Prompt wrote.\n- Resolution: only the ResolutionSelector node counts (wired to both places). Preset is upstream's 2:3 portrait at 0.7 MP \u2014 for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** none left \u2014 duration and resolution each have one source node above.\n"
+        "text": "# START HERE — ARN Context Windows 60s\n\n**Load refs, type direction, Run. Change refs/direction, Run again. That's it** — defaults need zero manual steps per film: PROMPT BANDS on, one extra auto writer call, override box empty = auto, upscale off, seed randomizes. Each queued run snapshots its own refs/direction/settings and regenerates its prompts, so queue a few and walk away.\n\n**Inputs, in order:**\n1. **REFERENCES + DIRECTION** (big reference manager node): load image/video/audio refs, write the whole minute's arc there (beginning to end, one continuous shot). This is the only prompt box you type in — Auto Prompt writes the full-film prompt, then ONE STORY BAND WRITER call writes all five 0-12/12-24/24-36/36-48/48-60s band prompts in a single response separated by ===BAND n=== split points, and the workflow splits them in-graph. The full delimited text appears in ONE place — the BAND PROMPTS display in the PROMPT BANDS group. Each BAND n PROMPT display shows the effective prompt that band actually used (read-only, fills after Run).\n2. **PROMPT BANDS ON/OFF** toggle (above the conditioning switch near BasicGuider): ON = auto-split bands. OFF = old single-prompt behaviour and the band writer truly does not run (displays show an OFF message instead).\n3. **OPENROUTER KEY** node: paste key once (or set `LLM_KEY` env on the template and leave blank).\n4. **DURATION** node: preset **60s**. This is the ONLY length setting — everything else derives from it. Max ~149s. **Bands are written for a 60s arc** — at very different durations switch bands OFF (see band note).\n5. Press ComfyUI **Run** once. Output appears in the video node at right.\n\n**Batch queueing:** this workflow queues like stock — Run, change refs/direction, Run again. Each queued run snapshots its settings, including the bands toggle and upscale bypass. **Warning:** a filled BAND PROMPTS OVERRIDE persists across queued films and would reuse the old band prompts against new refs — clear it (completely empty) before queueing a different film. The override only applies with PROMPT BANDS ON. This is the queue workhorse for many films.\n\n**Cost warning:** bands ON runs **6 ReferenceToVideo conditioning encodes** per queue by default (main + 5 bands; upscale is OFF), each re-encoding your references — 7 if you enable upscale. With a video reference that is expensive — for video refs consider bands OFF for queueing, then enable for finals. Image/voice refs are much cheaper.\n\n**Dead / do-not-touch boxes:**\n- Prompt/width/height/length widgets on ALL ReferenceToVideo nodes (main, 5 band conditioning, upscale conditioning) are wired inputs — typing there does nothing.\n- STORY BAND WRITER model/system-prompt widgets, BAND n SPLIT/TRIM nodes, band fallback/display-gate switches, and the OFF-text node are machinery — do not type there. (Prefer the override box below for edits; disconnecting a fallback switch to type a band manually makes that BAND n display stop showing the effective prompt.)\n- \"Generated Prompt\" and BAND n PROMPT are read-only displays.\n- Resolution: only the ResolutionSelector node counts; it is wired into all 7 ReferenceToVideo nodes (upscale via its 1.5x derivation). Preset is upstream's 2:3 portrait at 0.7 MP — for 1344x768 landscape set aspect 16:9 and ~1.0 MP there, nowhere else.\n\n**Duplicates that must agree:** duration, resolution and the bands toggle each have one source node above. One pair to keep in sync manually: the OpenRouter **model** appears in the reference manager AND the STORY BAND WRITER node — change both (the API key is single-sourced).\n\n**Upscale:** OFF by default — renders save at native resolution for fast batch queueing. To enable the 1.5x latent upscale + face-safe refine, select the upscale group (at right) and press Ctrl+B to un-bypass it; Ctrl+B again to turn it back off. Bypass state snapshots per queued run. Audio is untouched either way. See the upscale note in the group for denoise tradeoffs.\n\n**Editing band prompts:** the BAND PROMPTS display is read-only (ComfyUI cannot auto-fill an editable box during a run). To edit, copy its text into the BAND PROMPTS EDITABLE OVERRIDE box beside it and change what you like — a filled override wins, the writer call is skipped entirely, and the splitter parses your edited text. Clear the override box completely (whitespace counts as empty) to go back to auto. Per-band displays below show each band's effective prompt.\n\n**If the band writer seems stuck:** it is ONE OpenRouter call now (not five) — give it up to two minutes (120s timeout); if it hangs, Cancel the queue, check the OpenRouter key/credits/model, then requeue or toggle PROMPT BANDS OFF to render single-prompt. A missing/empty band section automatically falls back to the full-film prompt for that band.\n"
       },
       "color": "#1a3a2a",
       "bgcolor": "#0d2417"
@@ -1953,7 +1953,10 @@
       "title": "Upscale width = 1.5x (auto)",
       "widgets_values": [
         "round(a * 1.5 / 32) * 32"
-      ]
+      ],
+      "widgets_values_named": {
+        "expression": "round(a * 1.5 / 32) * 32"
+      }
     },
     {
       "id": 200,
@@ -2008,7 +2011,10 @@
       "title": "Upscale height = 1.5x (auto)",
       "widgets_values": [
         "round(a * 1.5 / 32) * 32"
-      ]
+      ],
+      "widgets_values_named": {
+        "expression": "round(a * 1.5 / 32) * 32"
+      }
     },
     {
       "id": 201,
@@ -2048,7 +2054,7 @@
       "properties": {
         "Node name for S&R": "MMH3LatentUpscaleWithModelParams"
       },
-      "title": "UPSCALE MODEL \u2014 1.5x latent (face-safe)",
+      "title": "UPSCALE MODEL — 1.5x latent (face-safe)",
       "widgets_values": [
         "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
         2016,
@@ -2396,7 +2402,7 @@
         "length": 124,
         "ref_image_size": "max"
       },
-      "title": "UPSCALE CONDITIONING \u2014 same refs+prompt, do not type here"
+      "title": "UPSCALE CONDITIONING — same refs+prompt, do not type here"
     },
     {
       "id": 205,
@@ -2431,12 +2437,17 @@
       "properties": {
         "Node name for S&R": "BasicScheduler"
       },
-      "title": "REFINE \u2014 face-safe: 3 steps, denoise 0.25",
+      "title": "REFINE — face-safe: 3 steps, denoise 0.25",
       "widgets_values": [
         "simple",
         3,
         0.25
-      ]
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 3,
+        "denoise": 0.25
+      }
     },
     {
       "id": 206,
@@ -2468,7 +2479,10 @@
       "title": "Refine sampler",
       "widgets_values": [
         "euler"
-      ]
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
     },
     {
       "id": 207,
@@ -2501,7 +2515,11 @@
       "widgets_values": [
         123456789,
         "randomize"
-      ]
+      ],
+      "widgets_values_named": {
+        "noise_seed": 123456789,
+        "control_after_generate": "randomize"
+      }
     },
     {
       "id": 208,
@@ -2601,7 +2619,7 @@
       "properties": {
         "Node name for S&R": "MMH3UltimateUpscale"
       },
-      "title": "ULTIMATE UPSCALE 1.5x \u2014 OFF by default, un-bypass group to enable",
+      "title": "ULTIMATE UPSCALE 1.5x — OFF by default, un-bypass group to enable",
       "widgets_values": [
         1.0
       ]
@@ -2619,7 +2637,7 @@
       ],
       "flags": {},
       "order": 37,
-      "mode": 0,
+      "mode": 4,
       "inputs": [],
       "outputs": [],
       "properties": {
@@ -2627,8 +2645,11 @@
       },
       "title": "Note: Upscale 1.5x face-safe",
       "widgets_values": [
-        "## UPSCALE 1.5x (face-safe) \u2014 OFF by default (group bypassed)\n\nAfter sampling, the latent is upscaled 1.5x in latent space (1344x768 -> 2016x1152 at the landscape preset; size auto-derives from the ResolutionSelector, snapped to 32) and refine re-sampled in temporal chunks (136/17, anchor 0.999) and 2x3 spatial tiles, so VRAM stays bounded on a full minute.\n\n**Facial consistency choices:** refine is only **3 steps at denoise 0.25** (gentler than Nexus refine 63/4, which redraws more) and the refine conditioning re-uses your **same references + generated prompt** at the upscaled size, re-anchoring identity. Lower denoise (0.15-0.2) = safer faces, softer detail; higher (0.35+) = sharper, faces may shift.\n\n**Audio is exact:** sound decodes from the original sampled latent, never re-sampled by the upscale.\n\n**Enabling:** select this whole group and press Ctrl+B to un-bypass \u2014 renders then save at 1.5x. Ctrl+B again returns to native-resolution fast queueing. Upscale adds a second sampling pass over every chunk/tile, so expect it to roughly double-or-more the per-film time. Pattern: queue native by default, enable upscale for keepers/finals.\n\n48fps is not in this graph (fps setting lives on the video node; coupling it to a bypass would silently slow-mo). Use ARN Nexus for 48fps."
-      ]
+        "## UPSCALE 1.5x (face-safe) — OFF by default (group bypassed)\n\nAfter sampling, the latent is upscaled 1.5x in latent space (1344x768 -> 2016x1152 at the landscape preset; size auto-derives from the ResolutionSelector, snapped to 32) and refine re-sampled in temporal chunks (136/17, anchor 0.999) and 2x3 spatial tiles, so VRAM stays bounded on a full minute.\n\n**Facial consistency choices:** refine is only **3 steps at denoise 0.25** (gentler than Nexus refine 63/4, which redraws more) and the refine conditioning re-uses your **same references + generated prompt** at the upscaled size, re-anchoring identity. Lower denoise (0.15-0.2) = safer faces, softer detail; higher (0.35+) = sharper, faces may shift.\n\n**Audio is exact:** sound decodes from the original sampled latent, never re-sampled by the upscale.\n\n**Enabling:** select this whole group and press Ctrl+B to un-bypass — renders then save at 1.5x. Ctrl+B again returns to native-resolution fast queueing. Upscale adds a second sampling pass over every chunk/tile, so expect it to roughly double-or-more the per-film time. Pattern: queue native by default, enable upscale for keepers/finals.\n\n48fps is not in this graph (fps setting lives on the video node; coupling it to a bypass would silently slow-mo). Use ARN Nexus for 48fps."
+      ],
+      "widgets_values_named": {
+        "text": "## UPSCALE 1.5x (face-safe) — OFF by default (group bypassed)\n\nAfter sampling, the latent is upscaled 1.5x in latent space (1344x768 -> 2016x1152 at the landscape preset; size auto-derives from the ResolutionSelector, snapped to 32) and refine re-sampled in temporal chunks (136/17, anchor 0.999) and 2x3 spatial tiles, so VRAM stays bounded on a full minute.\n\n**Facial consistency choices:** refine is only **3 steps at denoise 0.25** (gentler than Nexus refine 63/4, which redraws more) and the refine conditioning re-uses your **same references + generated prompt** at the upscaled size, re-anchoring identity. Lower denoise (0.15-0.2) = safer faces, softer detail; higher (0.35+) = sharper, faces may shift.\n\n**Audio is exact:** sound decodes from the original sampled latent, never re-sampled by the upscale.\n\n**Enabling:** select this whole group and press Ctrl+B to un-bypass — renders then save at 1.5x. Ctrl+B again returns to native-resolution fast queueing. Upscale adds a second sampling pass over every chunk/tile, so expect it to roughly double-or-more the per-film time. Pattern: queue native by default, enable upscale for keepers/finals.\n\n48fps is not in this graph (fps setting lives on the video node; coupling it to a bypass would silently slow-mo). Use ARN Nexus for 48fps."
+      }
     },
     {
       "id": 210,
@@ -2706,31 +2727,31 @@
       },
       "widgets_values": [
         "google/gemini-3-flash-preview",
-        "auto",
+        "none",
         120,
-        0.7,
+        0.3,
         8192,
         "text",
         false,
         true,
-        "You split a MiniMax H3 reference-to-video prompt into five time bands for context-window sampling. The user message is the full-film prompt for a 60-second take, already written in H3 format with reference tags like <Picture 1>, <Video 1>, <Audio 1> and subject definitions.\n\nWrite the WHOLE story as five complete, standalone H3 band prompts in ONE response, separated by delimiter lines exactly like this, each delimiter on its own line:\n\n===BAND 1===\n(band 1 prompt: 0-12s, the opening)\n===BAND 2===\n(band 2 prompt: 12-24s, the development)\n===BAND 3===\n(band 3 prompt: 24-36s, the middle)\n===BAND 4===\n(band 4 prompt: 36-48s, the turn)\n===BAND 5===\n(band 5 prompt: 48-60s, the ending)\n\nRules:\n- Output ONLY the five delimiter lines and the five band prompts. No preamble, no commentary, no markdown fences, nothing before ===BAND 1=== or after band 5.\n- Each band prompt is complete and standalone, in the same format and field structure as the input (keep subject_definitions / summary / retention_analysis / detailed_description / overall_soundscape / non_diegetic_music fields if present in every band).\n- Preserve every reference tag (<Picture N>, <Video N>, <Audio N>, <Subject N>) and subject definition EXACTLY as in the input in every band; never invent new reference numbers.\n- You can see all five bands, so plan the arc as a whole: each band describes only what happens in its time range, as one continuous shot continuing seamlessly from the previous band and leading into the next. Do not restart the scene, do not repeat beats from other bands, do not summarise the whole film in any band.\n- Keep characters, wardrobe, location, lighting, camera style and voice/accent identity identical across bands. Dialogue only in the band it belongs to; keep speaker identity and accent phrasing outside <d> tags as in the input.\n- overall_soundscape and non_diegetic_music: only the sounds/music of that band, consistent with the input and neighbouring bands.",
+        "You split a MiniMax H3 reference-to-video prompt into five time bands for context-window sampling. The user message is the full-film prompt for a 60-second take, already written in H3 format with reference tags like <Picture 1>, <Video 1>, <Audio 1> and subject definitions.\n\nWrite the WHOLE story as five complete, standalone H3 band prompts in ONE response, separated by delimiter lines exactly like this, each delimiter on its own line:\n\n===BAND 1===\n(band 1 prompt: 0-12s, the opening)\n===BAND 2===\n(band 2 prompt: 12-24s, the development)\n===BAND 3===\n(band 3 prompt: 24-36s, the middle)\n===BAND 4===\n(band 4 prompt: 36-48s, the turn)\n===BAND 5===\n(band 5 prompt: 48-60s, the ending)\n\nRules:\n- Output ONLY the five delimiter lines and the five band prompts. No preamble, no commentary, no markdown fences, nothing before ===BAND 1=== or after band 5.\n- Each band prompt is complete and standalone, in the same format and field structure as the input (keep subject_definitions / summary / retention_analysis / detailed_description / overall_soundscape / non_diegetic_music fields if present in every band).\n- Preserve every reference tag (<Picture N>, <Video N>, <Audio N>, <Subject N>) and subject definition EXACTLY as in the input in every band; never invent new reference numbers.\n- You can see all five bands, so plan the arc as a whole: each band describes only what happens in its time range, as one continuous shot continuing seamlessly from the previous band and leading into the next. Do not restart the scene, do not repeat beats from other bands, do not summarise the whole film in any band.\n- Keep characters, wardrobe, location, lighting, camera style and voice/accent identity identical across bands. Dialogue only in the band it belongs to; keep speaker identity and accent phrasing outside <d> tags as in the input.\n- overall_soundscape and non_diegetic_music: only the sounds/music of that band, consistent with the input and neighbouring bands.\n- Never emit a delimiter-like line inside a band; delimiters appear exactly five times, each on its own line with nothing after it on that line.",
         "",
         ""
       ],
       "widgets_values_named": {
         "model": "google/gemini-3-flash-preview",
-        "reasoning_effort": "auto",
+        "reasoning_effort": "none",
         "timeout_seconds": 120,
-        "temperature": 0.7,
-        "max_tokens": 2048,
+        "temperature": 0.3,
+        "max_tokens": 8192,
         "response_format": "text",
         "zdr": false,
         "regenerate": true,
-        "system_prompt": "You split a MiniMax H3 reference-to-video prompt into time bands for context-window sampling. The user message is the full-film prompt for a 60-second take, already written in H3 format with reference tags like <Picture 1>, <Video 1>, <Audio 1> and subject definitions.\n\nWrite ONLY band 1 of 5, covering roughly 0-12s (the opening of the take). Output a complete, standalone H3 prompt for that band in the same format and field structure as the input (keep subject_definitions / summary / retention_analysis / detailed_description / overall_soundscape / non_diegetic_music fields if present).\n\nRules:\n- Preserve every reference tag (<Picture N>, <Video N>, <Audio N>, <Subject N>) and subject definition EXACTLY as in the input; never invent new reference numbers.\n- Describe only what happens in your time band, as one continuous shot continuing seamlessly from the previous band and leading into the next. Do not restart the scene, do not repeat beats from other bands, do not summarise the whole film.\n- Keep characters, wardrobe, location, lighting, camera style and voice/accent identity identical to the input. Dialogue only if it belongs in this band; keep speaker identity and accent phrasing outside <d> tags as in the input.\n- overall_soundscape and non_diegetic_music: only the sounds/music of this band, consistent with the input.\n- Output only the band prompt, no preamble, no band label, no markdown fences.",
+        "system_prompt": "You split a MiniMax H3 reference-to-video prompt into five time bands for context-window sampling. The user message is the full-film prompt for a 60-second take, already written in H3 format with reference tags like <Picture 1>, <Video 1>, <Audio 1> and subject definitions.\n\nWrite the WHOLE story as five complete, standalone H3 band prompts in ONE response, separated by delimiter lines exactly like this, each delimiter on its own line:\n\n===BAND 1===\n(band 1 prompt: 0-12s, the opening)\n===BAND 2===\n(band 2 prompt: 12-24s, the development)\n===BAND 3===\n(band 3 prompt: 24-36s, the middle)\n===BAND 4===\n(band 4 prompt: 36-48s, the turn)\n===BAND 5===\n(band 5 prompt: 48-60s, the ending)\n\nRules:\n- Output ONLY the five delimiter lines and the five band prompts. No preamble, no commentary, no markdown fences, nothing before ===BAND 1=== or after band 5.\n- Each band prompt is complete and standalone, in the same format and field structure as the input (keep subject_definitions / summary / retention_analysis / detailed_description / overall_soundscape / non_diegetic_music fields if present in every band).\n- Preserve every reference tag (<Picture N>, <Video N>, <Audio N>, <Subject N>) and subject definition EXACTLY as in the input in every band; never invent new reference numbers.\n- You can see all five bands, so plan the arc as a whole: each band describes only what happens in its time range, as one continuous shot continuing seamlessly from the previous band and leading into the next. Do not restart the scene, do not repeat beats from other bands, do not summarise the whole film in any band.\n- Keep characters, wardrobe, location, lighting, camera style and voice/accent identity identical across bands. Dialogue only in the band it belongs to; keep speaker identity and accent phrasing outside <d> tags as in the input.\n- overall_soundscape and non_diegetic_music: only the sounds/music of that band, consistent with the input and neighbouring bands.\n- Never emit a delimiter-like line inside a band; delimiters appear exactly five times, each on its own line with nothing after it on that line.",
         "user_prompt": "",
         "api_key": ""
       },
-      "title": "STORY BAND WRITER \u2014 ONE OpenRouter call (skipped if override box filled), do not type here"
+      "title": "STORY BAND WRITER — ONE OpenRouter call (skipped if override box filled), do not type here"
     },
     {
       "id": 211,
@@ -2760,7 +2781,10 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 1 PROMPT (0-12s) \u2014 read-only effective prompt, fills after Run"
+      "title": "BAND 1 PROMPT (0-12s) — read-only effective prompt, fills after Run",
+      "widgets_values_named": {
+        "output": ""
+      }
     },
     {
       "id": 212,
@@ -2986,7 +3010,7 @@
         "length": 124,
         "ref_image_size": "max"
       },
-      "title": "BAND 1 CONDITIONING (0-12s) \u2014 same refs, do not type here"
+      "title": "BAND 1 CONDITIONING (0-12s) — same refs, do not type here"
     },
     {
       "id": 214,
@@ -3016,7 +3040,10 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 2 PROMPT (12-24s) \u2014 read-only effective prompt, fills after Run"
+      "title": "BAND 2 PROMPT (12-24s) — read-only effective prompt, fills after Run",
+      "widgets_values_named": {
+        "output": ""
+      }
     },
     {
       "id": 215,
@@ -3242,7 +3269,7 @@
         "length": 124,
         "ref_image_size": "max"
       },
-      "title": "BAND 2 CONDITIONING (12-24s) \u2014 same refs, do not type here"
+      "title": "BAND 2 CONDITIONING (12-24s) — same refs, do not type here"
     },
     {
       "id": 217,
@@ -3272,7 +3299,10 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 3 PROMPT (24-36s) \u2014 read-only effective prompt, fills after Run"
+      "title": "BAND 3 PROMPT (24-36s) — read-only effective prompt, fills after Run",
+      "widgets_values_named": {
+        "output": ""
+      }
     },
     {
       "id": 218,
@@ -3498,7 +3528,7 @@
         "length": 124,
         "ref_image_size": "max"
       },
-      "title": "BAND 3 CONDITIONING (24-36s) \u2014 same refs, do not type here"
+      "title": "BAND 3 CONDITIONING (24-36s) — same refs, do not type here"
     },
     {
       "id": 220,
@@ -3528,7 +3558,10 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 4 PROMPT (36-48s) \u2014 read-only effective prompt, fills after Run"
+      "title": "BAND 4 PROMPT (36-48s) — read-only effective prompt, fills after Run",
+      "widgets_values_named": {
+        "output": ""
+      }
     },
     {
       "id": 221,
@@ -3754,7 +3787,7 @@
         "length": 124,
         "ref_image_size": "max"
       },
-      "title": "BAND 4 CONDITIONING (36-48s) \u2014 same refs, do not type here"
+      "title": "BAND 4 CONDITIONING (36-48s) — same refs, do not type here"
     },
     {
       "id": 223,
@@ -3784,7 +3817,10 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND 5 PROMPT (48-60s) \u2014 read-only effective prompt, fills after Run"
+      "title": "BAND 5 PROMPT (48-60s) — read-only effective prompt, fills after Run",
+      "widgets_values_named": {
+        "output": ""
+      }
     },
     {
       "id": 224,
@@ -4010,7 +4046,7 @@
         "length": 124,
         "ref_image_size": "max"
       },
-      "title": "BAND 5 CONDITIONING (48-60s) \u2014 same refs, do not type here"
+      "title": "BAND 5 CONDITIONING (48-60s) — same refs, do not type here"
     },
     {
       "id": 225,
@@ -4225,7 +4261,10 @@
       "widgets_values": [
         true
       ],
-      "title": "PROMPT BANDS conditioning switch \u2014 driven by toggle above"
+      "title": "PROMPT BANDS conditioning switch — driven by toggle above",
+      "widgets_values_named": {
+        "switch": true
+      }
     },
     {
       "id": 230,
@@ -4245,9 +4284,12 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "## PROMPT BANDS \u2014 auto-split (ON by default, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five time bands \u2014 0-12 / 12-24 / 24-36 / 36-48 / 48-60s \u2014 separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit \u2014 a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) \u2014 so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references \u2014 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** the band writer hardcodes a 60-second arc (0-12/.../48-60s) and there are exactly 5 bands. At other durations the prompts still describe that 60s arc while windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt \u2014 that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall) the queue stalls/fails at that one node \u2014 Cancel the queue, check key/credits/model on OpenRouter, then requeue or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams \u2014 try on a throwaway render, not a batch).\n"
+        "## PROMPT BANDS — auto-split (ON by default, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five time bands — 0-12 / 12-24 / 24-36 / 36-48 / 48-60s — separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit — a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) — so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references — 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** the band writer hardcodes a 60-second arc (0-12/.../48-60s) and there are exactly 5 bands. At other durations the prompts still describe that 60s arc while windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt — that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall) the queue stalls/fails at that one node — Cancel the queue, check key/credits/model on OpenRouter, then requeue or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams — try on a throwaway render, not a batch).\n"
       ],
-      "title": "Note: Prompt Bands auto-split"
+      "title": "Note: Prompt Bands auto-split",
+      "widgets_values_named": {
+        "text": "## PROMPT BANDS — auto-split (ON by default, tuned for 60s)\n\nThe ReferencePack Auto Prompt still writes ONE full-film prompt from your direction + references. ONE STORY BAND WRITER node (OpenRouter, same key/model) then writes the whole story in a single call as five time bands — 0-12 / 12-24 / 24-36 / 36-48 / 48-60s — separated by ===BAND n=== delimiter lines, and BAND n SPLIT (core RegexExtract) + TRIM nodes split the response in-graph. The writer sees all five bands at once, so continuity is planned, not guessed. BAND PROMPTS display shows the full delimited text in one place; copy it into the EDITABLE OVERRIDE box to edit — a filled override wins and the writer call is skipped (lazy switch), clear it for auto. Delimiter variants (== BAND n ==, ---BAND n---, ## Band n) are tolerated; a missing or empty band section falls back to the full-film prompt. Each band prompt feeds its own ReferenceToVideo conditioning node wired to the SAME references, the five conditionings are combined in order, and `split_conds_to_windows` assigns conditionings to context windows **by region/window index in order** (not by window centre) — so the take follows the arc instead of re-performing the whole prompt every window. Each BAND n PROMPT display shows the effective prompt used (read-only; to override a band, disconnect its fallback-switch output into BAND CONDITIONING and paste your own prompt into that node's prompt widget).\n\n- **Toggle OFF** (PROMPT BANDS ON/OFF near BasicGuider) = previous behaviour: single prompt, every window. The displays are gated by the same toggle through lazy switches, so the band writer genuinely does not run and no band LLM call is made; displays show an OFF message.\n- **Cost:** 1 extra LLM call per queue (one writer call for all five bands) (same OpenRouter key; blank key box = LLM_KEY env) **plus 6 ReferenceToVideo conditioning encodes** by default (main + 5 bands; upscale OFF), each re-encoding the references — 7 with upscale enabled. Video references make this expensive; image/voice refs are cheap. Bands OFF + upscale off = 1 conditioning encode.\n- **Duration mismatch:** the band writer hardcodes a 60-second arc (0-12/.../48-60s) and there are exactly 5 bands. At other durations the prompts still describe that 60s arc while windows are assigned conditionings by index, so beats can be compressed, stretched, skipped or repeated depending on window count. Near 60s is fine; for 30s or 90s+ switch bands OFF or use Story/Nexus.\n- **Failure guidance:** if a band section is **missing or empty** in the writer response, that band automatically falls back to the full-film prompt (its display will match Generated Prompt — that is the fallback firing, not a bug). If the writer **errors or hangs** (bad key, no credits, model unavailable, provider stall) the queue stalls/fails at that one node — Cancel the queue, check key/credits/model on OpenRouter, then requeue or toggle bands OFF to render single-prompt. A non-empty but wrong/garbled band prompt has no automatic guard: read the band displays, requeue, or override that band manually.\n- Direction text: write the whole minute's arc (beginning -> end) in the reference manager; the band writer splits it. One continuous shot still works best.\n- sequential_steps stays 0 / FreeNoise on (untested A/B: sequential 2-4 replaces FreeNoise and may help continuity, may hurt seams — try on a throwaway render, not a batch).\n"
+      }
     },
     {
       "type": "PrimitiveBoolean",
@@ -4278,7 +4320,7 @@
           ]
         }
       ],
-      "title": "PROMPT BANDS ON/OFF \u2014 toggle here",
+      "title": "2. PROMPT BANDS ON/OFF — toggle here",
       "properties": {
         "cnr_id": "comfy-core",
         "Node name for S&R": "PrimitiveBoolean"
@@ -4321,15 +4363,15 @@
           ]
         }
       ],
-      "title": "BAND DISPLAY OFF TEXT \u2014 do not type here",
+      "title": "BAND DISPLAY OFF TEXT — do not type here",
       "properties": {
         "Node name for S&R": "PrimitiveString"
       },
       "widgets_values": [
-        "PROMPT BANDS OFF \u2014 single prompt every window; band writer did not run."
+        "PROMPT BANDS OFF — single prompt every window; band writer did not run."
       ],
       "widgets_values_named": {
-        "value": "PROMPT BANDS OFF \u2014 single prompt every window; band writers did not run."
+        "value": "PROMPT BANDS OFF — single prompt every window; band writer did not run."
       },
       "id": 232
     },
@@ -4362,7 +4404,7 @@
           ]
         }
       ],
-      "title": "BAND 1 EMPTY? \u2014 auto",
+      "title": "BAND 1 EMPTY? — auto",
       "properties": {
         "Node name for S&R": "ComfyNotNode"
       },
@@ -4412,7 +4454,7 @@
           ]
         }
       ],
-      "title": "BAND 1 PROMPT \u2014 empty writer falls back to full prompt",
+      "title": "BAND 1 PROMPT — empty writer falls back to full prompt",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4466,7 +4508,7 @@
           ]
         }
       ],
-      "title": "BAND 1 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "title": "BAND 1 DISPLAY GATE — lazy, driven by PROMPT BANDS toggle",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4507,7 +4549,7 @@
           ]
         }
       ],
-      "title": "BAND 2 EMPTY? \u2014 auto",
+      "title": "BAND 2 EMPTY? — auto",
       "properties": {
         "Node name for S&R": "ComfyNotNode"
       },
@@ -4557,7 +4599,7 @@
           ]
         }
       ],
-      "title": "BAND 2 PROMPT \u2014 empty writer falls back to full prompt",
+      "title": "BAND 2 PROMPT — empty writer falls back to full prompt",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4611,7 +4653,7 @@
           ]
         }
       ],
-      "title": "BAND 2 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "title": "BAND 2 DISPLAY GATE — lazy, driven by PROMPT BANDS toggle",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4652,7 +4694,7 @@
           ]
         }
       ],
-      "title": "BAND 3 EMPTY? \u2014 auto",
+      "title": "BAND 3 EMPTY? — auto",
       "properties": {
         "Node name for S&R": "ComfyNotNode"
       },
@@ -4702,7 +4744,7 @@
           ]
         }
       ],
-      "title": "BAND 3 PROMPT \u2014 empty writer falls back to full prompt",
+      "title": "BAND 3 PROMPT — empty writer falls back to full prompt",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4756,7 +4798,7 @@
           ]
         }
       ],
-      "title": "BAND 3 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "title": "BAND 3 DISPLAY GATE — lazy, driven by PROMPT BANDS toggle",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4797,7 +4839,7 @@
           ]
         }
       ],
-      "title": "BAND 4 EMPTY? \u2014 auto",
+      "title": "BAND 4 EMPTY? — auto",
       "properties": {
         "Node name for S&R": "ComfyNotNode"
       },
@@ -4847,7 +4889,7 @@
           ]
         }
       ],
-      "title": "BAND 4 PROMPT \u2014 empty writer falls back to full prompt",
+      "title": "BAND 4 PROMPT — empty writer falls back to full prompt",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4901,7 +4943,7 @@
           ]
         }
       ],
-      "title": "BAND 4 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "title": "BAND 4 DISPLAY GATE — lazy, driven by PROMPT BANDS toggle",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -4942,7 +4984,7 @@
           ]
         }
       ],
-      "title": "BAND 5 EMPTY? \u2014 auto",
+      "title": "BAND 5 EMPTY? — auto",
       "properties": {
         "Node name for S&R": "ComfyNotNode"
       },
@@ -4992,7 +5034,7 @@
           ]
         }
       ],
-      "title": "BAND 5 PROMPT \u2014 empty writer falls back to full prompt",
+      "title": "BAND 5 PROMPT — empty writer falls back to full prompt",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -5046,7 +5088,7 @@
           ]
         }
       ],
-      "title": "BAND 5 DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle",
+      "title": "BAND 5 DISPLAY GATE — lazy, driven by PROMPT BANDS toggle",
       "properties": {
         "Node name for S&R": "ComfySwitchNode"
       },
@@ -5139,14 +5181,22 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*1\\b[^\\n]*\\n(.*?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*1\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 1 SPLIT \u2014 extracts ===BAND 1=== section, auto"
+      "title": "BAND 1 SPLIT — extracts ===BAND 1=== section, auto",
+      "widgets_values_named": {
+        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*1\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "mode": "First Group",
+        "case_insensitive": true,
+        "multiline": true,
+        "dotall": true,
+        "group_index": 1
+      }
     },
     {
       "id": 249,
@@ -5192,7 +5242,10 @@
       "widgets_values": [
         "Both"
       ],
-      "title": "BAND 1 TRIM \u2014 auto"
+      "title": "BAND 1 TRIM — auto",
+      "widgets_values_named": {
+        "mode": "Both"
+      }
     },
     {
       "id": 250,
@@ -5275,14 +5328,22 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*2\\b[^\\n]*\\n(.*?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*2\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 2 SPLIT \u2014 extracts ===BAND 2=== section, auto"
+      "title": "BAND 2 SPLIT — extracts ===BAND 2=== section, auto",
+      "widgets_values_named": {
+        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*2\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "mode": "First Group",
+        "case_insensitive": true,
+        "multiline": true,
+        "dotall": true,
+        "group_index": 1
+      }
     },
     {
       "id": 251,
@@ -5328,7 +5389,10 @@
       "widgets_values": [
         "Both"
       ],
-      "title": "BAND 2 TRIM \u2014 auto"
+      "title": "BAND 2 TRIM — auto",
+      "widgets_values_named": {
+        "mode": "Both"
+      }
     },
     {
       "id": 252,
@@ -5411,14 +5475,22 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*3\\b[^\\n]*\\n(.*?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*3\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 3 SPLIT \u2014 extracts ===BAND 3=== section, auto"
+      "title": "BAND 3 SPLIT — extracts ===BAND 3=== section, auto",
+      "widgets_values_named": {
+        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*3\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "mode": "First Group",
+        "case_insensitive": true,
+        "multiline": true,
+        "dotall": true,
+        "group_index": 1
+      }
     },
     {
       "id": 253,
@@ -5464,7 +5536,10 @@
       "widgets_values": [
         "Both"
       ],
-      "title": "BAND 3 TRIM \u2014 auto"
+      "title": "BAND 3 TRIM — auto",
+      "widgets_values_named": {
+        "mode": "Both"
+      }
     },
     {
       "id": 254,
@@ -5547,14 +5622,22 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*4\\b[^\\n]*\\n(.*?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*4\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 4 SPLIT \u2014 extracts ===BAND 4=== section, auto"
+      "title": "BAND 4 SPLIT — extracts ===BAND 4=== section, auto",
+      "widgets_values_named": {
+        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*4\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "mode": "First Group",
+        "case_insensitive": true,
+        "multiline": true,
+        "dotall": true,
+        "group_index": 1
+      }
     },
     {
       "id": 255,
@@ -5600,7 +5683,10 @@
       "widgets_values": [
         "Both"
       ],
-      "title": "BAND 4 TRIM \u2014 auto"
+      "title": "BAND 4 TRIM — auto",
+      "widgets_values_named": {
+        "mode": "Both"
+      }
     },
     {
       "id": 256,
@@ -5683,14 +5769,22 @@
         "Node name for S&R": "RegexExtract"
       },
       "widgets_values": [
-        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*5\\b[^\\n]*\\n(.*?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*5\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
         "First Group",
         true,
         true,
         true,
         1
       ],
-      "title": "BAND 5 SPLIT \u2014 extracts ===BAND 5=== section, auto"
+      "title": "BAND 5 SPLIT — extracts ===BAND 5=== section, auto",
+      "widgets_values_named": {
+        "regex_pattern": "^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*5\\b(?:[ \\t]*(?:={2,}|-{2,}|\\*{2,}))?[ \\t]*([^\\n]*(?:\\n.*?)?)(?=^[ \\t]*(?:={2,}|-{2,}|#{1,3}|\\*{2,})[ \\t]*BAND[ \\t]*\\d\\b|\\Z)",
+        "mode": "First Group",
+        "case_insensitive": true,
+        "multiline": true,
+        "dotall": true,
+        "group_index": 1
+      }
     },
     {
       "id": 257,
@@ -5736,7 +5830,10 @@
       "widgets_values": [
         "Both"
       ],
-      "title": "BAND 5 TRIM \u2014 auto"
+      "title": "BAND 5 TRIM — auto",
+      "widgets_values_named": {
+        "mode": "Both"
+      }
     },
     {
       "id": 258,
@@ -5784,7 +5881,10 @@
       "widgets_values": [
         true
       ],
-      "title": "BAND WRITER RAW DISPLAY GATE \u2014 lazy, driven by PROMPT BANDS toggle"
+      "title": "BAND WRITER RAW DISPLAY GATE — lazy, driven by PROMPT BANDS toggle",
+      "widgets_values_named": {
+        "switch": true
+      }
     },
     {
       "id": 259,
@@ -5814,7 +5914,10 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND PROMPTS \u2014 auto-filled full text with ===BAND n=== split points (read-only; copy into override box to edit)"
+      "title": "BAND PROMPTS — auto-filled full text with ===BAND n=== split points (read-only; copy into override box to edit)",
+      "widgets_values_named": {
+        "output": ""
+      }
     },
     {
       "id": 260,
@@ -5844,8 +5947,7 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            670,
-            671
+            680
           ]
         }
       ],
@@ -5855,7 +5957,10 @@
       "widgets_values": [
         ""
       ],
-      "title": "BAND PROMPTS \u2014 EDITABLE OVERRIDE: paste band text here to edit (empty = auto writer)"
+      "title": "BAND PROMPTS — EDITABLE OVERRIDE: paste band text here to edit (empty = auto writer)",
+      "widgets_values_named": {
+        "value": ""
+      }
     },
     {
       "id": 261,
@@ -5891,7 +5996,7 @@
         "Node name for S&R": "ComfyNotNode"
       },
       "widgets_values": [],
-      "title": "OVERRIDE EMPTY? \u2014 auto"
+      "title": "OVERRIDE EMPTY? — auto"
     },
     {
       "id": 262,
@@ -5944,7 +6049,59 @@
       "widgets_values": [
         true
       ],
-      "title": "BAND TEXT SOURCE \u2014 override wins when filled, writer skipped"
+      "title": "BAND TEXT SOURCE — override wins when filled, writer skipped",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 263,
+      "type": "StringTrim",
+      "pos": [
+        -1050,
+        6760
+      ],
+      "size": [
+        520,
+        70
+      ],
+      "flags": {},
+      "order": 87,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "link": 680
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            670,
+            671
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringTrim"
+      },
+      "widgets_values": [
+        "Both"
+      ],
+      "title": "OVERRIDE TRIM — whitespace-only = empty (auto)",
+      "widgets_values_named": {
+        "mode": "Both"
+      }
     }
   ],
   "links": [
@@ -8174,7 +8331,7 @@
     ],
     [
       670,
-      260,
+      263,
       0,
       261,
       0,
@@ -8182,7 +8339,7 @@
     ],
     [
       671,
-      260,
+      263,
       0,
       262,
       0,
@@ -8251,6 +8408,14 @@
       258,
       1,
       "STRING"
+    ],
+    [
+      680,
+      260,
+      0,
+      263,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
@@ -8316,7 +8481,7 @@
     },
     {
       "id": 6,
-      "title": "UPSCALE 1.5x face-safe \u2014 OFF by default (bypassed); select group + Ctrl+B to enable",
+      "title": "UPSCALE 1.5x face-safe — OFF by default (bypassed); select group + Ctrl+B to enable",
       "bounding": [
         380,
         4460,
@@ -8328,7 +8493,7 @@
     },
     {
       "id": 7,
-      "title": "PROMPT BANDS \u2014 writer (left), auto-filled band text (middle), editable override (right); toggle near BasicGuider OFF = single prompt",
+      "title": "PROMPT BANDS — writer (left), auto-filled band text (middle), editable override (right); toggle near BasicGuider OFF = single prompt",
       "bounding": [
         -4440,
         6260,
@@ -8341,7 +8506,7 @@
     },
     {
       "id": 8,
-      "title": "PROMPT BANDS plumbing \u2014 split/trim/fallback/conditioning, do not touch",
+      "title": "PROMPT BANDS plumbing — split/trim/fallback/conditioning, do not touch",
       "bounding": [
         -4440,
         6900,
