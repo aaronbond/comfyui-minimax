@@ -889,12 +889,12 @@
         "Node name for S&R": "ResolutionSelector"
       },
       "widgets_values": [
-        "9:16 (Portrait)",
+        "9:16 (Portrait Widescreen)",
         0.98,
         32
       ],
       "widgets_values_named": {
-        "aspect_ratio": "9:16 (Portrait)",
+        "aspect_ratio": "9:16 (Portrait Widescreen)",
         "megapixels": 0.98,
         "multiple": 32
       },
@@ -1256,7 +1256,7 @@
         "",
         "{\"references\":[]}",
         "",
-        "openrouter",
+        "none",
         "",
         "google/gemini-3-flash-preview",
         "none",
@@ -1266,14 +1266,14 @@
         768,
         1344,
         8,
-        2048,
+        1344,
         ""
       ],
       "widgets_values_named": {
         "direction": "",
         "references_json": "{\"references\":[]}",
         "system_prompt": "",
-        "prompt_provider": "openrouter",
+        "prompt_provider": "none",
         "openrouter_api_key": "",
         "openrouter_model": "google/gemini-3-flash-preview",
         "reasoning_effort": "none",

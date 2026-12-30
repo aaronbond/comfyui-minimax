@@ -134,7 +134,7 @@ class AutoPromptContract(unittest.TestCase):
             sel = next(n for n in doc['nodes']
                        if n['type'] == 'ResolutionSelector')
             self.assertEqual(sel['widgets_values'],
-                             ['9:16 (Portrait)', 0.98, 32])
+                             ['9:16 (Portrait Widescreen)', 0.98, 32])
             self.assertEqual(list(sel['widgets_values_named'].values()),
                              sel['widgets_values'])
             # ResolutionSelector formula: mp * 1024^2, snapped to multiple

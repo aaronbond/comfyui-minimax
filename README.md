@@ -73,7 +73,7 @@ Both chained ARN workflows (Nexus Story and Motion Context Story) carry the
 **Anti-Burn LoRA** (`h3_antiburn_universal_v1.safetensors`, Imagineer13,
 ~310 MB, provisioned with the H3 models) preset **OFF at strength 0.5**. It
 counters saturation/contrast 'burn' building up across continuation clips,
-so clip 1 must render without it: flip it on after approving clip 1, leave
+so clip 1 must render without it: flip it on BEFORE approving clip 1 (Approve queues clip 2 immediately), leave
 it on for clips 2-5, and turn it off again when resetting for a new film
 (in Nexus this means clip-by-clip Approve rather than hands-off Chain).
 A/B at 0.4 / 0.5 / 0.6. The live preview's tiny VAE (`taeh3.safetensors`)

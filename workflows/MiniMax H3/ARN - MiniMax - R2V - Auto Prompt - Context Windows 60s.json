@@ -924,12 +924,12 @@
         "Node name for S&R": "ResolutionSelector"
       },
       "widgets_values": [
-        "9:16 (Portrait)",
+        "9:16 (Portrait Widescreen)",
         0.98,
         32
       ],
       "widgets_values_named": {
-        "aspect_ratio": "9:16 (Portrait)",
+        "aspect_ratio": "9:16 (Portrait Widescreen)",
         "megapixels": 0.98,
         "multiple": 32
       },
@@ -2095,8 +2095,8 @@
       "title": "UPSCALE MODEL \u2014 1.5x latent (face-safe)",
       "widgets_values": [
         "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
-        2016,
         1152,
+        2016,
         "cuda",
         "fp16",
         true,
@@ -2194,15 +2194,15 @@
       "properties": {
         "Node name for S&R": "MMH3SpatialSplitParams"
       },
-      "title": "Upscale tiles 2x3",
+      "title": "Upscale tiles 3x2",
       "widgets_values": [
-        2016,
         1152,
+        2016,
         "rows_cols",
         512,
         512,
-        2,
         3,
+        2,
         128,
         128,
         64,

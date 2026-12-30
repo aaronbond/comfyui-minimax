@@ -24,11 +24,11 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "# START HERE — ARN RTX Upscale Video (utility)\n\nUpscales a **finished** video (e.g. an ARN Context Windows minute) with NVIDIA RTX Super Resolution. No generation, no prompt, no LLM key. Faces are not redrawn — this is pixel-space AI upscaling, fast (minutes, not tens of minutes).\n\n## 1. INPUT — load your finished video\nUpload/select the MP4 in **1. INPUT VIDEO** (files live in ComfyUI `input/`; drag-and-drop onto the node also works). Leave force_rate 0, size Disabled, caps 0 — the whole file loads at native size/rate.\n\n## 2. SCALE — 1.5x preset\n**2. RTX UPSCALE** is preset `scale by multiplier` **1.5**, quality ULTRA, strength 1 (768x1344 → 1152x2016). Set scale **2** for 1536x2688 (slower, more RAM/disk); 1.25 for a gentle lift. Quality HIGH is faster if ULTRA stalls.\n\n## 3. RUN\nPress **Run**. Output: `ARN_RTXupscale_#####-audio.mp4` in `output/`, H.264 CRF12, **source audio carried over (re-encoded into the MP4)**, frame rate 24 preset. **Set Video Combine frame_rate to your source fps** (24 ARN native, 48 Nexus, 30 phone clips…) or playback speed/audio will drift.\n\n## RAM / long videos\nThe **Meta Batch Manager** (240 frames/batch) streams the file in chunks and auto-requeues itself until done, so a 1450-frame minute never sits in RAM at once. Don't touch the queue while a film is mid-batch. RAM: 240 frames at 1152x2016 is ~6.7GB for the upscaled float tensor alone (+~3GB input, +RTX internals; scale 2 ≈ 11.9GB output). Lower frames_per_batch to 120 if the pod RAM graph spikes; 480 ≈ 13.4GB output tensor at 1.5x — big-RAM pods only. Chunk boundaries can show a faint temporal-smoothing jump — inherent to meta-batching.\n\n## Queueing several videos\nWait for one film's batches to finish, change the input file, Run again. (Meta-batch auto-requeue makes hit-Run-change-hit-Run mid-film unsafe.) Each film is independent — no chain state.\n\n## If it errors\nRTX nodes need an NVIDIA GPU + the ComfyUI Nvidia VFX pack (in this template's image, same nodes Hearmeman's Upscaling workflows use — but untested on this fork's pod). \"Node not found\" = Nvidia VFX pack not installed by the template runtime at boot — restart/redeploy so provisioning runs. CUDA/driver errors: try quality HIGH, scale 1.25, frames_per_batch 120.\n"
+        "# START HERE \u2014 ARN RTX Upscale Video (utility)\n\nUpscales a **finished** video (e.g. an ARN Context Windows minute) with NVIDIA RTX Super Resolution. No generation, no prompt, no LLM key. Faces are not redrawn \u2014 this is pixel-space AI upscaling, fast (minutes, not tens of minutes).\n\n## 1. INPUT \u2014 load your finished video\nUpload/select the MP4 in **1. INPUT VIDEO** (files live in ComfyUI `input/`; drag-and-drop onto the node also works). Leave force_rate 0, size Disabled, caps 0 \u2014 the whole file loads at native size/rate.\n\n## 2. SCALE \u2014 1.5x preset\n**2. RTX UPSCALE** is preset `scale by multiplier` **1.5**, quality ULTRA, strength 1 (768x1344 \u2192 1152x2016). Set scale **2** for 1536x2688 (slower, more RAM/disk); 1.25 for a gentle lift. Quality HIGH is faster if ULTRA stalls.\n\n## 3. RUN\nPress **Run**. Output: `ARN_RTXupscale_#####-audio.mp4` in `output/`, H.264 CRF12, **source audio carried over (re-encoded into the MP4)**, frame rate 24 preset. **Set Video Combine frame_rate to your source fps** (24 ARN native, 48 Nexus, 30 phone clips\u2026) or playback speed/audio will drift.\n\n## RAM / long videos\nThe **Meta Batch Manager** (240 frames/batch) streams the file in chunks and auto-requeues itself until done, so a 1450-frame minute never sits in RAM at once. Don't touch the queue while a film is mid-batch. RAM: 240 frames at 1152x2016 is ~6.7GB for the upscaled float tensor alone (+~3GB input, +RTX internals; scale 2 \u2248 11.9GB output). Lower frames_per_batch to 120 if the pod RAM graph spikes; 480 \u2248 13.4GB output tensor at 1.5x \u2014 big-RAM pods only. Chunk boundaries can show a faint temporal-smoothing jump \u2014 inherent to meta-batching.\n\n## Queueing several videos\nWait for one film's batches to finish, change the input file, Run again. (Meta-batch auto-requeue makes hit-Run-change-hit-Run mid-film unsafe.) Each film is independent \u2014 no chain state.\n\n## If it errors\nRTX nodes need an NVIDIA GPU + the ComfyUI Nvidia VFX pack (in this template's image, same nodes Hearmeman's Upscaling workflows use \u2014 but untested on this fork's pod). \"Node not found\" = Nvidia VFX pack not installed by the template runtime at boot \u2014 restart/redeploy so provisioning runs. CUDA/driver errors: try quality HIGH, scale 1.25, frames_per_batch 120.\n"
       ],
       "title": "START HERE",
       "widgets_values_named": {
-        "text": "# START HERE — ARN RTX Upscale Video (utility)\n\nUpscales a **finished** video (e.g. an ARN Context Windows minute) with NVIDIA RTX Super Resolution. No generation, no prompt, no LLM key. Faces are not redrawn — this is pixel-space AI upscaling, fast (minutes, not tens of minutes).\n\n## 1. INPUT — load your finished video\nUpload/select the MP4 in **1. INPUT VIDEO** (files live in ComfyUI `input/`; drag-and-drop onto the node also works). Leave force_rate 0, size Disabled, caps 0 — the whole file loads at native size/rate.\n\n## 2. SCALE — 1.5x preset\n**2. RTX UPSCALE** is preset `scale by multiplier` **1.5**, quality ULTRA, strength 1 (768x1344 → 1152x2016). Set scale **2** for 1536x2688 (slower, more RAM/disk); 1.25 for a gentle lift. Quality HIGH is faster if ULTRA stalls.\n\n## 3. RUN\nPress **Run**. Output: `ARN_RTXupscale_#####-audio.mp4` in `output/`, H.264 CRF12, **source audio carried over (re-encoded into the MP4)**, frame rate 24 preset. **Set Video Combine frame_rate to your source fps** (24 ARN native, 48 Nexus, 30 phone clips…) or playback speed/audio will drift.\n\n## RAM / long videos\nThe **Meta Batch Manager** (240 frames/batch) streams the file in chunks and auto-requeues itself until done, so a 1450-frame minute never sits in RAM at once. Don't touch the queue while a film is mid-batch. RAM: 240 frames at 1152x2016 is ~6.7GB for the upscaled float tensor alone (+~3GB input, +RTX internals; scale 2 ≈ 11.9GB output). Lower frames_per_batch to 120 if the pod RAM graph spikes; 480 ≈ 13.4GB output tensor at 1.5x — big-RAM pods only. Chunk boundaries can show a faint temporal-smoothing jump — inherent to meta-batching.\n\n## Queueing several videos\nWait for one film's batches to finish, change the input file, Run again. (Meta-batch auto-requeue makes hit-Run-change-hit-Run mid-film unsafe.) Each film is independent — no chain state.\n\n## If it errors\nRTX nodes need an NVIDIA GPU + the ComfyUI Nvidia VFX pack (in this template's image, same nodes Hearmeman's Upscaling workflows use — but untested on this fork's pod). \"Node not found\" = Nvidia VFX pack not installed by the template runtime at boot — restart/redeploy so provisioning runs. CUDA/driver errors: try quality HIGH, scale 1.25, frames_per_batch 120.\n"
+        "text": "# START HERE \u2014 ARN RTX Upscale Video (utility)\n\nUpscales a **finished** video (e.g. an ARN Context Windows minute) with NVIDIA RTX Super Resolution. No generation, no prompt, no LLM key. Faces are not redrawn \u2014 this is pixel-space AI upscaling, fast (minutes, not tens of minutes).\n\n## 1. INPUT \u2014 load your finished video\nUpload/select the MP4 in **1. INPUT VIDEO** (files live in ComfyUI `input/`; drag-and-drop onto the node also works). Leave force_rate 0, size Disabled, caps 0 \u2014 the whole file loads at native size/rate.\n\n## 2. SCALE \u2014 1.5x preset\n**2. RTX UPSCALE** is preset `scale by multiplier` **1.5**, quality ULTRA, strength 1 (768x1344 \u2192 1152x2016). Set scale **2** for 1536x2688 (slower, more RAM/disk); 1.25 for a gentle lift. Quality HIGH is faster if ULTRA stalls.\n\n## 3. RUN\nPress **Run**. Output: `ARN_RTXupscale_#####-audio.mp4` in `output/`, H.264 CRF12, **source audio carried over (re-encoded into the MP4)**, frame rate 24 preset. **Set Video Combine frame_rate to your source fps** (24 ARN native, 48 Nexus, 30 phone clips\u2026) or playback speed/audio will drift.\n\n## RAM / long videos\nThe **Meta Batch Manager** (240 frames/batch) streams the file in chunks and auto-requeues itself until done, so a 1450-frame minute never sits in RAM at once. Don't touch the queue while a film is mid-batch. RAM: 240 frames at 1152x2016 is ~6.7GB for the upscaled float tensor alone (+~3GB input, +RTX internals; scale 2 \u2248 11.9GB output). Lower frames_per_batch to 120 if the pod RAM graph spikes; 480 \u2248 13.4GB output tensor at 1.5x \u2014 big-RAM pods only. Chunk boundaries can show a faint temporal-smoothing jump \u2014 inherent to meta-batching.\n\n## Queueing several videos\nWait for one film's batches to finish, change the input file, Run again. (Meta-batch auto-requeue makes hit-Run-change-hit-Run mid-film unsafe.) Each film is independent \u2014 no chain state.\n\n## If it errors\nRTX nodes need an NVIDIA GPU + the ComfyUI Nvidia VFX pack (in this template's image, same nodes Hearmeman's Upscaling workflows use \u2014 but untested on this fork's pod). \"Node not found\" = Nvidia VFX pack not installed by the template runtime at boot \u2014 restart/redeploy so provisioning runs. CUDA/driver errors: try quality HIGH, scale 1.25, frames_per_batch 120.\n"
       }
     },
     {
@@ -64,7 +64,7 @@
       "widgets_values": [
         240
       ],
-      "title": "Meta Batch — RAM chunking (240 frames)",
+      "title": "Meta Batch \u2014 RAM chunking (240 frames)",
       "widgets_values_named": {
         "frames_per_batch": 240
       }
@@ -129,14 +129,22 @@
       "widgets_values": [
         "",
         0,
-        "Disabled",
         0,
         0,
         0,
         0,
         1
       ],
-      "title": "1. INPUT VIDEO — select finished MP4"
+      "title": "1. INPUT VIDEO \u2014 select finished MP4",
+      "widgets_values_named": {
+        "video": "",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1
+      }
     },
     {
       "id": 4,
@@ -233,7 +241,7 @@
         "strength": 1,
         "image_encoding": "8-bit RGB"
       },
-      "title": "2. RTX UPSCALE — scale 1.5 (set 2 for bigger)"
+      "title": "2. RTX UPSCALE \u2014 scale 1.5 (set 2 for bigger)"
     },
     {
       "id": 5,
@@ -281,7 +289,7 @@
           "links": null
         }
       ],
-      "title": "3. SAVE — original audio, 24fps, CRF12",
+      "title": "3. SAVE \u2014 original audio, 24fps, CRF12",
       "properties": {
         "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
         "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b",
@@ -369,7 +377,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "ARN RTX Upscale — finished video in, higher resolution out",
+      "title": "ARN RTX Upscale \u2014 finished video in, higher resolution out",
       "bounding": [
         -1100,
         -80,

@@ -296,7 +296,7 @@
     "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
     "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM.",
     "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real \u2014 check clip 1 prompt tags. Resolution preset 9:16 portrait 0.98MP x32 = exactly 768x1344 (keep fixed for the whole chain). ref_image_size preset is match (not max) for speed with many refs; max only hero/few-ref finals. Decode is chunked VAEDecodeTiled (temporal 64/8) and live preview is 640px, 248 frames at 10fps, matching Context Windows. Each clip filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent with its prompt. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating.",
-    "Anti-Burn LoRA preset OFF at 0.5 in the Power LoRA Loader: keep off for clip 1, flip on after Approving clip 1 for clips 2-5, off again on Reset for a new film. A/B 0.4/0.5/0.6."
+    "Anti-Burn LoRA preset OFF at 0.5 in the Power LoRA Loader: keep off for clip 1, flip on BEFORE Approving clip 1 (Approve queues clip 2 immediately) for clips 2-5, off again on Reset for a new film. A/B 0.4/0.5/0.6."
    ],
    "difficulty": "Advanced",
    "inputs": [
@@ -1138,7 +1138,7 @@
     "First time: set the panel LLM to Online service / OpenRouter with a vision-capable model and key.",
     "Preset: 5 clips x 328 frames (13.5s), Story prompts written 2 ahead (same as Motion Context Story), 768x1344 landscape fixed in the panel with aspect lock 9:16 (no ResolutionSelector; same landscape size as the Context/Story presets; never change resolution mid-chain \u2014 recovery in START HERE), Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie.",
     "int8 preset: on fp8/nvfp4/bf16 pods, pick the downloaded model file in the Nexus Model section.",
-    "Anti-Burn LoRA preset disabled at 0.5 in the panel LoRAs list: enable manually after Approving clip 1 for clips 2-5 (clip-by-clip Approve, not hands-off Chain), disable on Reset. A/B 0.4/0.5/0.6."
+    "Anti-Burn LoRA preset disabled at 0.5 in the panel LoRAs list: enable manually BEFORE Approving clip 1 (Approve queues clip 2; with auto-upscale on, flipping during clip 1 upscale also works) for clips 2-5 (clip-by-clip Approve, not hands-off Chain), disable on Reset. A/B 0.4/0.5/0.6."
    ],
    "difficulty": "Advanced",
    "inputs": [
