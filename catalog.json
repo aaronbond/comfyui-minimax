@@ -190,7 +190,7 @@
       "id": "minimax-h3-reference-to-video-context-windows",
       "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
       "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Context Windows 60s",
-      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included, with optional 1.5x face-safe latent upscale.",
+      "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts (one per window, references repeated per band) so the take follows the arc; switch off for single-prompt. Optional 1.5x face-safe latent upscale.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -207,7 +207,7 @@
       "publishedAt": "2026-12-29T05:52:00Z",
       "notes": [
         "Duration is preset to 60 seconds (1450 frames). Change Float (duration) for shorter or longer takes, up to about 149 seconds.",
-        "Write one continuous scene; timed cut lists do not line up across context windows.",
+        "Write the whole minute's arc as one continuous shot; five band writers split the auto prompt into 0-12/12-24/24-36/36-48/48-60s bands (visible read-only after Run). PROMPT BANDS switch off = single prompt every window. Bands are tuned for 60s; other durations divide into equal fifths.",
         "Add your OpenRouter API key to use Auto Prompt.",
         "1.5x latent upscale + face-safe refine (3 steps, denoise 0.25, same references re-anchoring identity) is on by default; bypass the upscale group for native-resolution fast batch queueing. Audio decodes from the original latent, untouched."
       ],

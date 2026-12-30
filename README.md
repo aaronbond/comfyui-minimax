@@ -42,7 +42,7 @@ that key is separate from the reference manager's.
 
 - **ARN Context Windows 60s queues natively**: press Run, change
   references/direction, press Run again. Each queued run snapshots its
-  settings, like stock workflows. Best for many one-take films. Its 1.5x
+  settings, like stock workflows. Best for many one-take films. Its Auto Prompt is auto-split into five time-band prompts (one per context window, references repeated per band, each band visible read-only in the graph); PROMPT BANDS switch off restores single-prompt behaviour. Its 1.5x
   face-safe latent upscale group is on by default; bypass the group for
   native-resolution fast queueing (audio is untouched either way).
 - **ARN Nexus Story 60s does not queue that way**: Chain is driven by the

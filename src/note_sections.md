@@ -17,7 +17,7 @@ It comes with seventeen MiniMax H3 workflows. These are the standard ones:
   manager and the prompt written for you. See below.
 - ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s: the same R2V graph
   with MiniMaxH3ContextWindows (362/56) and duration preset to 60 seconds,
-  for long takes past the 15-second single-pass limit. Raise Float
+  for long takes past the 15-second single-pass limit, with the auto prompt auto-split into five time-band prompts so each window follows its part of the arc (switch off for single-prompt). Raise Float
   (duration) for longer, up to about 149 seconds; write one continuous
   scene, because timed cut lists do not line up across windows. A 1.5x
   face-safe latent upscale group (refine 3 steps, denoise 0.25, same
