@@ -12,10 +12,10 @@ samples a long take in overlapping windows instead of one
 pass past H3's 15-second trained range, which otherwise comes out as
 garbled blocks. Raise DURATION for longer takes, up to about 149
 seconds (the R2V node's 3600-frame cap); write one continuous scene,
-because timed cut lists do not line up across windows. Resolution is preset to **16:9 landscape, 0.98 MP, multiple 32 =
-exactly 1344x768** on the ResolutionSelector (1.0 MP would give
+because timed cut lists do not line up across windows. Resolution is preset to **9:16 portrait, 0.98 MP, multiple 32 =
+exactly 768x1344** on the ResolutionSelector (1.0 MP would give
 1376x768); Motion Context Story uses the same preset and Nexus is
-already fixed at 1344x768 in its panel. The live preview is 640px,
+already fixed at 768x1344 in its panel. The live preview is 640px,
 248 frames at 10fps, so the preview decoder does not try to decode
 the whole take at full size. Decode is chunked (**VAEDecodeTiled**,
 tile 1024/64, temporal 64/8) instead of one full-minute VAE decode,
@@ -60,12 +60,12 @@ and because they don't come from Load Image nodes the Story LLM may not see
 them — add a ref note per reference in the Story panel. Set the Story
 panel's LLM to Online service / OpenRouter with a vision-capable model;
 that key is separate from the reference manager's. Story resolution
-is preset to the same 16:9 1344x768 selector, decode is chunked
+is preset to the same 16:9 768x1344 selector, decode is chunked
 VAEDecodeTiled (temporal 64/8) and the live preview matches Context
 (640px, 248 frames at 10fps, temporal taeh3); each clip video
 filename carries its seed with a prompt+seed `.txt` sidecar beside
 it, and the chain already saves each clip latent (with prompt).
-Nexus needs no selector: its panel is already fixed at 1344x768
+Nexus needs no selector: its panel is already fixed at 768x1344
 (verified in the preset), and its latent/seed/sidecar handling is
 panel-internal, so no graph nodes were added there.
 

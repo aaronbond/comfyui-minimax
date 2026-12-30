@@ -73,7 +73,7 @@ ADD https://api.github.com/repos/NikoDemon80/ComfyUI-H3-Motion-Context/git/refs/
 # upscale nodes. It has no requirements.txt, so no pip install is added.
 ADD https://api.github.com/repos/bbaudio-2025/Comfyui-MMH3-UltimateUpscale/git/refs/heads/main /tmp/mmh3_ultimate_upscale.ref
 # PIP_CONSTRAINT (base-owned) applies to every requirements install below.
-RUN for repo in \
+RUN set -e; for repo in \
     https://github.com/kijai/ComfyUI-KJNodes.git \
     https://github.com/rgthree/rgthree-comfy.git \
     https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git \

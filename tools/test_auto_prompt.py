@@ -134,13 +134,13 @@ class AutoPromptContract(unittest.TestCase):
             sel = next(n for n in doc['nodes']
                        if n['type'] == 'ResolutionSelector')
             self.assertEqual(sel['widgets_values'],
-                             ['16:9 (Widescreen)', 0.98, 32])
+                             ['9:16 (Portrait)', 0.98, 32])
             self.assertEqual(list(sel['widgets_values_named'].values()),
                              sel['widgets_values'])
             # ResolutionSelector formula: mp * 1024^2, snapped to multiple
-            scale = math.sqrt(0.98 * 1024 * 1024 / (16 * 9))
-            self.assertEqual((round(16 * scale / 32) * 32,
-                              round(9 * scale / 32) * 32), (1344, 768))
+            scale = math.sqrt(0.98 * 1024 * 1024 / (9 * 16))
+            self.assertEqual((round(9 * scale / 32) * 32,
+                              round(16 * scale / 32) * 32), (768, 1344))
             for n in doc['nodes']:
                 if n['type'] == 'MiniMaxH3ReferenceToVideo':
                     self.assertEqual(n['widgets_values_named']['prompt'], '')
@@ -217,7 +217,7 @@ class AutoPromptContract(unittest.TestCase):
 
     def test_arn_all_four_comparative_contract(self):
         # All 4 ARN workflows share one recipe where they overlap:
-        # 1344x768, ref match, Pika 8-step, Anti-Burn OFF preset on the
+        # 768x1344, ref match, Pika 8-step, Anti-Burn OFF preset on the
         # chained pair, chunked decode + 640/248 preview on the graph
         # pair, catalog entry per file.
         base = ROOT / 'workflows' / 'MiniMax H3'
@@ -275,15 +275,15 @@ class AutoPromptContract(unittest.TestCase):
         nexus = next(n for n in docs['nexus']['nodes']
                      if n['type'] == 'MiniMaxH3MotionContextNexus')
         state = json.loads(nexus['widgets_values'][0])['execState']
-        self.assertEqual((state['width'], state['height']), (1344, 768))
-        # aspect lock pinned landscape: an unlocked preset let clip 2
-        # flip to 768x1344 portrait on pod (context_latent mismatch)
-        self.assertEqual(state['aspect_lock'], '16:9')
+        self.assertEqual((state['width'], state['height']), (768, 1344))
+        # aspect lock pinned portrait (Aaron standard default): an unlocked
+        # preset let clip 2 flip orientation on pod (context_latent mismatch)
+        self.assertEqual(state['aspect_lock'], '9:16')
         named = json.loads(nexus['widgets_values_named']['nexus_ui'])
-        self.assertEqual(named['execState']['aspect_lock'], '16:9')
+        self.assertEqual(named['execState']['aspect_lock'], '9:16')
         start = next(n for n in docs['nexus']['nodes']
                      if n['type'] == 'MarkdownNote')
-        self.assertIn('context_latent is 1344x768',
+        self.assertIn('context_latent is 768x1344',
                       start['widgets_values'][0])
         self.assertEqual((state['frames'], state['segments']), (328, 5))
         self.assertEqual(state['story']['clips'], 5)
