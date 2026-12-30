@@ -170,15 +170,24 @@ class AutoPromptContract(unittest.TestCase):
                              for n in ctx['nodes']))
         self.assertFalse(any(n['type'] == 'VHS_BatchManager'
                              for n in ctx['nodes']))
-        # latent saved before upscale/decode: sampler -> SaveLatent -> both
-        save_lat = next(n for n in ctx['nodes'] if n['type'] == 'SaveLatent')
+        # AV latent leaf: stock SaveLatent crashes on H3 NestedTensor and
+        # must never sit in series; Motion Context saver is a leaf branch
+        # off the sampler, decode/upscale wired straight to the sampler.
+        self.assertFalse(any(n['type'] == 'SaveLatent'
+                             for n in ctx['nodes']))
+        save_lat = next(n for n in ctx['nodes']
+                        if n['type'] == 'MiniMaxH3MotionContextSaveLatent')
         links = {l[0]: l for l in ctx['links']}
         src = links[save_lat['inputs'][0]['link']]
         self.assertEqual(nodes[src[1]]['type'], 'SamplerCustomAdvanced')
+        self.assertEqual(save_lat['widgets_values'][1], 0)  # clip_index auto
+        self.assertEqual(save_lat['outputs'][0]['links'], [])
+        sampler = nodes[src[1]]
         dst_types = {nodes[links[l][3]]['type']
-                     for l in save_lat['outputs'][0]['links']}
-        self.assertEqual(dst_types,
-                         {'MMH3UltimateUpscale', 'VAEDecodeAudio'})
+                     for l in sampler['outputs'][0]['links']}
+        self.assertEqual(dst_types, {'MiniMaxH3MotionContextSaveLatent',
+                                     'MMH3UltimateUpscale',
+                                     'VAEDecodeAudio'})
         # zero-step defaults: bands ON, upscale group bypassed
         self.assertEqual(nodes[231]['widgets_values'], [True])
         self.assertTrue(all(nodes[i]['mode'] == 4 for i in range(199, 210)))

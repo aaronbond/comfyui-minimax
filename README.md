@@ -19,10 +19,12 @@ already fixed at 1344x768 in its panel. The live preview is 640px,
 248 frames at 10fps, so the preview decoder does not try to decode
 the whole take at full size. Decode is chunked (**VAEDecodeTiled**,
 tile 1024/64, temporal 64/8) instead of one full-minute VAE decode,
-and the sampled latent plus a prompt+seed `.txt` sidecar are saved
-to disk — seed in every filename, shared prefix — **before** the
-optional upscale and decode, so a decode/combine freeze never loses
-the take (re-decode the `.latent` instead of re-sampling). There is
+and the sampled AV latent plus a prompt+seed `.txt` sidecar are saved
+to disk — seed in every filename, shared prefix — by leaf branches
+off the sampler (Motion Context AV saver; stock SaveLatent crashes
+on H3's nested audio+video latent), so a decode/combine freeze
+never loses the take and a leaf save failure cannot block the video
+(re-decode the `.safetensors` latent instead of re-sampling). There is
 deliberately **no VHS meta-batch in the Context graph**: meta batch
 needs a Load Video/Images input to slice frames and auto-requeue,
 which a generated nested audio+video sampler latent does not have
