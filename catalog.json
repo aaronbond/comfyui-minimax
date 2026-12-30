@@ -190,7 +190,7 @@
    "id": "minimax-h3-reference-to-video-context-windows",
    "file": "workflows/MiniMax H3/ARN - MiniMax - R2V - Auto Prompt - Context Windows 60s.json",
    "title": "ARN \u00b7 MiniMax H3 reference to video \u00b7 Context Windows 60s",
-   "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are five equal fifths of the duration node (60s preset). Landscape 768x1344 preset, chunked tiled decode, AV latent saved by a leaf branch off the sampler (Motion Context saver; stock SaveLatent crashes on H3 nested AV latents), seed in filenames. Optional 1.5x face-safe latent upscale.",
+   "description": "Minute-long reference-to-video takes past the 15-second single-pass limit: MiniMax H3 sampled in overlapping context windows, preset to 60 seconds, from a video reference or multiple images, sound included. Auto Prompt is auto-split into five time-band prompts by one writer call with ===BAND n=== split points, split in-graph, full text in one display with editable override (references repeated per band, effective band prompts visible read-only, missing/empty bands fall back to the full prompt) so the take follows the arc; toggle off for single-prompt (band writer does not run). Bands are five equal fifths of the duration node (60s preset). Landscape 768x1344 preset, chunked tiled decode, AV latent saved by a leaf branch off the sampler (Motion Context saver; stock SaveLatent crashes on H3 nested AV latents), seed in filenames. Optional 1.5x face-safe latent upscale. MANUAL PROMPT toggle bypasses Auto Prompt text; duration clamped 5-149s everywhere; clean zoned layout, zero node overlaps.",
    "model": "MiniMax H3",
    "output": "Video",
    "tags": [
@@ -1115,8 +1115,8 @@
   {
    "id": "arn-minimax-h3-nexus-story",
    "file": "workflows/MiniMax H3/ARN - MiniMax - Nexus Story 60s.json",
-   "title": "ARN \u00b7 MiniMax H3 Nexus Story 60s \u00b7 upscale 48fps",
-   "description": "All-in-one Nexus panel preset: Story-written chained clips from references, optional long audio track, 1.5x latent upscale with refine, 48fps smoothing and Create movie, about 61 seconds.",
+   "title": "ARN \u00b7 MiniMax H3 Nexus Story 60s \u00b7 portrait, upscale off by default",
+   "description": "All-in-one Nexus panel preset: Story-written chained clips from references, optional long audio track, 1.5x latent upscale with refine, 48fps smoothing and Create movie, about 61 seconds. Auto-upscale and 48fps OFF by default for speed; enable in Finish panel. Exact LLM model ID qwen/qwen3-vl-235b-a22b-instruct.",
    "model": "MiniMax H3",
    "output": "Video",
    "tags": [

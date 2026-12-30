@@ -1,2890 +1,2885 @@
 {
-  "id": "17e4ff97-f132-4edf-939d-00157aa13922",
-  "revision": 0,
-  "last_node_id": 207,
-  "last_link_id": 437,
-  "nodes": [
+ "id": "17e4ff97-f132-4edf-939d-00157aa13922",
+ "revision": 0,
+ "last_node_id": 207,
+ "last_link_id": 437,
+ "nodes": [
+  {
+   "id": 121,
+   "type": "VAELoader",
+   "pos": [
+    -4600,
+    2460
+   ],
+   "size": [
+    640,
+    70
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
     {
-      "id": 121,
-      "type": "VAELoader",
-      "pos": [
-        -4378.916920441113,
-        5042.573095585257
-      ],
-      "size": [
-        640,
-        70
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "VAE",
-          "type": "VAE",
-          "links": [
-            236,
-            369,
-            430
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "VAELoader",
-        "models": [
-          {
-            "name": "minimax_h3_video_vae_fp16.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
-            "directory": "vae"
-          }
-        ]
-      },
-      "widgets_values": [
-        "minimax_h3_video_vae_fp16.safetensors"
-      ],
-      "widgets_values_named": {
-        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
-      }
-    },
-    {
-      "id": 127,
-      "type": "CLIPLoader",
-      "pos": [
-        -4378.916920441113,
-        4852.573095585254
-      ],
-      "size": [
-        640,
-        120
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "CLIP",
-          "type": "CLIP",
-          "links": [
-            258,
-            370
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "CLIPLoader",
-        "models": [
-          {
-            "name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
-            "directory": "text_encoders"
-          }
-        ]
-      },
-      "widgets_values": [
-        "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
-        "minimax",
-        "default"
-      ],
-      "widgets_values_named": {
-        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
-        "type": "minimax",
-        "device": "default"
-      }
-    },
-    {
-      "id": 133,
-      "type": "VAEDecodeTiled",
-      "pos": [
-        -785.0347701221433,
-        4930.594314947039
-      ],
-      "size": [
-        230,
-        170
-      ],
-      "flags": {},
-      "order": 21,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "samples",
-          "type": "LATENT",
-          "link": 295
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 236
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            426
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.48.0",
-        "Node name for S&R": "VAEDecodeTiled"
-      },
-      "title": "VAE DECODE (TILED) \u2014 temporal chunks 64/8, tile 1024/64",
-      "widgets_values": [
-        1024,
-        64,
-        64,
-        8
-      ],
-      "widgets_values_named": {
-        "tile_size": 1024,
-        "overlap": 64,
-        "temporal_size": 64,
-        "temporal_overlap": 8
-      }
-    },
-    {
-      "id": 134,
-      "type": "VAEDecodeAudio",
-      "pos": [
-        -795.5285407000345,
-        4976.3929944529045
-      ],
-      "size": [
-        230,
-        60
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 22,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "samples",
-          "type": "LATENT",
-          "link": 296
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 235
-        }
-      ],
-      "outputs": [
-        {
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            427
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "VAEDecodeAudio"
-      }
-    },
-    {
-      "id": 122,
-      "type": "VAELoader",
-      "pos": [
-        -4378.916920441113,
-        5172.573095585256
-      ],
-      "size": [
-        650,
-        70
-      ],
-      "flags": {},
-      "order": 2,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "VAE",
-          "type": "VAE",
-          "links": [
-            235,
-            368
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "VAELoader",
-        "models": [
-          {
-            "name": "minimax_h3_audio_vae_fp32.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
-            "directory": "vae"
-          }
-        ]
-      },
-      "widgets_values": [
-        "minimax_h3_audio_vae_fp32.safetensors"
-      ],
-      "widgets_values_named": {
-        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
-      }
-    },
-    {
-      "id": 149,
-      "type": "BasicGuider",
-      "pos": [
-        -774.2052735381698,
-        5224.445754758584
-      ],
-      "size": [
-        360,
-        60
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 17,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 415
-        },
-        {
-          "name": "conditioning",
-          "type": "CONDITIONING",
-          "link": 419
-        }
-      ],
-      "outputs": [
-        {
-          "name": "GUIDER",
-          "type": "GUIDER",
-          "links": [
-            285
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "BasicGuider"
-      }
-    },
-    {
-      "id": 177,
-      "type": "ComfyMathExpression",
-      "pos": [
-        -2876.0421953457458,
-        5255.953959866084
-      ],
-      "size": [
-        360,
-        128
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 10,
-      "mode": 0,
-      "inputs": [
-        {
-          "label": "a",
-          "name": "values.a",
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": 353
-        },
-        {
-          "label": "b",
-          "name": "values.b",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": []
-        },
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            373
-          ]
-        },
-        {
-          "name": "BOOL",
-          "type": "BOOLEAN",
-          "links": []
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "ComfyMathExpression"
-      },
-      "widgets_values": [
-        "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
-      ],
-      "widgets_values_named": {
-        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
-      }
-    },
-    {
-      "id": 183,
-      "type": "MarkdownNote",
-      "pos": [
-        -2387.3900285344544,
-        4211.1166878273025
-      ],
-      "size": [
-        781.9915208371285,
-        340
-      ],
-      "flags": {},
-      "order": 3,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Note: HearmemanAI",
-      "properties": {},
-      "widgets_values": [
-        "## MiniMax H3, by HearmemanAI\n\nI build these workflows and post every one of them in my Discord. That is also the place to ask if something breaks:\n\nhttps://discord.gg/ZVWVhT43GW\n\nYou get this workflow already installed, with the models downloaded and the loaders pointed at them, on my MiniMax RunPod template:\n\nhttps://get.runpod.io/minimax-template\n"
-      ],
-      "widgets_values_named": {
-        "text": "## MiniMax H3, by HearmemanAI\n\nI build these workflows and post every one of them in my Discord. That is also the place to ask if something breaks:\n\nhttps://discord.gg/ZVWVhT43GW\n\nYou get this workflow already installed, with the models downloaded and the loaders pointed at them, on my MiniMax RunPod template:\n\nhttps://get.runpod.io/minimax-template\n"
-      },
-      "color": "#222",
-      "bgcolor": "#000"
-    },
-    {
-      "id": 184,
-      "type": "MiniMaxH3ReferenceToVideo",
-      "pos": [
-        -1136.246964985941,
-        4935.550920609575
-      ],
-      "size": [
-        400,
-        604
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 14,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 370
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 369
-        },
-        {
-          "name": "audio_vae",
-          "type": "VAE",
-          "link": 368
-        },
-        {
-          "label": "ref_image_0",
-          "name": "ref_images.ref_image_0",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 374
-        },
-        {
-          "label": "ref_image_1",
-          "name": "ref_images.ref_image_1",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 375
-        },
-        {
-          "label": "ref_image_2",
-          "name": "ref_images.ref_image_2",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 376
-        },
-        {
-          "label": "ref_image_3",
-          "name": "ref_images.ref_image_3",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 377
-        },
-        {
-          "label": "ref_image_4",
-          "name": "ref_images.ref_image_4",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 378
-        },
-        {
-          "label": "ref_image_5",
-          "name": "ref_images.ref_image_5",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 379
-        },
-        {
-          "label": "ref_image_6",
-          "name": "ref_images.ref_image_6",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 380
-        },
-        {
-          "label": "ref_image_7",
-          "name": "ref_images.ref_image_7",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 381
-        },
-        {
-          "label": "ref_image_8",
-          "name": "ref_images.ref_image_8",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 382
-        },
-        {
-          "label": "ref_video_0",
-          "name": "ref_videos.ref_video_0",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 383
-        },
-        {
-          "label": "ref_video_1",
-          "name": "ref_videos.ref_video_1",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 384
-        },
-        {
-          "label": "ref_video_2",
-          "name": "ref_videos.ref_video_2",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 385
-        },
-        {
-          "label": "ref_video_audio_0",
-          "name": "ref_video_audios.ref_video_audio_0",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 386
-        },
-        {
-          "label": "ref_video_audio_1",
-          "name": "ref_video_audios.ref_video_audio_1",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 387
-        },
-        {
-          "label": "ref_video_audio_2",
-          "name": "ref_video_audios.ref_video_audio_2",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 388
-        },
-        {
-          "label": "ref_audio_0",
-          "name": "ref_audios.ref_audio_0",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 389
-        },
-        {
-          "label": "ref_audio_1",
-          "name": "ref_audios.ref_audio_1",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 390
-        },
-        {
-          "label": "ref_audio_2",
-          "name": "ref_audios.ref_audio_2",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 391
-        },
-        {
-          "name": "prompt",
-          "type": "STRING",
-          "widget": {
-            "name": "prompt"
-          },
-          "link": 395
-        },
-        {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": 372
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": 371
-        },
-        {
-          "name": "length",
-          "type": "INT",
-          "widget": {
-            "name": "length"
-          },
-          "link": 373
-        }
-      ],
-      "outputs": [
-        {
-          "name": "positive",
-          "type": "CONDITIONING",
-          "links": [
-            392,
-            425
-          ]
-        },
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            417
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.32.0",
-        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
-      },
-      "widgets_values": [
-        "",
-        768,
-        1344,
-        328,
-        "match"
-      ],
-      "widgets_values_named": {
-        "prompt": "",
-        "width": 768,
-        "height": 1344,
-        "length": 328,
-        "ref_image_size": "match"
-      }
-    },
-    {
-      "id": 141,
-      "type": "ModelPreviewOverrideKJ",
-      "pos": [
-        -3508.820520184824,
-        4683.716161442042
-      ],
-      "size": [
-        386.40436891616855,
-        568.8653420124174
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 12,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 297
-        },
-        {
-          "name": "vae",
-          "shape": 7,
-          "type": "VAE",
-          "link": null
-        },
-        {
-          "name": "preview_frames",
-          "type": "INT",
-          "widget": {
-            "name": "preview_frames"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            278
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-kjnodes",
-        "ver": "1289b52fbb6d64a339a4047b9ea74cf7758ccf1e",
-        "Node name for S&R": "ModelPreviewOverrideKJ",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "kjPovPanelH": 193
-      },
-      "widgets_values": [
-        640,
-        92,
-        true,
-        248,
-        10,
-        "taeh3.safetensors",
-        ""
-      ],
-      "widgets_values_named": {
-        "max_resolution": 640,
-        "jpeg_quality": 92,
-        "suppress_default_preview": true,
-        "preview_frames": 248,
-        "preview_fps": 10,
-        "tiny_vae": "taeh3.safetensors",
-        "preview": ""
-      },
-      "title": "Live preview \u2014 640px, 248 frames @10fps (taeh3 tiny VAE)"
-    },
-    {
-      "id": 135,
-      "type": "UNETLoader",
-      "pos": [
-        -4378.916920441113,
-        4702.57309558526
-      ],
-      "size": [
-        640,
-        90
-      ],
-      "flags": {},
-      "order": 4,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            297
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "UNETLoader",
-        "models": [
-          {
-            "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-            "directory": "diffusion_models"
-          }
-        ]
-      },
-      "widgets_values": [
-        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-        "default"
-      ],
-      "widgets_values_named": {
-        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-        "weight_dtype": "default"
-      }
-    },
-    {
-      "id": 186,
-      "type": "Display Any (rgthree)",
-      "pos": [
-        -1213.521492859783,
-        5323.286392246975
-      ],
-      "size": [
-        716.2976853393541,
-        585.5188890389163
-      ],
-      "flags": {},
-      "order": 13,
-      "mode": 0,
-      "inputs": [
-        {
-          "dir": 3,
-          "name": "source",
-          "type": "*",
-          "link": 394
-        }
-      ],
-      "outputs": [],
-      "title": "Generated Prompt (read-only)",
-      "properties": {
-        "cnr_id": "rgthree-comfy",
-        "ver": "6b76ee6f2c5a007710b5a16f97c94330d6ecc871",
-        "Node name for S&R": "Display Any (rgthree)",
-        "aux_id": "rgthree/rgthree-comfy"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "output": ""
-      }
-    },
-    {
-      "id": 119,
-      "type": "VHS_VideoCombine",
-      "pos": [
-        -448.33431562667664,
-        4581.15511653993
-      ],
-      "size": [
-        697.8874926365747,
-        334
-      ],
-      "flags": {},
-      "order": 23,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 253
-        },
-        {
-          "name": "audio",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 254
-        },
-        {
-          "name": "meta_batch",
-          "shape": 7,
-          "type": "VHS_BatchManager",
-          "link": null
-        },
-        {
-          "name": "vae",
-          "shape": 7,
-          "type": "VAE",
-          "link": null
-        },
-        {
-          "name": "filename_prefix",
-          "type": "STRING",
-          "link": 437,
-          "widget": {
-            "name": "filename_prefix"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "name": "Filenames",
-          "type": "VHS_FILENAMES",
-          "links": []
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-videohelpersuite",
-        "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b",
-        "Node name for S&R": "VHS_VideoCombine",
-        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite"
-      },
-      "widgets_values": {
-        "frame_rate": 24,
-        "loop_count": 0,
-        "filename_prefix": "MiniMaxH3_R2V_motionstory_seed0",
-        "format": "video/h264-mp4",
-        "pix_fmt": "yuv420p",
-        "crf": 12,
-        "save_metadata": false,
-        "trim_to_audio": false,
-        "pingpong": false,
-        "save_output": true,
-        "videopreview": {
-          "hidden": false,
-          "paused": false,
-          "params": {}
-        }
-      },
-      "widgets_values_named": {
-        "frame_rate": 24,
-        "loop_count": 0,
-        "filename_prefix": "MiniMaxH3_R2V_motionstory_seed0",
-        "format": "video/h264-mp4",
-        "pix_fmt": "yuv420p",
-        "crf": 12,
-        "save_metadata": false,
-        "trim_to_audio": false,
-        "pingpong": false,
-        "save_output": true,
-        "videopreview": {
-          "hidden": false,
-          "paused": false,
-          "params": {}
-        }
-      },
-      "title": "SAVE CLIP \u2014 filename carries the seed (auto)"
-    },
-    {
-      "id": 115,
-      "type": "ResolutionSelector",
-      "pos": [
-        -2926.7289556067576,
-        5293.253321975041
-      ],
-      "size": [
-        272.85090151491295,
-        150
-      ],
-      "flags": {},
-      "order": 5,
-      "mode": 0,
-      "showAdvanced": true,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "width",
-          "type": "INT",
-          "links": [
-            372,
-            397
-          ]
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "links": [
-            371,
-            396
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "ResolutionSelector"
-      },
-      "widgets_values": [
-        "9:16 (Portrait Widescreen)",
-        0.98,
-        32
-      ],
-      "widgets_values_named": {
-        "aspect_ratio": "9:16 (Portrait Widescreen)",
-        "megapixels": 0.98,
-        "multiple": 32
-      },
-      "color": "#232",
-      "bgcolor": "#353",
-      "title": "RESOLUTION \u2014 preset 9:16 portrait 768x1344 (0.98MP x32); only place to change it"
-    },
-    {
-      "id": 154,
-      "type": "RandomNoise",
-      "pos": [
-        -1171.827832817271,
-        4679.734767600659
-      ],
-      "size": [
-        360,
-        90
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 6,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "noise_seed",
-          "type": "INT",
-          "link": 431,
-          "widget": {
-            "name": "noise_seed"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "name": "NOISE",
-          "type": "NOISE",
-          "links": [
-            284
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "RandomNoise"
-      },
-      "widgets_values": [
-        703673408085144,
-        "randomize"
-      ],
-      "widgets_values_named": {
-        "noise_seed": 703673408085144,
-        "control_after_generate": "randomize"
-      },
-      "title": "RandomNoise \u2014 seed wired from SEED node above"
-    },
-    {
-      "id": 132,
-      "type": "PrimitiveFloat",
-      "pos": [
-        -2921.0294692802986,
-        5139.050165067919
-      ],
-      "size": [
-        270,
-        70
-      ],
-      "flags": {},
-      "order": 7,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": [
-            353,
-            401
-          ]
-        }
-      ],
-      "title": "Clip duration 13.5s \u2014 must match Story Frames 328",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "PrimitiveFloat"
-      },
-      "widgets_values": [
-        13.5
-      ],
-      "widgets_values_named": {
-        "value": 13.5
-      },
-      "color": "#232",
-      "bgcolor": "#353"
-    },
-    {
-      "id": 153,
-      "type": "SamplerCustomAdvanced",
-      "pos": [
-        -814.9706154020321,
-        5024.937976589129
-      ],
-      "size": [
-        230,
-        140
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 20,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "noise",
-          "type": "NOISE",
-          "link": 284
-        },
-        {
-          "name": "guider",
-          "type": "GUIDER",
-          "link": 285
-        },
-        {
-          "name": "sampler",
-          "type": "SAMPLER",
-          "link": 286
-        },
-        {
-          "name": "sigmas",
-          "type": "SIGMAS",
-          "link": 413
-        },
-        {
-          "name": "latent_image",
-          "type": "LATENT",
-          "link": 420
-        }
-      ],
-      "outputs": [
-        {
-          "name": "output",
-          "type": "LATENT",
-          "links": [
-            295,
-            296,
-            421
-          ]
-        },
-        {
-          "name": "denoised_output",
-          "type": "LATENT",
-          "links": []
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "SamplerCustomAdvanced"
-      }
-    },
-    {
-      "id": 185,
-      "type": "MiniMaxH3ReferencePack",
-      "pos": [
-        -2572.794001754604,
-        4632.630040393377
-      ],
-      "size": [
-        1340,
-        1342
-      ],
-      "flags": {},
-      "order": 11,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "openrouter_api_key",
-          "shape": 7,
-          "type": "STRING",
-          "widget": {
-            "name": "openrouter_api_key"
-          },
-          "link": 410
-        },
-        {
-          "name": "width",
-          "shape": 7,
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": 397
-        },
-        {
-          "name": "height",
-          "shape": 7,
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": 396
-        },
-        {
-          "name": "length_seconds",
-          "shape": 7,
-          "type": "FLOAT",
-          "widget": {
-            "name": "length_seconds"
-          },
-          "link": 401
-        }
-      ],
-      "outputs": [
-        {
-          "name": "image_1",
-          "type": "IMAGE",
-          "links": [
-            374
-          ]
-        },
-        {
-          "name": "image_2",
-          "type": "IMAGE",
-          "links": [
-            375
-          ]
-        },
-        {
-          "name": "image_3",
-          "type": "IMAGE",
-          "links": [
-            376
-          ]
-        },
-        {
-          "name": "image_4",
-          "type": "IMAGE",
-          "links": [
-            377
-          ]
-        },
-        {
-          "name": "image_5",
-          "type": "IMAGE",
-          "links": [
-            378
-          ]
-        },
-        {
-          "name": "image_6",
-          "type": "IMAGE",
-          "links": [
-            379
-          ]
-        },
-        {
-          "name": "image_7",
-          "type": "IMAGE",
-          "links": [
-            380
-          ]
-        },
-        {
-          "name": "image_8",
-          "type": "IMAGE",
-          "links": [
-            381
-          ]
-        },
-        {
-          "name": "image_9",
-          "type": "IMAGE",
-          "links": [
-            382
-          ]
-        },
-        {
-          "name": "video_1",
-          "type": "IMAGE",
-          "links": [
-            383
-          ]
-        },
-        {
-          "name": "video_2",
-          "type": "IMAGE",
-          "links": [
-            384
-          ]
-        },
-        {
-          "name": "video_3",
-          "type": "IMAGE",
-          "links": [
-            385
-          ]
-        },
-        {
-          "name": "video_audio_1",
-          "type": "AUDIO",
-          "links": [
-            386
-          ]
-        },
-        {
-          "name": "video_audio_2",
-          "type": "AUDIO",
-          "links": [
-            387
-          ]
-        },
-        {
-          "name": "video_audio_3",
-          "type": "AUDIO",
-          "links": [
-            388
-          ]
-        },
-        {
-          "name": "audio_1",
-          "type": "AUDIO",
-          "links": [
-            389
-          ]
-        },
-        {
-          "name": "audio_2",
-          "type": "AUDIO",
-          "links": [
-            390
-          ]
-        },
-        {
-          "name": "audio_3",
-          "type": "AUDIO",
-          "links": [
-            391
-          ]
-        },
-        {
-          "name": "prompt",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "name": "debug",
-          "type": "STRING",
-          "links": []
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-minimaxrefpack",
-        "ver": "0.3.5",
-        "Node name for S&R": "MiniMaxH3ReferencePack"
-      },
-      "widgets_values": [
-        "",
-        "{\"references\":[]}",
-        "",
-        "none",
-        "",
-        "google/gemini-3-flash-preview",
-        "none",
-        "",
-        "",
-        "auto",
-        768,
-        1344,
-        8,
-        1344,
-        ""
-      ],
-      "widgets_values_named": {
-        "direction": "",
-        "references_json": "{\"references\":[]}",
-        "system_prompt": "",
-        "prompt_provider": "none",
-        "openrouter_api_key": "",
-        "openrouter_model": "google/gemini-3-flash-preview",
-        "reasoning_effort": "none",
-        "api_base": "",
-        "local_model_slug": "",
-        "job_type": "auto",
-        "width": 768,
-        "height": 1344,
-        "length_seconds": 8,
-        "max_reference_edge": 2048,
-        "mmrp_block": ""
-      },
-      "title": "1. REFERENCES ONLY \u2014 load here (direction + key boxes DEAD)"
-    },
-    {
-      "id": 137,
-      "type": "Power Lora Loader (rgthree)",
-      "pos": [
-        -2944.438110489696,
-        4689.746552341111
-      ],
-      "size": [
-        333.1635151560796,
-        149.55640716957078
-      ],
-      "flags": {},
-      "order": 15,
-      "mode": 0,
-      "inputs": [
-        {
-          "dir": 3,
-          "name": "model",
-          "type": "MODEL",
-          "link": 278
-        },
-        {
-          "dir": 3,
-          "name": "clip",
-          "type": "CLIP",
-          "link": 258
-        }
-      ],
-      "outputs": [
-        {
-          "dir": 4,
-          "name": "MODEL",
-          "shape": 3,
-          "type": "MODEL",
-          "links": [
-            334
-          ]
-        },
-        {
-          "dir": 4,
-          "name": "CLIP",
-          "shape": 3,
-          "type": "CLIP",
-          "links": []
-        }
-      ],
-      "properties": {
-        "cnr_id": "rgthree-comfy",
-        "ver": "6b76ee6f2c5a007710b5a16f97c94330d6ecc871",
-        "Show Strengths": "Single Strength",
-        "Match": "",
-        "aux_id": "rgthree/rgthree-comfy",
-        "models": [
-          {
-            "name": "h3_antiburn_universal_v1.safetensors",
-            "url": "https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA/resolve/main/h3_antiburn_universal_v1.safetensors",
-            "directory": "loras"
-          }
-        ]
-      },
-      "widgets_values": [
-        {},
-        {
-          "type": "PowerLoraLoaderHeaderWidget"
-        },
-        {
-          "on": false,
-          "lora": "h3_antiburn_universal_v1.safetensors",
-          "strength": 0.5,
-          "strengthTwo": null
-        },
-        {},
-        ""
-      ],
-      "widgets_values_named": {
-        "divider": {},
-        "PowerLoraLoaderHeaderWidget": {
-          "type": "PowerLoraLoaderHeaderWidget"
-        },
-        "\u2795 Add Lora": ""
-      },
-      "color": "#223",
-      "bgcolor": "#335"
-    },
-    {
-      "id": 193,
-      "type": "PrimitiveString",
-      "pos": [
-        -2901.113232306414,
-        4900.536651176467
-      ],
-      "size": [
-        210,
-        58
-      ],
-      "flags": {},
-      "order": 8,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            410
-          ]
-        }
-      ],
-      "title": "DEAD \u2014 do not use (Story has its own key)",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.32.0",
-        "Node name for S&R": "PrimitiveString"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "value": ""
-      }
-    },
-    {
-      "id": 158,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        -2909.9914992317536,
-        5054.869781502247
-      ],
-      "size": [
-        428.15337285649343,
-        82
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 16,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 334
-        }
-      ],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            414
-          ]
-        }
-      ],
-      "title": "Turbo LoRA (Always On, Don't Touch)",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "LoraLoaderModelOnly",
-        "models": [
-          {
-            "name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-            "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-            "directory": "loras"
-          }
-        ]
-      },
-      "widgets_values": [
-        "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-        1
-      ],
-      "widgets_values_named": {
-        "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
-        "strength_model": 1
-      },
-      "color": "#322",
-      "bgcolor": "#533"
-    },
-    {
-      "id": 150,
-      "type": "KSamplerSelect",
-      "pos": [
-        -1172.294785690542,
-        4813.149870307268
-      ],
-      "size": [
-        370,
-        70
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 9,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "SAMPLER",
-          "type": "SAMPLER",
-          "links": [
-            286
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "KSamplerSelect"
-      },
-      "widgets_values": [
-        "euler"
-      ],
-      "widgets_values_named": {
-        "sampler_name": "euler"
-      }
-    },
-    {
-      "id": 194,
-      "type": "BasicScheduler",
-      "pos": [
-        -1155.2954226515255,
-        4979.697844268334
-      ],
-      "size": [
-        270,
-        106
-      ],
-      "flags": {},
-      "order": 18,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 416
-        }
-      ],
-      "outputs": [
-        {
-          "name": "SIGMAS",
-          "type": "SIGMAS",
-          "links": [
-            413
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.34.0",
-        "Node name for S&R": "BasicScheduler"
-      },
-      "widgets_values": [
-        "simple",
-        8,
-        1
-      ],
-      "widgets_values_named": {
-        "scheduler": "simple",
-        "steps": 8,
-        "denoise": 1
-      }
-    },
-    {
-      "id": 195,
-      "type": "MiniMaxH3SigmaShift",
-      "pos": [
-        -1155.2954226515255,
-        5129.697844268334
-      ],
-      "size": [
-        277,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 414
-        },
-        {
-          "localized_name": "shift_video",
-          "name": "shift_video",
-          "type": "FLOAT",
-          "widget": {
-            "name": "shift_video"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "shift_audio",
-          "name": "shift_audio",
-          "type": "FLOAT",
-          "widget": {
-            "name": "shift_audio"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            415,
-            416
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.45.0",
-        "Node name for S&R": "MiniMaxH3SigmaShift"
-      },
-      "widgets_values": [
-        12,
-        3
-      ],
-      "widgets_values_named": {
-        "shift_video": 12,
-        "shift_audio": 3
-      }
-    },
-    {
-      "id": 196,
-      "type": "MiniMaxH3MotionContext",
-      "pos": [
-        -450,
-        5050
-      ],
-      "size": [
-        360,
-        190
-      ],
-      "flags": {},
-      "order": 24,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "MiniMaxH3MotionContext"
-      },
-      "inputs": [
-        {
-          "name": "conditioning",
-          "type": "CONDITIONING",
-          "link": 392
-        },
-        {
-          "name": "latent",
-          "type": "LATENT",
-          "link": 417
-        },
-        {
-          "name": "context_latent",
-          "shape": 7,
-          "type": "LATENT",
-          "link": 418
-        }
-      ],
-      "outputs": [
-        {
-          "name": "conditioning",
-          "type": "CONDITIONING",
-          "links": [
-            419
-          ]
-        },
-        {
-          "name": "trim_frames",
-          "type": "INT",
-          "links": [
-            422,
-            428
-          ]
-        },
-        {
-          "name": "latent",
-          "type": "LATENT",
-          "links": [
-            420
-          ]
-        },
-        {
-          "name": "geiru_drop",
-          "type": "INT",
-          "links": [
-            424,
-            429
-          ]
-        }
-      ],
-      "widgets_values": [
-        "22",
-        120,
-        true,
-        12
-      ],
-      "widgets_values_named": {
-        "context_length": "22",
-        "audio_context_length": 120,
-        "geiru_drop": true,
-        "sound_release": 12
-      },
-      "color": "#223",
-      "bgcolor": "#335",
-      "title": "H3 Motion Context \u2014 carry previous clip"
-    },
-    {
-      "id": 197,
-      "type": "MiniMaxH3MotionContextLoadLatent",
-      "pos": [
-        -450,
-        5280
-      ],
-      "size": [
-        360,
-        150
-      ],
-      "flags": {},
-      "order": 25,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "MiniMaxH3MotionContextLoadLatent"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            418
-          ]
-        },
-        {
-          "name": "clip_index",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "name": "shot",
-          "type": "INT",
-          "links": []
-        }
-      ],
-      "widgets_values": [
-        "motion_story_60s",
-        0,
-        false,
-        "output"
-      ],
-      "widgets_values_named": {
-        "latent_path": "motion_story_60s",
-        "clip_index": 0,
-        "stock_format": false,
-        "folder": "output"
-      },
-      "color": "#223",
-      "bgcolor": "#335",
-      "title": "Load previous clip latent"
-    },
-    {
-      "id": 198,
-      "type": "MiniMaxH3MotionContextSaveLatent",
-      "pos": [
-        -60,
-        5050
-      ],
-      "size": [
-        270,
-        190
-      ],
-      "flags": {},
-      "order": 26,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "MiniMaxH3MotionContextSaveLatent"
-      },
-      "inputs": [
-        {
-          "name": "latent",
-          "type": "LATENT",
-          "link": 421
-        },
-        {
-          "name": "pin_frames",
-          "shape": 7,
-          "type": "INT",
-          "link": 422
-        },
-        {
-          "name": "prompt",
-          "shape": 7,
-          "type": "STRING",
-          "link": 423
-        },
-        {
-          "name": "geiru_drop",
-          "shape": 7,
-          "type": "INT",
-          "link": 424
-        },
-        {
-          "name": "conditioning",
-          "shape": 7,
-          "type": "CONDITIONING",
-          "link": 425
-        }
-      ],
-      "outputs": [
-        {
-          "name": "latent_path",
-          "type": "STRING",
-          "links": []
-        }
-      ],
-      "widgets_values": [
-        "motion_story_60s/clip",
-        1
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "motion_story_60s/clip",
-        "clip_index": 1
-      },
-      "color": "#223",
-      "bgcolor": "#335",
-      "title": "Save clip latent"
-    },
-    {
-      "id": 199,
-      "type": "MiniMaxH3MotionContextTrim",
-      "pos": [
-        -450,
-        5510
-      ],
-      "size": [
-        330,
-        150
-      ],
-      "flags": {},
-      "order": 27,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "MiniMaxH3MotionContextTrim"
-      },
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 426
-        },
-        {
-          "name": "trim_frames",
-          "type": "INT",
-          "widget": {
-            "name": "trim_frames"
-          },
-          "link": 428
-        },
-        {
-          "name": "audio",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 427
-        },
-        {
-          "name": "geiru_drop",
-          "shape": 7,
-          "type": "INT",
-          "link": 429
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [
-            253
-          ]
-        },
-        {
-          "name": "audio",
-          "type": "AUDIO",
-          "links": [
-            254
-          ]
-        }
-      ],
-      "widgets_values": [
-        0,
-        24,
-        true,
-        false
-      ],
-      "widgets_values_named": {
-        "trim_frames": 0,
-        "fps": 24,
-        "match_tail": true,
-        "last_clip": false
-      },
-      "color": "#223",
-      "bgcolor": "#335",
-      "title": "Trim carried head"
-    },
-    {
-      "id": 200,
-      "type": "MiniMaxH3MotionContextChain",
-      "pos": [
-        -60,
-        5280
-      ],
-      "size": [
-        270,
-        170
-      ],
-      "flags": {},
-      "order": 28,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "MiniMaxH3MotionContextChain"
-      },
-      "inputs": [],
-      "outputs": [],
-      "widgets_values": [
-        5,
-        ""
-      ],
-      "widgets_values_named": {
-        "segments": 5,
-        "h3mc_chain": ""
-      },
-      "color": "#223",
-      "bgcolor": "#335",
-      "title": "3. CHAIN \u2014 Run/Re-roll, Approve here (not ComfyUI Run)"
-    },
-    {
-      "id": 201,
-      "type": "MarkdownNote",
-      "pos": [
-        -450,
-        5700
-      ],
-      "size": [
-        700,
-        520
-      ],
-      "flags": {},
-      "order": 99,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Note: Motion Context Story chain",
-      "properties": {},
-      "widgets_values": [
-        "## Motion Context Story (~60s, one idea)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered, but you write\n**one story idea for the whole film** in the STORY panel below the reference\nmanager. The Story LLM plans the film and writes each clip's prompt in turn,\neach picking up where the last clip ended \u2014 no more Auto Prompt compressing\nthe whole story into clip 1. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Load references in the reference manager as usual (images / video / audio).\n   Its direction box and prompt output are **unused** in this workflow \u2014 leave\n   the direction minimal and the OpenRouter key box blank so it doesn't make a\n   wasted Auto Prompt call. Story has its own LLM settings (next step).\n2. In the STORY panel: write the whole-film idea, set **Clips** to 5, and in\n   the panel's LLM section pick **Online service \u2192 OpenRouter** and enter\n   your key/model there (separate from the reference manager's key box; the\n   model must be able to see pictures). Keep resolution fixed for the chain.\n3. References reach H3 through the reference manager, not Load Image nodes,\n   so the Story LLM may not see them. Add a **ref note** in the Story panel\n   for each reference describing it (\u201cPicture 1: the woman, blue eyes,\n   high ponytail\u2026\u201d, \u201cVideo 1: the market scene\u2026\u201d) so the written prompts\n   define them correctly. Story lists all 9 picture / 3 video / 3 audio\n   slots in its inventory \u2014 only the references you loaded and noted are\n   real; the rest are empty slots, so check clip 1's prompt doesn't cite\n   a <Picture N> you didn't load.\n4. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1\n   (Story writes its prompt first), Approve keeps it and Story writes the\n   next clip, Chain runs all 5 segments automatically. Re-roll reuses the\n   clip's prompt; a new take marks the next clip's prompt to be rewritten.\n5. To keep the final clip's ending, turn on Trim's `last_clip` before\n   approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off\n   and the ending loses 17 frames.\n6. Trimmed clips save in order (MiniMaxH3_R2V_motionstory) ready to\n   concatenate \u2014 but re-rolled rejects save too, so pick the kept take of\n   each clip before joining. Reset on the Chain node starts a new chain;\n   Clear latents deletes the old one. A new film also needs a new story\n   idea / Start over in the Story panel.\n\nSettings: context_length 22, audio_context_length 120 (voice carry),\ngeiru_drop on, Story frames preset to 328 (the panel can't read the wired\nclip length, so don't change duration without updating Story frames).\nAudio can dull down a long chain, especially with the turbo LoRA \u2014 listen\ncritically at joins."
-      ],
-      "widgets_values_named": {
-        "text": "## Motion Context Story (~60s, one idea)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered, but you write\n**one story idea for the whole film** in the STORY panel below the reference\nmanager. The Story LLM plans the film and writes each clip's prompt in turn,\neach picking up where the last clip ended \u2014 no more Auto Prompt compressing\nthe whole story into clip 1. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Load references in the reference manager as usual (images / video / audio).\n   Its direction box and prompt output are **unused** in this workflow \u2014 leave\n   the direction minimal and the OpenRouter key box blank so it doesn't make a\n   wasted Auto Prompt call. Story has its own LLM settings (next step).\n2. In the STORY panel: write the whole-film idea, set **Clips** to 5, and in\n   the panel's LLM section pick **Online service \u2192 OpenRouter** and enter\n   your key/model there (separate from the reference manager's key box; the\n   model must be able to see pictures). Keep resolution fixed for the chain.\n3. References reach H3 through the reference manager, not Load Image nodes,\n   so the Story LLM may not see them. Add a **ref note** in the Story panel\n   for each reference describing it (\u201cPicture 1: the woman, blue eyes,\n   high ponytail\u2026\u201d, \u201cVideo 1: the market scene\u2026\u201d) so the written prompts\n   define them correctly. Story lists all 9 picture / 3 video / 3 audio\n   slots in its inventory \u2014 only the references you loaded and noted are\n   real; the rest are empty slots, so check clip 1's prompt doesn't cite\n   a <Picture N> you didn't load.\n4. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1\n   (Story writes its prompt first), Approve keeps it and Story writes the\n   next clip, Chain runs all 5 segments automatically. Re-roll reuses the\n   clip's prompt; a new take marks the next clip's prompt to be rewritten.\n5. To keep the final clip's ending, turn on Trim's `last_clip` before\n   approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off\n   and the ending loses 17 frames.\n6. Trimmed clips save in order (MiniMaxH3_R2V_motionstory) ready to\n   concatenate \u2014 but re-rolled rejects save too, so pick the kept take of\n   each clip before joining. Reset on the Chain node starts a new chain;\n   Clear latents deletes the old one. A new film also needs a new story\n   idea / Start over in the Story panel.\n\nSettings: context_length 22, audio_context_length 120 (voice carry),\ngeiru_drop on, Story frames preset to 328 (the panel can't read the wired\nclip length, so don't change duration without updating Story frames).\nAudio can dull down a long chain, especially with the turbo LoRA \u2014 listen\ncritically at joins."
-      },
-      "color": "#432",
-      "bgcolor": "#653"
-    },
-    {
-      "id": 202,
-      "type": "MiniMaxH3MotionContextStory",
-      "pos": [
-        -2572,
-        6050
-      ],
-      "size": [
-        1100,
-        1500
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 30,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "MiniMaxH3MotionContextStory"
-      },
-      "inputs": [
-        {
-          "name": "vae",
-          "shape": 7,
-          "type": "VAE",
-          "link": 430
-        }
-      ],
-      "outputs": [
-        {
-          "name": "prompt",
-          "type": "STRING",
-          "links": [
-            394,
-            395,
-            423,
-            434
-          ]
-        }
-      ],
-      "widgets_values": [
-        "{\"version\": 1, \"story\": {\"idea\": \"\", \"dialogue\": \"\", \"clips\": 5, \"ahead\": 2, \"steer\": \"\", \"steer_clip\": 0, \"mode\": \"auto\", \"chain\": \"motion_story_60s\", \"next_run\": \"auto\", \"think\": false, \"seed\": 42, \"frames\": 328, \"fps\": 24, \"held\": 22, \"trim\": 17, \"ref_notes\": {}, \"extra_refs\": [], \"song\": false, \"song_start\": 0}}"
-      ],
-      "widgets_values_named": {
-        "story_ui": "{\"version\": 1, \"story\": {\"idea\": \"\", \"dialogue\": \"\", \"clips\": 5, \"ahead\": 2, \"steer\": \"\", \"steer_clip\": 0, \"mode\": \"auto\", \"chain\": \"motion_story_60s\", \"next_run\": \"auto\", \"think\": false, \"seed\": 42, \"frames\": 328, \"fps\": 24, \"held\": 22, \"trim\": 17, \"ref_notes\": {}, \"extra_refs\": [], \"song\": false, \"song_start\": 0}}"
-      },
-      "color": "#223",
-      "bgcolor": "#335",
-      "title": "2. STORY \u2014 idea + ref notes + LLM here"
-    },
-    {
-      "id": 203,
-      "type": "MarkdownNote",
-      "pos": [
-        -4408,
-        4080
-      ],
-      "size": [
-        940,
-        470
-      ],
-      "flags": {},
-      "order": 99,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "START HERE",
-      "properties": {},
-      "widgets_values": [
-        "# START HERE \u2014 ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow \u2014 leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = \u2026, Video 1 = \u2026, Audio 1 = \u2026; include accent/voice description), set LLM to Online service \u2192 OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 \u2192 Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s\u2192328, 10s\u2192243, 15s\u2192362).\n- Resolution: only the ResolutionSelector node counts (preset **9:16 portrait, 0.98 MP, multiple 32 = exactly 768x1344**). Keep it fixed for the whole chain.\n- Decode/preview match Context Windows: chunked VAEDecodeTiled (temporal 64/8) per clip and live preview 640px, 248 frames @10fps (temporal taeh3).\n- Outputs: each clip video filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent (with prompt) for the next clip.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n\n\n**Phantom references:** Story's inventory lists all 9 picture / 3 video / 3 audio slots \u2014 only references you loaded AND noted are real. Check clip 1's prompt doesn't cite a <Picture N>/<Video N>/<Audio N> you didn't load. Audio numbering: if a video reference carries sound it may take <Audio 1>, making a standalone voice <Audio 2> \u2014 verify tags in clip 1's prompt.\n\n**Dead boxes (also):** Power LoRA Loader CLIP output is unlinked (LoRAs there affect model only); ReferencePack prompt/debug outputs unlinked; Story held/trim are read from the graph. Chain latents live in output/motion_story_60s (distinct from pack defaults); Clear latents deletes that folder.\n\n**Anti-Burn LoRA (continuation clips only):** the Power LoRA Loader carries `h3_antiburn_universal_v1.safetensors` preset **OFF at strength 0.5**. It counters the saturation/contrast 'burn' that builds up across chained continuation clips, so it must stay OFF for clip 1 (nothing to correct yet; enabling it there shifts the look the rest of the chain inherits). Operating loop: render/re-roll clip 1 with it OFF, and once you Approve clip 1, flip it ON (0.5) before clip 2 renders, then leave it on for clips 2-5. New film / Reset back to clip 1: flip it OFF again. A/B at 0.4 / 0.5 / 0.6 on the same chain if 0.5 looks too weak/strong; there is no chain-aware auto-toggle in this graph, the flip is manual. Model-only here (CLIP output unlinked), same as other LoRAs in this loader.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** with many image refs, `max` + ReferencePack `max_reference_edge=2048` encodes every reference at up to a 2048px short edge (a 9-image pod run hit 191.79s/step on an RTX PRO 6000 WK in the Context graph). `match` sizes references to the output frame and should cut step time drastically \u2014 verify from the first step's s/it. Tradeoff: slightly softer fine identity detail (small faces, text) versus `max`; reserve `max` for hero/final clips with few refs (1-3). SageAttention is already on in the template (`\"sage\": true`); if still slow, check the ComfyUI log that it engaged rather than falling back."
-      ],
-      "widgets_values_named": {
-        "text": "# START HERE \u2014 ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow \u2014 leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = \u2026, Video 1 = \u2026, Audio 1 = \u2026; include accent/voice description), set LLM to Online service \u2192 OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 \u2192 Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s\u2192328, 10s\u2192243, 15s\u2192362).\n- Resolution: only the ResolutionSelector node counts (preset **9:16 portrait, 0.98 MP, multiple 32 = exactly 768x1344**). Keep it fixed for the whole chain.\n- Decode/preview match Context Windows: chunked VAEDecodeTiled (temporal 64/8) per clip and live preview 640px, 248 frames @10fps (temporal taeh3).\n- Outputs: each clip video filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent (with prompt) for the next clip.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n\n\n**Phantom references:** Story's inventory lists all 9 picture / 3 video / 3 audio slots \u2014 only references you loaded AND noted are real. Check clip 1's prompt doesn't cite a <Picture N>/<Video N>/<Audio N> you didn't load. Audio numbering: if a video reference carries sound it may take <Audio 1>, making a standalone voice <Audio 2> \u2014 verify tags in clip 1's prompt.\n\n**Dead boxes (also):** Power LoRA Loader CLIP output is unlinked (LoRAs there affect model only); ReferencePack prompt/debug outputs unlinked; Story held/trim are read from the graph. Chain latents live in output/motion_story_60s (distinct from pack defaults); Clear latents deletes that folder.\n\n**Anti-Burn LoRA (continuation clips only):** the Power LoRA Loader carries `h3_antiburn_universal_v1.safetensors` preset **OFF at strength 0.5**. It counters the saturation/contrast 'burn' that builds up across chained continuation clips, so it must stay OFF for clip 1 (nothing to correct yet; enabling it there shifts the look the rest of the chain inherits). Operating loop: render/re-roll clip 1 with it OFF, and once you Approve clip 1, flip it ON (0.5) before clip 2 renders, then leave it on for clips 2-5. New film / Reset back to clip 1: flip it OFF again. A/B at 0.4 / 0.5 / 0.6 on the same chain if 0.5 looks too weak/strong; there is no chain-aware auto-toggle in this graph, the flip is manual. Model-only here (CLIP output unlinked), same as other LoRAs in this loader.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** with many image refs, `max` + ReferencePack `max_reference_edge=2048` encodes every reference at up to a 2048px short edge (a 9-image pod run hit 191.79s/step on an RTX PRO 6000 WK in the Context graph). `match` sizes references to the output frame and should cut step time drastically \u2014 verify from the first step's s/it. Tradeoff: slightly softer fine identity detail (small faces, text) versus `max`; reserve `max` for hero/final clips with few refs (1-3). SageAttention is already on in the template (`\"sage\": true`); if still slow, check the ComfyUI log that it engaged rather than falling back."
-      },
-      "color": "#1a3a2a",
-      "bgcolor": "#0d2417"
-    },
-    {
-      "id": 204,
-      "type": "PrimitiveInt",
-      "pos": [
-        -1171,
-        4490
-      ],
-      "size": [
-        360,
-        82
-      ],
-      "flags": {},
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            431,
-            432,
-            433
-          ]
-        }
-      ],
-      "title": "SEED \u2014 randomizes each clip queue; in clip filenames + sidecar",
-      "properties": {
-        "Node name for S&R": "PrimitiveInt",
-        "cnr_id": "comfy-core",
-        "ver": "0.48.0"
-      },
-      "color": "#232",
-      "bgcolor": "#353",
-      "order": 100,
-      "widgets_values": [
-        703673408085144,
-        "randomize"
-      ],
-      "widgets_values_named": {
-        "value": 703673408085144,
-        "control_after_generate": "randomize"
-      }
-    },
-    {
-      "id": 205,
-      "type": "StringFormat",
-      "pos": [
-        -40,
-        5510
-      ],
-      "size": [
-        360,
-        110
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "values.a",
-          "type": "*",
-          "link": 432
-        },
-        {
-          "name": "values.b",
-          "type": "*",
-          "link": null
-        },
-        {
-          "name": "values.c",
-          "type": "*",
-          "link": null
-        },
-        {
-          "name": "values.d",
-          "type": "*",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            436,
-            437
-          ]
-        }
-      ],
-      "title": "SEED FILENAME PREFIX \u2014 auto (clip video + sidecar share it)",
-      "properties": {
-        "Node name for S&R": "StringFormat",
-        "cnr_id": "comfy-core",
-        "ver": "0.48.0"
-      },
-      "order": 101,
-      "widgets_values": [
-        "MiniMaxH3_R2V_motionstory_seed{a}"
-      ],
-      "widgets_values_named": {
-        "f_string": "MiniMaxH3_R2V_motionstory_seed{a}"
-      }
-    },
-    {
-      "id": 206,
-      "type": "StringFormat",
-      "pos": [
-        -430,
-        6300
-      ],
-      "size": [
-        360,
-        110
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "values.a",
-          "type": "*",
-          "link": 433
-        },
-        {
-          "name": "values.b",
-          "type": "*",
-          "link": 434
-        },
-        {
-          "name": "values.c",
-          "type": "*",
-          "link": null
-        },
-        {
-          "name": "values.d",
-          "type": "*",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            435
-          ]
-        }
-      ],
-      "title": "SIDECAR TEXT \u2014 seed + clip prompt, auto",
-      "properties": {
-        "Node name for S&R": "StringFormat",
-        "cnr_id": "comfy-core",
-        "ver": "0.48.0"
-      },
-      "order": 102,
-      "widgets_values": [
-        "seed: {a}\nresolution: 768x1344 preset (see ResolutionSelector)\n\nCLIP PROMPT (Story-written)\n{b}\n"
-      ],
-      "widgets_values_named": {
-        "f_string": "seed: {a}\nresolution: 768x1344 preset (see ResolutionSelector)\n\nCLIP PROMPT (Story-written)\n{b}\n"
-      }
-    },
-    {
-      "id": 207,
-      "type": "SaveStringKJ",
-      "pos": [
-        -40,
-        6300
-      ],
-      "size": [
-        360,
-        180
-      ],
-      "flags": {},
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "string",
-          "type": "STRING",
-          "link": 435
-        },
-        {
-          "name": "filename_prefix",
-          "type": "STRING",
-          "link": 436,
-          "widget": {
-            "name": "filename_prefix"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "name": "filename",
-          "type": "STRING",
-          "links": []
-        }
-      ],
-      "title": "PROMPT+SEED SIDECAR \u2014 .txt per clip beside the video, auto",
-      "properties": {
-        "Node name for S&R": "SaveStringKJ",
-        "cnr_id": "comfyui-kjnodes",
-        "aux_id": "kijai/ComfyUI-KJNodes"
-      },
-      "color": "#232",
-      "bgcolor": "#353",
-      "order": 103,
-      "widgets_values": [
-        "MiniMaxH3_R2V_motionstory_seed0",
-        "output",
-        ".txt"
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "MiniMaxH3_R2V_motionstory_seed0",
-        "output_folder": "output",
-        "file_extension": ".txt"
-      }
-    }
-  ],
-  "links": [
-    [
-      235,
-      122,
-      0,
-      134,
-      1,
-      "VAE"
-    ],
-    [
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
       236,
-      121,
-      0,
-      133,
-      1,
-      "VAE"
-    ],
-    [
-      253,
-      199,
-      0,
-      119,
-      0,
-      "IMAGE"
-    ],
-    [
-      254,
-      199,
-      1,
-      119,
-      1,
-      "AUDIO"
-    ],
-    [
-      258,
-      127,
-      0,
-      137,
-      1,
-      "CLIP"
-    ],
-    [
-      278,
-      141,
-      0,
-      137,
-      0,
-      "MODEL"
-    ],
-    [
-      284,
-      154,
-      0,
-      153,
-      0,
-      "NOISE"
-    ],
-    [
-      285,
-      149,
-      0,
-      153,
-      1,
-      "GUIDER"
-    ],
-    [
-      286,
-      150,
-      0,
-      153,
-      2,
-      "SAMPLER"
-    ],
-    [
-      295,
-      153,
-      0,
-      133,
-      0,
-      "LATENT"
-    ],
-    [
-      296,
-      153,
-      0,
-      134,
-      0,
-      "LATENT"
-    ],
-    [
-      297,
-      135,
-      0,
-      141,
-      0,
-      "MODEL"
-    ],
-    [
-      334,
-      137,
-      0,
-      158,
-      0,
-      "MODEL"
-    ],
-    [
-      353,
-      132,
-      0,
-      177,
-      0,
-      "FLOAT"
-    ],
-    [
-      368,
-      122,
-      0,
-      184,
-      2,
-      "VAE"
-    ],
-    [
       369,
-      121,
-      0,
-      184,
-      1,
-      "VAE"
-    ],
-    [
-      370,
-      127,
-      0,
-      184,
-      0,
-      "CLIP"
-    ],
-    [
-      371,
-      115,
-      1,
-      184,
-      23,
-      "INT"
-    ],
-    [
-      372,
-      115,
-      0,
-      184,
-      22,
-      "INT"
-    ],
-    [
-      373,
-      177,
-      1,
-      184,
-      24,
-      "INT"
-    ],
-    [
-      374,
-      185,
-      0,
-      184,
-      3,
-      "IMAGE"
-    ],
-    [
-      375,
-      185,
-      1,
-      184,
-      4,
-      "IMAGE"
-    ],
-    [
-      376,
-      185,
-      2,
-      184,
-      5,
-      "IMAGE"
-    ],
-    [
-      377,
-      185,
-      3,
-      184,
-      6,
-      "IMAGE"
-    ],
-    [
-      378,
-      185,
-      4,
-      184,
-      7,
-      "IMAGE"
-    ],
-    [
-      379,
-      185,
-      5,
-      184,
-      8,
-      "IMAGE"
-    ],
-    [
-      380,
-      185,
-      6,
-      184,
-      9,
-      "IMAGE"
-    ],
-    [
-      381,
-      185,
-      7,
-      184,
-      10,
-      "IMAGE"
-    ],
-    [
-      382,
-      185,
-      8,
-      184,
-      11,
-      "IMAGE"
-    ],
-    [
-      383,
-      185,
-      9,
-      184,
-      12,
-      "IMAGE"
-    ],
-    [
-      384,
-      185,
-      10,
-      184,
-      13,
-      "IMAGE"
-    ],
-    [
-      385,
-      185,
-      11,
-      184,
-      14,
-      "IMAGE"
-    ],
-    [
-      386,
-      185,
-      12,
-      184,
-      15,
-      "AUDIO"
-    ],
-    [
-      387,
-      185,
-      13,
-      184,
-      16,
-      "AUDIO"
-    ],
-    [
-      388,
-      185,
-      14,
-      184,
-      17,
-      "AUDIO"
-    ],
-    [
-      389,
-      185,
-      15,
-      184,
-      18,
-      "AUDIO"
-    ],
-    [
-      390,
-      185,
-      16,
-      184,
-      19,
-      "AUDIO"
-    ],
-    [
-      391,
-      185,
-      17,
-      184,
-      20,
-      "AUDIO"
-    ],
-    [
-      392,
-      184,
-      0,
-      196,
-      0,
-      "CONDITIONING"
-    ],
-    [
-      394,
-      202,
-      0,
-      186,
-      0,
-      "STRING"
-    ],
-    [
-      395,
-      202,
-      0,
-      184,
-      21,
-      "STRING"
-    ],
-    [
-      396,
-      115,
-      1,
-      185,
-      2,
-      "INT"
-    ],
-    [
-      397,
-      115,
-      0,
-      185,
-      1,
-      "INT"
-    ],
-    [
-      401,
-      132,
-      0,
-      185,
-      3,
-      "FLOAT"
-    ],
-    [
-      410,
-      193,
-      0,
-      185,
-      0,
-      "STRING"
-    ],
-    [
-      413,
-      194,
-      0,
-      153,
-      3,
-      "SIGMAS"
-    ],
-    [
-      414,
-      158,
-      0,
-      195,
-      0,
-      "MODEL"
-    ],
-    [
-      415,
-      195,
-      0,
-      149,
-      0,
-      "MODEL"
-    ],
-    [
-      416,
-      195,
-      0,
-      194,
-      0,
-      "MODEL"
-    ],
-    [
-      417,
-      184,
-      1,
-      196,
-      1,
-      "LATENT"
-    ],
-    [
-      418,
-      197,
-      0,
-      196,
-      2,
-      "LATENT"
-    ],
-    [
-      419,
-      196,
-      0,
-      149,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      420,
-      196,
-      2,
-      153,
-      4,
-      "LATENT"
-    ],
-    [
-      421,
-      153,
-      0,
-      198,
-      0,
-      "LATENT"
-    ],
-    [
-      422,
-      196,
-      1,
-      198,
-      1,
-      "INT"
-    ],
-    [
-      423,
-      202,
-      0,
-      198,
-      2,
-      "STRING"
-    ],
-    [
-      424,
-      196,
-      3,
-      198,
-      3,
-      "INT"
-    ],
-    [
-      425,
-      184,
-      0,
-      198,
-      4,
-      "CONDITIONING"
-    ],
-    [
-      426,
-      133,
-      0,
-      199,
-      0,
-      "IMAGE"
-    ],
-    [
-      427,
-      134,
-      0,
-      199,
-      2,
-      "AUDIO"
-    ],
-    [
-      428,
-      196,
-      1,
-      199,
-      1,
-      "INT"
-    ],
-    [
-      429,
-      196,
-      3,
-      199,
-      3,
-      "INT"
-    ],
-    [
-      430,
-      121,
-      0,
-      202,
-      0,
-      "VAE"
-    ],
-    [
-      431,
-      204,
-      0,
-      154,
-      0,
-      "INT"
-    ],
-    [
-      432,
-      204,
-      0,
-      205,
-      0,
-      "INT"
-    ],
-    [
-      433,
-      204,
-      0,
-      206,
-      0,
-      "INT"
-    ],
-    [
-      434,
-      202,
-      0,
-      206,
-      1,
-      "STRING"
-    ],
-    [
-      435,
-      206,
-      0,
-      207,
-      0,
-      "STRING"
-    ],
-    [
-      436,
-      205,
-      0,
-      207,
-      1,
-      "STRING"
-    ],
-    [
-      437,
-      205,
-      0,
-      119,
-      4,
-      "STRING"
+      430
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "minimax_h3_video_vae_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+      "directory": "vae"
+     }
     ]
-  ],
-  "groups": [
-    {
-      "id": 1,
-      "title": "Models",
-      "bounding": [
-        -4408.916920441111,
-        4612.57309558526,
-        699.0861497095307,
-        663.2375078505274
-      ],
-      "color": "#3f789e",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "Sampling",
-      "bounding": [
-        -1200.092285632957,
-        4602.240470627757,
-        690,
-        670
-      ],
-      "color": "#3f789e",
-      "flags": {}
-    },
-    {
-      "id": 3,
-      "title": "LoRAs And Settings",
-      "bounding": [
-        -2969.263877211078,
-        4603.201107904888,
-        377.645580028875,
-        860.0522140701532
-      ],
-      "color": "#b58b2a",
-      "flags": {}
-    },
-    {
-      "id": 4,
-      "title": "Decoding and create video",
-      "bounding": [
-        -471.4727484497178,
-        4491.456913113243,
-        806.1725324276167,
-        1750
-      ],
-      "color": "#3f789e",
-      "flags": {}
-    },
-    {
-      "id": 5,
-      "title": "Sampling Preview",
-      "bounding": [
-        -3690.7571258060334,
-        4606.950990373658,
-        700,
-        670
-      ],
-      "color": "#3f789e",
-      "flags": {}
-    }
-  ],
-  "config": {},
-  "extra": {
-    "frontendVersion": "1.49.6",
-    "VHS_latentpreview": false,
-    "VHS_latentpreviewrate": 0,
-    "VHS_MetadataImage": true,
-    "VHS_KeepIntermediate": true,
-    "ds": {
-      "scale": 0.7052919463089558,
-      "offset": [
-        4563.379359097616,
-        -4071.304665021353
-      ]
-    }
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_fp16.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+   }
   },
-  "version": 0.4
+  {
+   "id": 127,
+   "type": "CLIPLoader",
+   "pos": [
+    -4600,
+    2300
+   ],
+   "size": [
+    640,
+    120
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      258,
+      370
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "minimax",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "type": "minimax",
+    "device": "default"
+   }
+  },
+  {
+   "id": 133,
+   "type": "VAEDecodeTiled",
+   "pos": [
+    -100,
+    2760
+   ],
+   "size": [
+    230,
+    170
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 295
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 236
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      426
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.48.0",
+    "Node name for S&R": "VAEDecodeTiled"
+   },
+   "title": "VAE DECODE (TILED) \u2014 temporal chunks 64/8, tile 1024/64",
+   "widgets_values": [
+    1024,
+    64,
+    64,
+    8
+   ],
+   "widgets_values_named": {
+    "tile_size": 1024,
+    "overlap": 64,
+    "temporal_size": 64,
+    "temporal_overlap": 8
+   }
+  },
+  {
+   "id": 134,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    -100,
+    2980
+   ],
+   "size": [
+    230,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 296
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 235
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      427
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "VAEDecodeAudio"
+   }
+  },
+  {
+   "id": 122,
+   "type": "VAELoader",
+   "pos": [
+    -4600,
+    2580
+   ],
+   "size": [
+    650,
+    70
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      235,
+      368
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_audio_vae_fp32.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+   }
+  },
+  {
+   "id": 149,
+   "type": "BasicGuider",
+   "pos": [
+    -1100,
+    2760
+   ],
+   "size": [
+    360,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 415
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 419
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      285
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "BasicGuider"
+   }
+  },
+  {
+   "id": 177,
+   "type": "ComfyMathExpression",
+   "pos": [
+    -3100,
+    2540
+   ],
+   "size": [
+    360,
+    128
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "a",
+     "name": "values.a",
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 353
+    },
+    {
+     "label": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      373
+     ]
+    },
+    {
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+   ],
+   "widgets_values_named": {
+    "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+   }
+  },
+  {
+   "id": 183,
+   "type": "MarkdownNote",
+   "pos": [
+    -3800,
+    3560
+   ],
+   "size": [
+    781.9915208371285,
+    340
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note: HearmemanAI",
+   "properties": {},
+   "widgets_values": [
+    "## MiniMax H3, by HearmemanAI\n\nI build these workflows and post every one of them in my Discord. That is also the place to ask if something breaks:\n\nhttps://discord.gg/ZVWVhT43GW\n\nYou get this workflow already installed, with the models downloaded and the loaders pointed at them, on my MiniMax RunPod template:\n\nhttps://get.runpod.io/minimax-template\n"
+   ],
+   "widgets_values_named": {
+    "text": "## MiniMax H3, by HearmemanAI\n\nI build these workflows and post every one of them in my Discord. That is also the place to ask if something breaks:\n\nhttps://discord.gg/ZVWVhT43GW\n\nYou get this workflow already installed, with the models downloaded and the loaders pointed at them, on my MiniMax RunPod template:\n\nhttps://get.runpod.io/minimax-template\n"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 184,
+   "type": "MiniMaxH3ReferenceToVideo",
+   "pos": [
+    -2600,
+    2760
+   ],
+   "size": [
+    400,
+    604
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 370
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 369
+    },
+    {
+     "name": "audio_vae",
+     "type": "VAE",
+     "link": 368
+    },
+    {
+     "label": "ref_image_0",
+     "name": "ref_images.ref_image_0",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 374
+    },
+    {
+     "label": "ref_image_1",
+     "name": "ref_images.ref_image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 375
+    },
+    {
+     "label": "ref_image_2",
+     "name": "ref_images.ref_image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 376
+    },
+    {
+     "label": "ref_image_3",
+     "name": "ref_images.ref_image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 377
+    },
+    {
+     "label": "ref_image_4",
+     "name": "ref_images.ref_image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 378
+    },
+    {
+     "label": "ref_image_5",
+     "name": "ref_images.ref_image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 379
+    },
+    {
+     "label": "ref_image_6",
+     "name": "ref_images.ref_image_6",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 380
+    },
+    {
+     "label": "ref_image_7",
+     "name": "ref_images.ref_image_7",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 381
+    },
+    {
+     "label": "ref_image_8",
+     "name": "ref_images.ref_image_8",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 382
+    },
+    {
+     "label": "ref_video_0",
+     "name": "ref_videos.ref_video_0",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 383
+    },
+    {
+     "label": "ref_video_1",
+     "name": "ref_videos.ref_video_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 384
+    },
+    {
+     "label": "ref_video_2",
+     "name": "ref_videos.ref_video_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 385
+    },
+    {
+     "label": "ref_video_audio_0",
+     "name": "ref_video_audios.ref_video_audio_0",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 386
+    },
+    {
+     "label": "ref_video_audio_1",
+     "name": "ref_video_audios.ref_video_audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 387
+    },
+    {
+     "label": "ref_video_audio_2",
+     "name": "ref_video_audios.ref_video_audio_2",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 388
+    },
+    {
+     "label": "ref_audio_0",
+     "name": "ref_audios.ref_audio_0",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 389
+    },
+    {
+     "label": "ref_audio_1",
+     "name": "ref_audios.ref_audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 390
+    },
+    {
+     "label": "ref_audio_2",
+     "name": "ref_audios.ref_audio_2",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 391
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 395
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 372
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 371
+    },
+    {
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": 373
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      392,
+      425
+     ]
+    },
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      417
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.32.0",
+    "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+   },
+   "widgets_values": [
+    "",
+    768,
+    1344,
+    328,
+    "match"
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "width": 768,
+    "height": 1344,
+    "length": 328,
+    "ref_image_size": "match"
+   }
+  },
+  {
+   "id": 141,
+   "type": "ModelPreviewOverrideKJ",
+   "pos": [
+    -3700,
+    1960
+   ],
+   "size": [
+    386.40436891616855,
+    568.8653420124174
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 297
+    },
+    {
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "name": "preview_frames",
+     "type": "INT",
+     "widget": {
+      "name": "preview_frames"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      278
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-kjnodes",
+    "ver": "1289b52fbb6d64a339a4047b9ea74cf7758ccf1e",
+    "Node name for S&R": "ModelPreviewOverrideKJ",
+    "aux_id": "kijai/ComfyUI-KJNodes",
+    "kjPovPanelH": 193
+   },
+   "widgets_values": [
+    640,
+    92,
+    true,
+    248,
+    10,
+    "taeh3.safetensors",
+    ""
+   ],
+   "widgets_values_named": {
+    "max_resolution": 640,
+    "jpeg_quality": 92,
+    "suppress_default_preview": true,
+    "preview_frames": 248,
+    "preview_fps": 10,
+    "tiny_vae": "taeh3.safetensors",
+    "preview": ""
+   },
+   "title": "Live preview \u2014 640px, 248 frames @10fps (taeh3 tiny VAE)"
+  },
+  {
+   "id": 135,
+   "type": "UNETLoader",
+   "pos": [
+    -4600,
+    2160
+   ],
+   "size": [
+    640,
+    90
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      297
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 186,
+   "type": "Display Any (rgthree)",
+   "pos": [
+    -4600,
+    2760
+   ],
+   "size": [
+    716.2976853393541,
+    585.5188890389163
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "source",
+     "type": "*",
+     "link": 394
+    }
+   ],
+   "outputs": [],
+   "title": "Generated Prompt (read-only)",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "6b76ee6f2c5a007710b5a16f97c94330d6ecc871",
+    "Node name for S&R": "Display Any (rgthree)",
+    "aux_id": "rgthree/rgthree-comfy"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "output": ""
+   }
+  },
+  {
+   "id": 119,
+   "type": "VHS_VideoCombine",
+   "pos": [
+    300,
+    2760
+   ],
+   "size": [
+    697.8874926365747,
+    334
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 253
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 254
+    },
+    {
+     "name": "meta_batch",
+     "shape": 7,
+     "type": "VHS_BatchManager",
+     "link": null
+    },
+    {
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": 437,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Filenames",
+     "type": "VHS_FILENAMES",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-videohelpersuite",
+    "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b",
+    "Node name for S&R": "VHS_VideoCombine",
+    "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite"
+   },
+   "widgets_values": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "MiniMaxH3_R2V_motionstory_seed0",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 12,
+    "save_metadata": false,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   },
+   "widgets_values_named": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "MiniMaxH3_R2V_motionstory_seed0",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 12,
+    "save_metadata": false,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   },
+   "title": "SAVE CLIP \u2014 filename carries the seed (auto)"
+  },
+  {
+   "id": 115,
+   "type": "ResolutionSelector",
+   "pos": [
+    -3100,
+    2340
+   ],
+   "size": [
+    272.85090151491295,
+    150
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "showAdvanced": true,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "links": [
+      372,
+      397
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "links": [
+      371,
+      396
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "ResolutionSelector"
+   },
+   "widgets_values": [
+    "9:16 (Portrait Widescreen)",
+    0.98,
+    32
+   ],
+   "widgets_values_named": {
+    "aspect_ratio": "9:16 (Portrait Widescreen)",
+    "megapixels": 0.98,
+    "multiple": 32
+   },
+   "color": "#232",
+   "bgcolor": "#353",
+   "title": "RESOLUTION \u2014 preset 9:16 portrait 768x1344 (0.98MP x32); only place to change it"
+  },
+  {
+   "id": 154,
+   "type": "RandomNoise",
+   "pos": [
+    -2100,
+    2900
+   ],
+   "size": [
+    360,
+    90
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "noise_seed",
+     "type": "INT",
+     "link": 431,
+     "widget": {
+      "name": "noise_seed"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      284
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    703673408085144,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 703673408085144,
+    "control_after_generate": "randomize"
+   },
+   "title": "RandomNoise \u2014 seed wired from SEED node above"
+  },
+  {
+   "id": 132,
+   "type": "PrimitiveFloat",
+   "pos": [
+    -3100,
+    2200
+   ],
+   "size": [
+    270,
+    70
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": [
+      353,
+      401
+     ]
+    }
+   ],
+   "title": "Clip duration 13.5s \u2014 must match Story Frames 328",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "PrimitiveFloat"
+   },
+   "widgets_values": [
+    13.5
+   ],
+   "widgets_values_named": {
+    "value": 13.5
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 153,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    -1100,
+    2900
+   ],
+   "size": [
+    230,
+    140
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 284
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 285
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 286
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 413
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 420
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      295,
+      296,
+      421
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 185,
+   "type": "MiniMaxH3ReferencePack",
+   "pos": [
+    -4600,
+    540
+   ],
+   "size": [
+    1340,
+    1342
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "openrouter_api_key",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "openrouter_api_key"
+     },
+     "link": 410
+    },
+    {
+     "name": "width",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 397
+    },
+    {
+     "name": "height",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 396
+    },
+    {
+     "name": "length_seconds",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "length_seconds"
+     },
+     "link": 401
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "links": [
+      374
+     ]
+    },
+    {
+     "name": "image_2",
+     "type": "IMAGE",
+     "links": [
+      375
+     ]
+    },
+    {
+     "name": "image_3",
+     "type": "IMAGE",
+     "links": [
+      376
+     ]
+    },
+    {
+     "name": "image_4",
+     "type": "IMAGE",
+     "links": [
+      377
+     ]
+    },
+    {
+     "name": "image_5",
+     "type": "IMAGE",
+     "links": [
+      378
+     ]
+    },
+    {
+     "name": "image_6",
+     "type": "IMAGE",
+     "links": [
+      379
+     ]
+    },
+    {
+     "name": "image_7",
+     "type": "IMAGE",
+     "links": [
+      380
+     ]
+    },
+    {
+     "name": "image_8",
+     "type": "IMAGE",
+     "links": [
+      381
+     ]
+    },
+    {
+     "name": "image_9",
+     "type": "IMAGE",
+     "links": [
+      382
+     ]
+    },
+    {
+     "name": "video_1",
+     "type": "IMAGE",
+     "links": [
+      383
+     ]
+    },
+    {
+     "name": "video_2",
+     "type": "IMAGE",
+     "links": [
+      384
+     ]
+    },
+    {
+     "name": "video_3",
+     "type": "IMAGE",
+     "links": [
+      385
+     ]
+    },
+    {
+     "name": "video_audio_1",
+     "type": "AUDIO",
+     "links": [
+      386
+     ]
+    },
+    {
+     "name": "video_audio_2",
+     "type": "AUDIO",
+     "links": [
+      387
+     ]
+    },
+    {
+     "name": "video_audio_3",
+     "type": "AUDIO",
+     "links": [
+      388
+     ]
+    },
+    {
+     "name": "audio_1",
+     "type": "AUDIO",
+     "links": [
+      389
+     ]
+    },
+    {
+     "name": "audio_2",
+     "type": "AUDIO",
+     "links": [
+      390
+     ]
+    },
+    {
+     "name": "audio_3",
+     "type": "AUDIO",
+     "links": [
+      391
+     ]
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "debug",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-minimaxrefpack",
+    "ver": "0.3.5",
+    "Node name for S&R": "MiniMaxH3ReferencePack"
+   },
+   "widgets_values": [
+    "",
+    "{\"references\":[]}",
+    "",
+    "none",
+    "",
+    "google/gemini-3-flash-preview",
+    "none",
+    "",
+    "",
+    "auto",
+    768,
+    1344,
+    8,
+    1344,
+    ""
+   ],
+   "widgets_values_named": {
+    "direction": "",
+    "references_json": "{\"references\":[]}",
+    "system_prompt": "",
+    "prompt_provider": "none",
+    "openrouter_api_key": "",
+    "openrouter_model": "google/gemini-3-flash-preview",
+    "reasoning_effort": "none",
+    "api_base": "",
+    "local_model_slug": "",
+    "job_type": "auto",
+    "width": 768,
+    "height": 1344,
+    "length_seconds": 8,
+    "max_reference_edge": 1344,
+    "mmrp_block": ""
+   },
+   "title": "1. REFERENCES ONLY \u2014 load here (direction + key boxes DEAD)"
+  },
+  {
+   "id": 137,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    -4600,
+    1960
+   ],
+   "size": [
+    333.1635151560796,
+    149.55640716957078
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "model",
+     "type": "MODEL",
+     "link": 278
+    },
+    {
+     "dir": 3,
+     "name": "clip",
+     "type": "CLIP",
+     "link": 258
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "name": "MODEL",
+     "shape": 3,
+     "type": "MODEL",
+     "links": [
+      334
+     ]
+    },
+    {
+     "dir": 4,
+     "name": "CLIP",
+     "shape": 3,
+     "type": "CLIP",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "6b76ee6f2c5a007710b5a16f97c94330d6ecc871",
+    "Show Strengths": "Single Strength",
+    "Match": "",
+    "aux_id": "rgthree/rgthree-comfy",
+    "models": [
+     {
+      "name": "h3_antiburn_universal_v1.safetensors",
+      "url": "https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA/resolve/main/h3_antiburn_universal_v1.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {
+     "on": false,
+     "lora": "h3_antiburn_universal_v1.safetensors",
+     "strength": 0.5,
+     "strengthTwo": null
+    },
+    {},
+    ""
+   ],
+   "widgets_values_named": {
+    "divider": {},
+    "PowerLoraLoaderHeaderWidget": {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    "lora_1": {
+     "on": false,
+     "lora": "h3_antiburn_universal_v1.safetensors",
+     "strength": 0.5,
+     "strengthTwo": null
+    },
+    "divider2": {},
+    "\u2795 Add Lora": ""
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 193,
+   "type": "PrimitiveString",
+   "pos": [
+    -3100,
+    2100
+   ],
+   "size": [
+    210,
+    58
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      410
+     ]
+    }
+   ],
+   "title": "DEAD \u2014 do not use (Story has its own key)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.32.0",
+    "Node name for S&R": "PrimitiveString"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "value": ""
+   }
+  },
+  {
+   "id": 158,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -4200,
+    1960
+   ],
+   "size": [
+    428.15337285649343,
+    82
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 334
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      414
+     ]
+    }
+   ],
+   "title": "Turbo LoRA (Always On, Don't Touch)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "models": [
+     {
+      "name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+    "strength_model": 1
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 150,
+   "type": "KSamplerSelect",
+   "pos": [
+    -2100,
+    3040
+   ],
+   "size": [
+    370,
+    70
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      286
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.30.1",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler"
+   }
+  },
+  {
+   "id": 194,
+   "type": "BasicScheduler",
+   "pos": [
+    -2100,
+    3160
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 416
+    }
+   ],
+   "outputs": [
+    {
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      413
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.34.0",
+    "Node name for S&R": "BasicScheduler"
+   },
+   "widgets_values": [
+    "simple",
+    8,
+    1
+   ],
+   "widgets_values_named": {
+    "scheduler": "simple",
+    "steps": 8,
+    "denoise": 1
+   }
+  },
+  {
+   "id": 195,
+   "type": "MiniMaxH3SigmaShift",
+   "pos": [
+    -2100,
+    3300
+   ],
+   "size": [
+    277,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 414
+    },
+    {
+     "localized_name": "shift_video",
+     "name": "shift_video",
+     "type": "FLOAT",
+     "widget": {
+      "name": "shift_video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "shift_audio",
+     "name": "shift_audio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "shift_audio"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      415,
+      416
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "MiniMaxH3SigmaShift"
+   },
+   "widgets_values": [
+    12,
+    3
+   ],
+   "widgets_values_named": {
+    "shift_video": 12,
+    "shift_audio": 3
+   }
+  },
+  {
+   "id": 196,
+   "type": "MiniMaxH3MotionContext",
+   "pos": [
+    -1600,
+    2760
+   ],
+   "size": [
+    360,
+    190
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MiniMaxH3MotionContext"
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 392
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 417
+    },
+    {
+     "name": "context_latent",
+     "shape": 7,
+     "type": "LATENT",
+     "link": 418
+    }
+   ],
+   "outputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "links": [
+      419
+     ]
+    },
+    {
+     "name": "trim_frames",
+     "type": "INT",
+     "links": [
+      422,
+      428
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      420
+     ]
+    },
+    {
+     "name": "geiru_drop",
+     "type": "INT",
+     "links": [
+      424,
+      429
+     ]
+    }
+   ],
+   "widgets_values": [
+    "22",
+    120,
+    true,
+    12
+   ],
+   "widgets_values_named": {
+    "context_length": "22",
+    "audio_context_length": 120,
+    "geiru_drop": true,
+    "sound_release": 12
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "H3 Motion Context \u2014 carry previous clip"
+  },
+  {
+   "id": 197,
+   "type": "MiniMaxH3MotionContextLoadLatent",
+   "pos": [
+    -1600,
+    3000
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MiniMaxH3MotionContextLoadLatent"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      418
+     ]
+    },
+    {
+     "name": "clip_index",
+     "type": "INT",
+     "links": []
+    },
+    {
+     "name": "shot",
+     "type": "INT",
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "motion_story_60s",
+    0,
+    false,
+    "output"
+   ],
+   "widgets_values_named": {
+    "latent_path": "motion_story_60s",
+    "clip_index": 0,
+    "stock_format": false,
+    "folder": "output"
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Load previous clip latent"
+  },
+  {
+   "id": 198,
+   "type": "MiniMaxH3MotionContextSaveLatent",
+   "pos": [
+    -600,
+    2760
+   ],
+   "size": [
+    270,
+    190
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MiniMaxH3MotionContextSaveLatent"
+   },
+   "inputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "link": 421
+    },
+    {
+     "name": "pin_frames",
+     "shape": 7,
+     "type": "INT",
+     "link": 422
+    },
+    {
+     "name": "prompt",
+     "shape": 7,
+     "type": "STRING",
+     "link": 423
+    },
+    {
+     "name": "geiru_drop",
+     "shape": 7,
+     "type": "INT",
+     "link": 424
+    },
+    {
+     "name": "conditioning",
+     "shape": 7,
+     "type": "CONDITIONING",
+     "link": 425
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent_path",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "motion_story_60s/clip",
+    1
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "motion_story_60s/clip",
+    "clip_index": 1
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Save clip latent"
+  },
+  {
+   "id": 199,
+   "type": "MiniMaxH3MotionContextTrim",
+   "pos": [
+    -1600,
+    3200
+   ],
+   "size": [
+    330,
+    150
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MiniMaxH3MotionContextTrim"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 426
+    },
+    {
+     "name": "trim_frames",
+     "type": "INT",
+     "widget": {
+      "name": "trim_frames"
+     },
+     "link": 428
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 427
+    },
+    {
+     "name": "geiru_drop",
+     "shape": 7,
+     "type": "INT",
+     "link": 429
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      253
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      254
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    24,
+    true,
+    false
+   ],
+   "widgets_values_named": {
+    "trim_frames": 0,
+    "fps": 24,
+    "match_tail": true,
+    "last_clip": false
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Trim carried head"
+  },
+  {
+   "id": 200,
+   "type": "MiniMaxH3MotionContextChain",
+   "pos": [
+    -600,
+    3020
+   ],
+   "size": [
+    270,
+    170
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MiniMaxH3MotionContextChain"
+   },
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    5,
+    ""
+   ],
+   "widgets_values_named": {
+    "segments": 5,
+    "h3mc_chain": ""
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "3. CHAIN \u2014 Run/Re-roll, Approve here (not ComfyUI Run)"
+  },
+  {
+   "id": 201,
+   "type": "MarkdownNote",
+   "pos": [
+    -4600,
+    3560
+   ],
+   "size": [
+    700,
+    520
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note: Motion Context Story chain",
+   "properties": {},
+   "widgets_values": [
+    "## Motion Context Story (~60s, one idea)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered, but you write\n**one story idea for the whole film** in the STORY panel below the reference\nmanager. The Story LLM plans the film and writes each clip's prompt in turn,\neach picking up where the last clip ended \u2014 no more Auto Prompt compressing\nthe whole story into clip 1. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Load references in the reference manager as usual (images / video / audio).\n   Its direction box and prompt output are **unused** in this workflow \u2014 leave\n   the direction minimal and the OpenRouter key box blank so it doesn't make a\n   wasted Auto Prompt call. Story has its own LLM settings (next step).\n2. In the STORY panel: write the whole-film idea, set **Clips** to 5, and in\n   the panel's LLM section pick **Online service \u2192 OpenRouter** and enter\n   your key/model there (separate from the reference manager's key box; the\n   model must be able to see pictures). Keep resolution fixed for the chain.\n3. References reach H3 through the reference manager, not Load Image nodes,\n   so the Story LLM may not see them. Add a **ref note** in the Story panel\n   for each reference describing it (\u201cPicture 1: the woman, blue eyes,\n   high ponytail\u2026\u201d, \u201cVideo 1: the market scene\u2026\u201d) so the written prompts\n   define them correctly. Story lists all 9 picture / 3 video / 3 audio\n   slots in its inventory \u2014 only the references you loaded and noted are\n   real; the rest are empty slots, so check clip 1's prompt doesn't cite\n   a <Picture N> you didn't load.\n4. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1\n   (Story writes its prompt first), Approve keeps it and Story writes the\n   next clip, Chain runs all 5 segments automatically. Re-roll reuses the\n   clip's prompt; a new take marks the next clip's prompt to be rewritten.\n5. To keep the final clip's ending, turn on Trim's `last_clip` before\n   approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off\n   and the ending loses 17 frames.\n6. Trimmed clips save in order (MiniMaxH3_R2V_motionstory) ready to\n   concatenate \u2014 but re-rolled rejects save too, so pick the kept take of\n   each clip before joining. Reset on the Chain node starts a new chain;\n   Clear latents deletes the old one. A new film also needs a new story\n   idea / Start over in the Story panel.\n\nSettings: context_length 22, audio_context_length 120 (voice carry),\ngeiru_drop on, Story frames preset to 328 (the panel can't read the wired\nclip length, so don't change duration without updating Story frames).\nAudio can dull down a long chain, especially with the turbo LoRA \u2014 listen\ncritically at joins."
+   ],
+   "widgets_values_named": {
+    "text": "## Motion Context Story (~60s, one idea)\n\nFive chained 13.5s clips (328 frames each) \u2248 61s delivered, but you write\n**one story idea for the whole film** in the STORY panel below the reference\nmanager. The Story LLM plans the film and writes each clip's prompt in turn,\neach picking up where the last clip ended \u2014 no more Auto Prompt compressing\nthe whole story into clip 1. Base Ref2VA + Pika turbo LoRA, 8 steps, unchanged.\n\n1. Load references in the reference manager as usual (images / video / audio).\n   Its direction box and prompt output are **unused** in this workflow \u2014 leave\n   the direction minimal and the OpenRouter key box blank so it doesn't make a\n   wasted Auto Prompt call. Story has its own LLM settings (next step).\n2. In the STORY panel: write the whole-film idea, set **Clips** to 5, and in\n   the panel's LLM section pick **Online service \u2192 OpenRouter** and enter\n   your key/model there (separate from the reference manager's key box; the\n   model must be able to see pictures). Keep resolution fixed for the chain.\n3. References reach H3 through the reference manager, not Load Image nodes,\n   so the Story LLM may not see them. Add a **ref note** in the Story panel\n   for each reference describing it (\u201cPicture 1: the woman, blue eyes,\n   high ponytail\u2026\u201d, \u201cVideo 1: the market scene\u2026\u201d) so the written prompts\n   define them correctly. Story lists all 9 picture / 3 video / 3 audio\n   slots in its inventory \u2014 only the references you loaded and noted are\n   real; the rest are empty slots, so check clip 1's prompt doesn't cite\n   a <Picture N> you didn't load.\n4. Use the CHAIN node's buttons, not ComfyUI's Run: Run/Re-roll makes clip 1\n   (Story writes its prompt first), Approve keeps it and Story writes the\n   next clip, Chain runs all 5 segments automatically. Re-roll reuses the\n   clip's prompt; a new take marks the next clip's prompt to be rewritten.\n5. To keep the final clip's ending, turn on Trim's `last_clip` before\n   approving clip 4 (Approve queues clip 5). In Chain auto mode it stays off\n   and the ending loses 17 frames.\n6. Trimmed clips save in order (MiniMaxH3_R2V_motionstory) ready to\n   concatenate \u2014 but re-rolled rejects save too, so pick the kept take of\n   each clip before joining. Reset on the Chain node starts a new chain;\n   Clear latents deletes the old one. A new film also needs a new story\n   idea / Start over in the Story panel.\n\nSettings: context_length 22, audio_context_length 120 (voice carry),\ngeiru_drop on, Story frames preset to 328 (the panel can't read the wired\nclip length, so don't change duration without updating Story frames).\nAudio can dull down a long chain, especially with the turbo LoRA \u2014 listen\ncritically at joins."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 202,
+   "type": "MiniMaxH3MotionContextStory",
+   "pos": [
+    -3100,
+    540
+   ],
+   "size": [
+    1100,
+    1500
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 30,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MiniMaxH3MotionContextStory"
+   },
+   "inputs": [
+    {
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 430
+    }
+   ],
+   "outputs": [
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "links": [
+      394,
+      395,
+      423,
+      434
+     ]
+    }
+   ],
+   "widgets_values": [
+    "{\"version\": 1, \"story\": {\"idea\": \"\", \"dialogue\": \"\", \"clips\": 5, \"ahead\": 2, \"steer\": \"\", \"steer_clip\": 0, \"mode\": \"auto\", \"chain\": \"motion_story_60s\", \"next_run\": \"auto\", \"think\": false, \"seed\": 42, \"frames\": 328, \"fps\": 24, \"held\": 22, \"trim\": 17, \"ref_notes\": {}, \"extra_refs\": [], \"song\": false, \"song_start\": 0}}"
+   ],
+   "widgets_values_named": {
+    "story_ui": "{\"version\": 1, \"story\": {\"idea\": \"\", \"dialogue\": \"\", \"clips\": 5, \"ahead\": 2, \"steer\": \"\", \"steer_clip\": 0, \"mode\": \"auto\", \"chain\": \"motion_story_60s\", \"next_run\": \"auto\", \"think\": false, \"seed\": 42, \"frames\": 328, \"fps\": 24, \"held\": 22, \"trim\": 17, \"ref_notes\": {}, \"extra_refs\": [], \"song\": false, \"song_start\": 0}}"
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "2. STORY \u2014 idea + ref notes + LLM here"
+  },
+  {
+   "id": 203,
+   "type": "MarkdownNote",
+   "pos": [
+    -4600,
+    0
+   ],
+   "size": [
+    940,
+    470
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "START HERE",
+   "properties": {},
+   "widgets_values": [
+    "# START HERE \u2014 ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow \u2014 leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = \u2026, Video 1 = \u2026, Audio 1 = \u2026; include accent/voice description), set LLM to Online service \u2192 OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 \u2192 Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s\u2192328, 10s\u2192243, 15s\u2192362).\n- Resolution: only the ResolutionSelector node counts (preset **9:16 portrait, 0.98 MP, multiple 32 = exactly 768x1344**). Keep it fixed for the whole chain.\n- Decode/preview match Context Windows: chunked VAEDecodeTiled (temporal 64/8) per clip and live preview 640px, 248 frames @10fps (temporal taeh3).\n- Outputs: each clip video filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent (with prompt) for the next clip.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n\n\n**Phantom references:** Story's inventory lists all 9 picture / 3 video / 3 audio slots \u2014 only references you loaded AND noted are real. Check clip 1's prompt doesn't cite a <Picture N>/<Video N>/<Audio N> you didn't load. Audio numbering: if a video reference carries sound it may take <Audio 1>, making a standalone voice <Audio 2> \u2014 verify tags in clip 1's prompt.\n\n**Dead boxes (also):** Power LoRA Loader CLIP output is unlinked (LoRAs there affect model only); ReferencePack prompt/debug outputs unlinked; Story held/trim are read from the graph. Chain latents live in output/motion_story_60s (distinct from pack defaults); Clear latents deletes that folder.\n\n**Anti-Burn LoRA (continuation clips only):** the Power LoRA Loader carries `h3_antiburn_universal_v1.safetensors` preset **OFF at strength 0.5**. It counters the saturation/contrast 'burn' that builds up across chained continuation clips, so it must stay OFF for clip 1 (nothing to correct yet; enabling it there shifts the look the rest of the chain inherits). Operating loop: render/re-roll clip 1 with it OFF, and once you Approve clip 1, flip it ON (0.5) before clip 2 renders, then leave it on for clips 2-5. New film / Reset back to clip 1: flip it OFF again. A/B at 0.4 / 0.5 / 0.6 on the same chain if 0.5 looks too weak/strong; there is no chain-aware auto-toggle in this graph, the flip is manual. Model-only here (CLIP output unlinked), same as other LoRAs in this loader.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** with many image refs, `max` + ReferencePack `max_reference_edge=2048` encodes every reference at up to a 2048px short edge (a 9-image pod run hit 191.79s/step on an RTX PRO 6000 WK in the Context graph). `match` sizes references to the output frame and should cut step time drastically \u2014 verify from the first step's s/it. Tradeoff: slightly softer fine identity detail (small faces, text) versus `max`; reserve `max` for hero/final clips with few refs (1-3). SageAttention is already on in the template (`\"sage\": true`); if still slow, check the ComfyUI log that it engaged rather than falling back.\n\n**Chain folder:** rename the chain/folder per film \u2014 reusing `motion_story_60s` across films collides latents. Clear latents only clears the named folder.\n**Disk preflight:** check volume free space before a chain (models ~110GB + clips).\n**LLM model ID:** use the exact OpenRouter ID `qwen/qwen3-vl-235b-a22b-instruct`, not the display name."
+   ],
+   "widgets_values_named": {
+    "text": "# START HERE \u2014 ARN Motion Context Story 60s\n\n**Inputs, in order:**\n1. **REFERENCES ONLY** (big reference manager node): load image/video/audio refs here. Its direction box and key box are **DEAD** in this workflow \u2014 leave both blank.\n2. **STORY** panel: write the whole-film idea + dialogue, add a one-line ref note per reference (Picture 1 = \u2026, Video 1 = \u2026, Audio 1 = \u2026; include accent/voice description), set LLM to Online service \u2192 OpenRouter, vision model (e.g. Qwen3 VL 235B Instruct), paste key there.\n3. **CHAIN** node buttons: Run/Re-roll clip 1 \u2192 Approve if good (writes+renders next) / Run/Re-roll if bad. Do NOT use ComfyUI's Run button. Flip Trim `last_clip` ON before approving clip 4.\n4. Concatenate the 5 kept clips in order (rejects save too).\n\n**Dead boxes:** reference manager direction + key; the separate OpenRouter API Key node; prompt/width/height/length widgets on MiniMaxH3ReferenceToVideo (wired).\n\n**Duplicates that must agree (preset values):**\n- Story **Clips = 5** AND Chain **segments = 5**. Change both or neither.\n- Clip duration node **13.5s** AND Story **Frames = 328**. If you change duration, update Frames (13.5s\u2192328, 10s\u2192243, 15s\u2192362).\n- Resolution: only the ResolutionSelector node counts (preset **9:16 portrait, 0.98 MP, multiple 32 = exactly 768x1344**). Keep it fixed for the whole chain.\n- Decode/preview match Context Windows: chunked VAEDecodeTiled (temporal 64/8) per clip and live preview 640px, 248 frames @10fps (temporal taeh3).\n- Outputs: each clip video filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent (with prompt) for the next clip.\n- New film: Story Start over + Chain Reset/Clear latents, then Run/Re-roll.\n\n\n**Phantom references:** Story's inventory lists all 9 picture / 3 video / 3 audio slots \u2014 only references you loaded AND noted are real. Check clip 1's prompt doesn't cite a <Picture N>/<Video N>/<Audio N> you didn't load. Audio numbering: if a video reference carries sound it may take <Audio 1>, making a standalone voice <Audio 2> \u2014 verify tags in clip 1's prompt.\n\n**Dead boxes (also):** Power LoRA Loader CLIP output is unlinked (LoRAs there affect model only); ReferencePack prompt/debug outputs unlinked; Story held/trim are read from the graph. Chain latents live in output/motion_story_60s (distinct from pack defaults); Clear latents deletes that folder.\n\n**Anti-Burn LoRA (continuation clips only):** the Power LoRA Loader carries `h3_antiburn_universal_v1.safetensors` preset **OFF at strength 0.5**. It counters the saturation/contrast 'burn' that builds up across chained continuation clips, so it must stay OFF for clip 1 (nothing to correct yet; enabling it there shifts the look the rest of the chain inherits). Operating loop: render/re-roll clip 1 with it OFF, and once you Approve clip 1, flip it ON (0.5) before clip 2 renders, then leave it on for clips 2-5. New film / Reset back to clip 1: flip it OFF again. A/B at 0.4 / 0.5 / 0.6 on the same chain if 0.5 looks too weak/strong; there is no chain-aware auto-toggle in this graph, the flip is manual. Model-only here (CLIP output unlinked), same as other LoRAs in this loader.\n\n**Speed \u2014 ref_image_size preset is `match`, not `max`:** with many image refs, `max` + ReferencePack `max_reference_edge=2048` encodes every reference at up to a 2048px short edge (a 9-image pod run hit 191.79s/step on an RTX PRO 6000 WK in the Context graph). `match` sizes references to the output frame and should cut step time drastically \u2014 verify from the first step's s/it. Tradeoff: slightly softer fine identity detail (small faces, text) versus `max`; reserve `max` for hero/final clips with few refs (1-3). SageAttention is already on in the template (`\"sage\": true`); if still slow, check the ComfyUI log that it engaged rather than falling back.\n\n**Chain folder:** rename the chain/folder per film \u2014 reusing `motion_story_60s` across films collides latents. Clear latents only clears the named folder.\n**Disk preflight:** check volume free space before a chain (models ~110GB + clips).\n**LLM model ID:** use the exact OpenRouter ID `qwen/qwen3-vl-235b-a22b-instruct`, not the display name."
+   },
+   "color": "#1a3a2a",
+   "bgcolor": "#0d2417"
+  },
+  {
+   "id": 204,
+   "type": "PrimitiveInt",
+   "pos": [
+    -2100,
+    2760
+   ],
+   "size": [
+    360,
+    82
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      431,
+      432,
+      433
+     ]
+    }
+   ],
+   "title": "SEED \u2014 randomizes each clip queue; in clip filenames + sidecar",
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.48.0"
+   },
+   "color": "#232",
+   "bgcolor": "#353",
+   "order": 100,
+   "widgets_values": [
+    703673408085144,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "value": 703673408085144,
+    "control_after_generate": "randomize"
+   }
+  },
+  {
+   "id": 205,
+   "type": "StringFormat",
+   "pos": [
+    300,
+    3180
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "*",
+     "link": 432
+    },
+    {
+     "name": "values.b",
+     "type": "*",
+     "link": null
+    },
+    {
+     "name": "values.c",
+     "type": "*",
+     "link": null
+    },
+    {
+     "name": "values.d",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      436,
+      437
+     ]
+    }
+   ],
+   "title": "SEED FILENAME PREFIX \u2014 auto (clip video + sidecar share it)",
+   "properties": {
+    "Node name for S&R": "StringFormat",
+    "cnr_id": "comfy-core",
+    "ver": "0.48.0"
+   },
+   "order": 101,
+   "widgets_values": [
+    "MiniMaxH3_R2V_motionstory_seed{a}"
+   ],
+   "widgets_values_named": {
+    "f_string": "MiniMaxH3_R2V_motionstory_seed{a}"
+   }
+  },
+  {
+   "id": 206,
+   "type": "StringFormat",
+   "pos": [
+    800,
+    3120
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "*",
+     "link": 433
+    },
+    {
+     "name": "values.b",
+     "type": "*",
+     "link": 434
+    },
+    {
+     "name": "values.c",
+     "type": "*",
+     "link": null
+    },
+    {
+     "name": "values.d",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      435
+     ]
+    }
+   ],
+   "title": "SIDECAR TEXT \u2014 seed + clip prompt, auto",
+   "properties": {
+    "Node name for S&R": "StringFormat",
+    "cnr_id": "comfy-core",
+    "ver": "0.48.0"
+   },
+   "order": 102,
+   "widgets_values": [
+    "seed: {a}\nresolution: 768x1344 preset (see ResolutionSelector)\n\nCLIP PROMPT (Story-written)\n{b}\n"
+   ],
+   "widgets_values_named": {
+    "f_string": "seed: {a}\nresolution: 768x1344 preset (see ResolutionSelector)\n\nCLIP PROMPT (Story-written)\n{b}\n"
+   }
+  },
+  {
+   "id": 207,
+   "type": "SaveStringKJ",
+   "pos": [
+    800,
+    3260
+   ],
+   "size": [
+    360,
+    180
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string",
+     "type": "STRING",
+     "link": 435
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": 436,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "filename",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "title": "PROMPT+SEED SIDECAR \u2014 .txt per clip beside the video, auto",
+   "properties": {
+    "Node name for S&R": "SaveStringKJ",
+    "cnr_id": "comfyui-kjnodes",
+    "aux_id": "kijai/ComfyUI-KJNodes"
+   },
+   "color": "#232",
+   "bgcolor": "#353",
+   "order": 103,
+   "widgets_values": [
+    "MiniMaxH3_R2V_motionstory_seed0",
+    "output",
+    ".txt"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "MiniMaxH3_R2V_motionstory_seed0",
+    "output_folder": "output",
+    "file_extension": ".txt"
+   }
+  }
+ ],
+ "links": [
+  [
+   235,
+   122,
+   0,
+   134,
+   1,
+   "VAE"
+  ],
+  [
+   236,
+   121,
+   0,
+   133,
+   1,
+   "VAE"
+  ],
+  [
+   253,
+   199,
+   0,
+   119,
+   0,
+   "IMAGE"
+  ],
+  [
+   254,
+   199,
+   1,
+   119,
+   1,
+   "AUDIO"
+  ],
+  [
+   258,
+   127,
+   0,
+   137,
+   1,
+   "CLIP"
+  ],
+  [
+   278,
+   141,
+   0,
+   137,
+   0,
+   "MODEL"
+  ],
+  [
+   284,
+   154,
+   0,
+   153,
+   0,
+   "NOISE"
+  ],
+  [
+   285,
+   149,
+   0,
+   153,
+   1,
+   "GUIDER"
+  ],
+  [
+   286,
+   150,
+   0,
+   153,
+   2,
+   "SAMPLER"
+  ],
+  [
+   295,
+   153,
+   0,
+   133,
+   0,
+   "LATENT"
+  ],
+  [
+   296,
+   153,
+   0,
+   134,
+   0,
+   "LATENT"
+  ],
+  [
+   297,
+   135,
+   0,
+   141,
+   0,
+   "MODEL"
+  ],
+  [
+   334,
+   137,
+   0,
+   158,
+   0,
+   "MODEL"
+  ],
+  [
+   353,
+   132,
+   0,
+   177,
+   0,
+   "FLOAT"
+  ],
+  [
+   368,
+   122,
+   0,
+   184,
+   2,
+   "VAE"
+  ],
+  [
+   369,
+   121,
+   0,
+   184,
+   1,
+   "VAE"
+  ],
+  [
+   370,
+   127,
+   0,
+   184,
+   0,
+   "CLIP"
+  ],
+  [
+   371,
+   115,
+   1,
+   184,
+   23,
+   "INT"
+  ],
+  [
+   372,
+   115,
+   0,
+   184,
+   22,
+   "INT"
+  ],
+  [
+   373,
+   177,
+   1,
+   184,
+   24,
+   "INT"
+  ],
+  [
+   374,
+   185,
+   0,
+   184,
+   3,
+   "IMAGE"
+  ],
+  [
+   375,
+   185,
+   1,
+   184,
+   4,
+   "IMAGE"
+  ],
+  [
+   376,
+   185,
+   2,
+   184,
+   5,
+   "IMAGE"
+  ],
+  [
+   377,
+   185,
+   3,
+   184,
+   6,
+   "IMAGE"
+  ],
+  [
+   378,
+   185,
+   4,
+   184,
+   7,
+   "IMAGE"
+  ],
+  [
+   379,
+   185,
+   5,
+   184,
+   8,
+   "IMAGE"
+  ],
+  [
+   380,
+   185,
+   6,
+   184,
+   9,
+   "IMAGE"
+  ],
+  [
+   381,
+   185,
+   7,
+   184,
+   10,
+   "IMAGE"
+  ],
+  [
+   382,
+   185,
+   8,
+   184,
+   11,
+   "IMAGE"
+  ],
+  [
+   383,
+   185,
+   9,
+   184,
+   12,
+   "IMAGE"
+  ],
+  [
+   384,
+   185,
+   10,
+   184,
+   13,
+   "IMAGE"
+  ],
+  [
+   385,
+   185,
+   11,
+   184,
+   14,
+   "IMAGE"
+  ],
+  [
+   386,
+   185,
+   12,
+   184,
+   15,
+   "AUDIO"
+  ],
+  [
+   387,
+   185,
+   13,
+   184,
+   16,
+   "AUDIO"
+  ],
+  [
+   388,
+   185,
+   14,
+   184,
+   17,
+   "AUDIO"
+  ],
+  [
+   389,
+   185,
+   15,
+   184,
+   18,
+   "AUDIO"
+  ],
+  [
+   390,
+   185,
+   16,
+   184,
+   19,
+   "AUDIO"
+  ],
+  [
+   391,
+   185,
+   17,
+   184,
+   20,
+   "AUDIO"
+  ],
+  [
+   392,
+   184,
+   0,
+   196,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   394,
+   202,
+   0,
+   186,
+   0,
+   "STRING"
+  ],
+  [
+   395,
+   202,
+   0,
+   184,
+   21,
+   "STRING"
+  ],
+  [
+   396,
+   115,
+   1,
+   185,
+   2,
+   "INT"
+  ],
+  [
+   397,
+   115,
+   0,
+   185,
+   1,
+   "INT"
+  ],
+  [
+   401,
+   132,
+   0,
+   185,
+   3,
+   "FLOAT"
+  ],
+  [
+   410,
+   193,
+   0,
+   185,
+   0,
+   "STRING"
+  ],
+  [
+   413,
+   194,
+   0,
+   153,
+   3,
+   "SIGMAS"
+  ],
+  [
+   414,
+   158,
+   0,
+   195,
+   0,
+   "MODEL"
+  ],
+  [
+   415,
+   195,
+   0,
+   149,
+   0,
+   "MODEL"
+  ],
+  [
+   416,
+   195,
+   0,
+   194,
+   0,
+   "MODEL"
+  ],
+  [
+   417,
+   184,
+   1,
+   196,
+   1,
+   "LATENT"
+  ],
+  [
+   418,
+   197,
+   0,
+   196,
+   2,
+   "LATENT"
+  ],
+  [
+   419,
+   196,
+   0,
+   149,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   420,
+   196,
+   2,
+   153,
+   4,
+   "LATENT"
+  ],
+  [
+   421,
+   153,
+   0,
+   198,
+   0,
+   "LATENT"
+  ],
+  [
+   422,
+   196,
+   1,
+   198,
+   1,
+   "INT"
+  ],
+  [
+   423,
+   202,
+   0,
+   198,
+   2,
+   "STRING"
+  ],
+  [
+   424,
+   196,
+   3,
+   198,
+   3,
+   "INT"
+  ],
+  [
+   425,
+   184,
+   0,
+   198,
+   4,
+   "CONDITIONING"
+  ],
+  [
+   426,
+   133,
+   0,
+   199,
+   0,
+   "IMAGE"
+  ],
+  [
+   427,
+   134,
+   0,
+   199,
+   2,
+   "AUDIO"
+  ],
+  [
+   428,
+   196,
+   1,
+   199,
+   1,
+   "INT"
+  ],
+  [
+   429,
+   196,
+   3,
+   199,
+   3,
+   "INT"
+  ],
+  [
+   430,
+   121,
+   0,
+   202,
+   0,
+   "VAE"
+  ],
+  [
+   431,
+   204,
+   0,
+   154,
+   0,
+   "INT"
+  ],
+  [
+   432,
+   204,
+   0,
+   205,
+   0,
+   "INT"
+  ],
+  [
+   433,
+   204,
+   0,
+   206,
+   0,
+   "INT"
+  ],
+  [
+   434,
+   202,
+   0,
+   206,
+   1,
+   "STRING"
+  ],
+  [
+   435,
+   206,
+   0,
+   207,
+   0,
+   "STRING"
+  ],
+  [
+   436,
+   205,
+   0,
+   207,
+   1,
+   "STRING"
+  ],
+  [
+   437,
+   205,
+   0,
+   119,
+   4,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "title": "1 REFERENCES",
+   "bounding": [
+    -4660,
+    480,
+    1500,
+    1420
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "2 STORY \u2014 idea + LLM",
+   "bounding": [
+    -3160,
+    480,
+    1240,
+    2100
+   ],
+   "color": "#8e6cc8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "MODELS + LoRAs + preview",
+   "bounding": [
+    -4660,
+    1900,
+    1500,
+    780
+   ],
+   "color": "#666",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "3 SAMPLING \u2192 CHAIN \u2192 OUTPUT",
+   "bounding": [
+    -4660,
+    2700,
+    6000,
+    790
+   ],
+   "color": "#4a9e6b",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "frontendVersion": "1.49.6",
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0,
+  "VHS_MetadataImage": true,
+  "VHS_KeepIntermediate": true,
+  "ds": {
+   "scale": 0.7052919463089558,
+   "offset": [
+    4563.379359097616,
+    -4071.304665021353
+   ]
+  }
+ },
+ "version": 0.4
 }
