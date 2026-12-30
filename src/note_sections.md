@@ -29,13 +29,16 @@ It comes with eighteen MiniMax H3 workflows. These are the standard ones:
   Approve (1.5x latent upscale + refine), 48fps RIFE smoothing and Create
   movie. Everything is in the single panel; follow its START HERE note.
   First time, set the panel LLM to Online service / OpenRouter with a
-  vision-capable model.
+  vision-capable model. Anti-Burn LoRA preset disabled at 0.5 in the panel
+  LoRAs list: enable after approving clip 1 for clips 2-5, disable on Reset.
 - ARN - MiniMax - R2V - Motion Context Story 60s: the Motion Context chain
   with the pack's Story node writing the prompts from one whole-film idea
   in the Story panel. References load through the reference manager (its
   prompt output is unused); add a ref note per reference in the Story
   panel, and set its LLM to Online service / OpenRouter. Use the Chain
   node's buttons; Approve writes the next clip, re-roll reuses its prompt.
+  Anti-Burn LoRA preset OFF at 0.5 in the Power LoRA Loader: flip on after
+  approving clip 1 for clips 2-5, off again for a new film.
 
 - ARN - RTX Upscale Video: utility for finished videos — load a
   minute-plus MP4, RTX Super Resolution 1.5x (scale widget, ULTRA),

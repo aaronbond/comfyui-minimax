@@ -64,6 +64,18 @@ Nexus needs no selector: its panel is already fixed at 1344x768
 (verified in the preset), and its latent/seed/sidecar handling is
 panel-internal, so no graph nodes were added there.
 
+Both chained ARN workflows (Nexus Story and Motion Context Story) carry the
+**Anti-Burn LoRA** (`h3_antiburn_universal_v1.safetensors`, Imagineer13,
+~310 MB, provisioned with the H3 models) preset **OFF at strength 0.5**. It
+counters saturation/contrast 'burn' building up across continuation clips,
+so clip 1 must render without it: flip it on after approving clip 1, leave
+it on for clips 2-5, and turn it off again when resetting for a new film
+(in Nexus this means clip-by-clip Approve rather than hands-off Chain).
+A/B at 0.4 / 0.5 / 0.6. The live preview's tiny VAE (`taeh3.safetensors`)
+is madebyollin's temporal build (22.7 MB), not the 9.8 MB 2D build upstream
+provisioned; the registry floor (`min_size_mb: 20`) makes existing pods
+re-download the correct file on next boot.
+
 ## Batch queueing many films
 
 - **ARN Context Windows 60s queues natively**: press Run, change

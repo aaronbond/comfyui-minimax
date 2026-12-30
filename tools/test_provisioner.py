@@ -95,7 +95,27 @@ SOL_VAE_URL = (
     + SOL_VAE
 )
 RIFE_SMOOTH = "rife_v4.26_heavy.safetensors"
-EXTRA_MODELS = BUNDLED_LORAS + [LATENT_UPSCALER, SOL_VAE, RIFE_SMOOTH]
+# Anti-Burn LoRA: continuation-clip colour correction for the chained ARN
+# workflows, preset OFF at 0.5 (clip 1 must render without it; flip on after
+# approving clip 1). Bundled via extra_models so it is on disk before the
+# manual toggle, whichever workflow the user opens first.
+ANTIBURN_LORA = "h3_antiburn_universal_v1.safetensors"
+ANTIBURN_URL = (
+    "https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA/resolve/main/"
+    + ANTIBURN_LORA
+)
+# taeh3 must be madebyollin's TEMPORAL tiny VAE (22,709,752 bytes, sha256
+# 4fd022bf...), not Kijai's 2D build (9,791,388 bytes, f0f60fa0...) that
+# upstream provisioned. Alissonerdx and t8star/Taeh3-Comfy both serve the
+# temporal file byte-identical; Alissonerdx is already a registry source.
+# min_size_mb 20 sits above the 2D file and below the temporal one, so the
+# provisioner's undersized-file re-queue self-heals existing pods.
+TAEH3_URL = (
+    "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/"
+    "vae_approx/taeh3.safetensors"
+)
+EXTRA_MODELS = BUNDLED_LORAS + [LATENT_UPSCALER, SOL_VAE, RIFE_SMOOTH,
+                                ANTIBURN_LORA]
 FL2VA_INT8 = "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
 REF2VA_INT8 = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
 RES4LYF_NODE = (
@@ -610,6 +630,16 @@ def main() -> int:
         "subdir": "frame_interpolation",
         "min_size_mb": 15,
     }, f"unexpected RIFE registry entry: {registry.get(RIFE_SMOOTH)}"
+    assert registry[ANTIBURN_LORA] == {
+        "url": ANTIBURN_URL,
+        "subdir": "loras",
+        "min_size_mb": 250,
+    }, f"unexpected Anti-Burn registry entry: {registry.get(ANTIBURN_LORA)}"
+    assert registry["taeh3.safetensors"] == {
+        "url": TAEH3_URL,
+        "subdir": "vae_approx",
+        "min_size_mb": 20,
+    }, f"taeh3 must be the temporal build: {registry.get('taeh3.safetensors')}"
     assert sorted(flag.get("extra_models", [])) == sorted(EXTRA_MODELS), (
         f"extra_models must list exactly the {len(EXTRA_MODELS)} bundled "
         f"models, got {flag.get('extra_models')}"

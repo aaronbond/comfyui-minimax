@@ -17,6 +17,11 @@
     "subdir": "loras",
     "min_size_mb": 3500
   },
+  "h3_antiburn_universal_v1.safetensors": {
+    "url": "https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA/resolve/main/h3_antiburn_universal_v1.safetensors",
+    "subdir": "loras",
+    "min_size_mb": 250
+  },
   "minimax_h3_lms_v1.0_r64.safetensors": {
     "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/minimax_h3_lms_v1.0_r64.safetensors",
     "subdir": "loras",
@@ -74,10 +79,9 @@
     "subdir": "text_encoders"
   },
   "taeh3.safetensors": {
-    "url": "https://huggingface.co/Hearmeman/comfyui-template-assets/resolve/main/vae_approx/taeh3.safetensors",
+    "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/vae_approx/taeh3.safetensors",
     "subdir": "vae_approx",
-    "min_size_mb": 5,
-    "upstream_url": "https://huggingface.co/Kijai/MiniMax-H3-TAE/resolve/main/vae_approx/taeh3.safetensors"
+    "min_size_mb": 20
   },
   "Viggle-Animate-pruned_rank8_bf16.safetensors": {
     "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/main/Viggle-Animate-pruned_rank8_bf16.safetensors",

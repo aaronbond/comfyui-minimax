@@ -293,7 +293,8 @@
         "Five chained 13.5-second clips deliver about 61 seconds. Write one story idea in the Story panel; it writes each clip’s prompt. Use the Chain node buttons, not ComfyUI’s Run button.",
         "Set the Story panel LLM to Online service / OpenRouter with a vision-capable model; that key is separate from the reference manager key box, whose prompt output is unused here.",
         "References load through the reference manager, so add a ref note in the Story panel describing each Picture/Video/Audio reference for the LLM.",
-        "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real — check clip 1 prompt tags. Resolution preset 16:9 landscape 0.98MP x32 = exactly 1344x768 (keep fixed for the whole chain). ref_image_size preset is match (not max) for speed with many refs; max only hero/few-ref finals. Each clip filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent with its prompt. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating."
+        "Phantom references: Story lists all 9 picture / 3 video / 3 audio slots; only loaded+noted refs are real — check clip 1 prompt tags. Resolution preset 16:9 landscape 0.98MP x32 = exactly 1344x768 (keep fixed for the whole chain). ref_image_size preset is match (not max) for speed with many refs; max only hero/few-ref finals. Each clip filename carries its seed, a prompt+seed .txt sidecar saves beside it, and the chain already saves each clip latent with its prompt. Flip Trim last_clip before approving clip 4 to keep the ending; re-rolled rejects save too, pick kept takes before concatenating.",
+        "Anti-Burn LoRA preset OFF at 0.5 in the Power LoRA Loader: keep off for clip 1, flip on after Approving clip 1 for clips 2-5, off again on Reset for a new film. A/B 0.4/0.5/0.6."
       ],
       "difficulty": "Advanced",
       "inputs": [
@@ -1134,7 +1135,8 @@
         "Everything is in the single Nexus panel; follow the START HERE note. Turn off ComfyUI Nodes 2.0 if the panel misbehaves.",
         "First time: set the panel LLM to Online service / OpenRouter with a vision-capable model and key.",
         "Preset: 5 clips x 328 frames (13.5s), 1344x768 fixed in the panel (no ResolutionSelector; same landscape size as the Context/Story presets), Pika turbo 8 steps, auto-upscale on Approve at 1.5x with refine, 48fps RIFE smoothing, sharpen 0.35. Then Create movie.",
-        "int8 preset: on fp8/nvfp4/bf16 pods, pick the downloaded model file in the Nexus Model section."
+        "int8 preset: on fp8/nvfp4/bf16 pods, pick the downloaded model file in the Nexus Model section.",
+        "Anti-Burn LoRA preset disabled at 0.5 in the panel LoRAs list: enable manually after Approving clip 1 for clips 2-5 (clip-by-clip Approve, not hands-off Chain), disable on Reset. A/B 0.4/0.5/0.6."
       ],
       "difficulty": "Advanced",
       "inputs": [
